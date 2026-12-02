@@ -52,6 +52,69 @@
   #sec{margin-top:10px;padding:12px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700}
   #snd{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;width:40px;height:40px;
     border-radius:20px;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:18px;touch-action:manipulation}
+#pw h1{font-size:22px;margin:0;letter-spacing:-.3px}
+#pw .top{display:flex;align-items:center;justify-content:space-between}
+#pw .snd{display:flex;gap:6px;align-items:center}
+#pw .snd button{padding:6px 9px;font-size:16px;line-height:1}
+#pw .snd button.off{opacity:.4}
+#pw .lives{font-size:19px;letter-spacing:1px;white-space:nowrap}
+#pw .heart.lost{filter:grayscale(1);opacity:.3}
+#pw .cell.oops::after{content:"";position:absolute;inset:0;background:rgba(220,38,38,.75);pointer-events:none}
+#pw #pw_board.shake{animation:pwshake .38s}
+@keyframes pwshake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+#pw .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;color:var(--mut)}
+#pw .bar{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+#pw .lvl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px}
+#pw .lvl small{font-weight:600;color:var(--mut);margin-left:2px}
+#pw button{font:inherit;color:var(--ink);border:0;background:var(--card);border-radius:12px;padding:10px 13px;box-shadow:0 1px 0 rgba(0,0,0,.14);touch-action:manipulation;cursor:pointer}
+#pw button:active{transform:scale(.97)}
+#pw button:disabled{opacity:.35}
+#pw button.primary{background:#1d1d1f;color:#fff}
+#pw button.on{background:#1d1d1f;color:#fff}
+#pw .arrow{padding:6px 12px;font-size:20px;line-height:1}
+#pw #pw_board{display:grid;width:100%;aspect-ratio:1/1;border:3px solid #1d1d1f;border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#fff;transition:opacity .15s}
+#pw #pw_board.loading{opacity:.35}
+#pw .cell{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+#pw .cell span{line-height:1;pointer-events:none}
+#pw .cell .cat{font-size:calc(var(--u)*.68)}
+#pw .cell .x{font-size:calc(var(--u)*.5);font-weight:700;opacity:.8}
+#pw .cell.bad::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(220,38,38,.6) 0 4px,transparent 4px 9px);pointer-events:none}
+#pw .cell.flash{animation:pwfl .8s}
+@keyframes pwfl{0%,60%{box-shadow:inset 0 0 0 4px #fff}100%{box-shadow:none}}
+#pw .won .cell .cat{animation:pwhop .6s ease both}
+@keyframes pwhop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1)}}
+#pw .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#pw .tools button{padding:11px 4px;font-size:15px}
+#pw .help{margin-top:14px;background:rgba(255,255,255,.65);border-radius:12px;padding:10px 12px;font-size:14px;color:#3a3a3d}
+#pw .help b{color:var(--ink)}
+#pw .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
+#pw .sheet[hidden]{display:none}
+#pw .card{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:400px;max-height:85vh;overflow:auto;text-align:center}
+#pw .card h2{margin:0 0 6px;font-size:24px}
+#pw .card p{margin:4px 0 14px;color:var(--mut)}
+#pw .row{display:flex;gap:10px;justify-content:center}
+#pw .picker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+#pw .picker button{padding:10px 0;font-weight:700;position:relative}
+#pw .picker button.cur{background:#1d1d1f;color:#fff}
+#pw .picker button.done::after{content:"✓";position:absolute;top:1px;right:5px;font-size:11px;color:#1f9d55}
+#pw .picker .grp{grid-column:1/-1;text-align:left;font-size:13px;font-weight:700;color:var(--mut);margin-top:6px}
+  #pw{--bg:#f4efe6;--ink:#1d1d1f;--mut:#6b6b70;--card:#fff;position:fixed;inset:0;z-index:20;display:none;background:#f4efe6;color:#1d1d1f;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;justify-content:center;font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
+  #pw.open{display:flex}
+  #pw *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  #pw .app{width:100%;max-width:520px;padding:14px 12px calc(28px + env(safe-area-inset-bottom,0px));margin:0 auto}
+  #pw h1{font-size:22px;margin:0;letter-spacing:-.3px;color:#1d1d1f;-webkit-text-stroke:0;paint-order:normal;text-shadow:none;line-height:1.2;font-weight:700}
+  #pw .card{width:100%;max-width:400px;color:#1d1d1f;text-align:center}
+  #pw .card h2{color:#1d1d1f}
+  #pw .tl{display:flex;align-items:center;gap:8px}
+  #pw_toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:rgba(29,29,31,.88);color:#fff;font:800 13px system-ui;padding:7px 14px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;letter-spacing:.06em}
+  #pw_toast.show{opacity:1}
+  #pw_saved{white-space:nowrap;font:700 11px system-ui;color:#2e9d5b;opacity:0;transition:opacity .3s;margin-left:6px}
+  #pw_saved.show{opacity:1}
+  #pw #pw_exit{padding:6px 10px;font-size:15px;font-weight:700}
+  #pw button{font-family:inherit}
+  #cm{margin-top:10px;padding:12px 22px;border-radius:12px;border:1px solid rgba(255,190,220,.55);background:rgba(244,143,177,.2);color:#ffe1ee;font-size:16px;font-weight:800}
 </style>
 </head>
 <body>
@@ -66,17 +129,78 @@
   <button id="sec" style="display:none"></button>
   <button id="qt" style="display:none">QUIT TO MENU</button>
   <button id="zm"></button>
+  <button id="cm">🐱 PLAY CAT PUZZLE</button>
   <div id="nameBox" style="display:none"><div class="nbt">NEW HIGH SCORE! Enter name or initials</div>
     <input id="nm" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
     <button id="nmok">SAVE SCORE</button></div>
   <div id="lb"></div>
-  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1127d</div>
+  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1127f</div>
+</div></div>
+<div id="pw"><div class="app">
+  <div class="top">
+    <div class="tl"><button id="pw_exit" aria-label="Quit to menu">‹ Quit</button><h1>🐾 Pawsitions</h1></div>
+    <div class="snd"><button id="pw_mus" aria-label="Music">🎵</button><button id="pw_sfx" aria-label="Sound effects">🔊</button><span id="pw_saved">saved ✓</span><div class="timer" id="pw_timer" style="margin-left:6px">0:00</div></div>
+  </div>
+  <div class="bar">
+    <div class="lvl">
+      <button class="arrow" id="pw_prev" aria-label="Previous level">‹</button>
+      <span id="pw_lvltxt">Level 1</span><small id="pw_sizetxt"></small>
+      <button class="arrow" id="pw_next" aria-label="Next level">›</button>
+    </div>
+    <div class="lives" id="pw_lives"></div>
+    <button id="pw_levels" aria-label="Levels">☰</button>
+  </div>
+
+  <div id="pw_toast"></div>
+  <div id="pw_board" class="loading"></div>
+
+  <div class="tools">
+    <button id="pw_undo">↶ Undo</button>
+    <button id="pw_hint">💡 Hint (1)</button>
+    <button id="pw_reset">⟲ Clear</button>
+    <button id="pw_auto">Auto ✕ OFF</button>
+  </div>
+
+  <div class="help">
+    <b>Hearts:</b> you have 3 for the whole run. A wrong guess costs one and it stays gone, even in later levels. From level 25 on, solving a level for the first time earns one back (max 3). Lose all 3 and you start over at level 1.<br><b>Hints:</b> 1 per level, and you get 1 more per level for every 20 levels you clear.<br><b>Auto ✕:</b> when ON, placing a 🐱 automatically fills in ✕ on every square it rules out (its row, column, color and the squares touching it), so you only have to think about what's left. Turn it OFF for the manual challenge.<br><b>Rules:</b> one 🐱 in every row, every column and every color. Cats can't touch, even diagonally.
+    Tap a square once for ✕ (ruled out), twice for 🐱, three times to clear. Every puzzle has exactly one answer. <b>Place a cat in the wrong spot and you lose a ❤️. Lose all 3 and the level is over.</b>
+  </div>
+</div>
+
+<div class="sheet" id="pw_win" hidden>
+  <div class="card">
+    <h2>Solved! 🐱</h2>
+    <p id="pw_wintxt"></p>
+    <div class="row">
+      <button id="pw_replay">Replay</button>
+      <button class="primary" id="pw_nextlvl">Next level →</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="pw_over" hidden>
+  <div class="card">
+    <h2>Out of hearts 💔</h2>
+    <p id="pw_overtxt">Your run is over.</p>
+    <div class="row">
+      <button class="primary" id="pw_retry">Start over at level 1</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="pw_pick" hidden>
+  <div class="card">
+    <h2>Levels</h2>
+    <p>Beat a level to unlock the next one. Grids grow as you climb, up to 20×20.</p>
+    <div class="picker" id="pw_picker"></div>
+    <div class="row" style="margin-top:14px"><button id="pw_restart">Restart run</button><button id="pw_closepick">Close</button></div>
+  </div>
 </div></div>
 <button id="bomb" aria-label="Launch bomb" data-n="0">💣</button>
 <button id="snd" aria-label="Toggle sound">🔊</button>
 <button id="pz" aria-label="Pause" style="display:none">⏸</button>
 
-<script>window.__BETA_L=6000;window.__BETA_W=84;
+<script>window.__BETA_L=2500;window.__BETA_W=74;
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -165,7 +289,7 @@ function newGate(){
 }
 function spawnWave(){
   S.wave++; const w=S.wave;
-  const rows=Z?Math.min(1+Math.floor((w-1)*(w<12?1.5:2.6)-(w<12?0:7.5)),60):Math.min(6+Math.floor(w*3),60), sc=w>=75?1+(w-75)*0.08:1, hp=Math.round((1+Math.floor(w*0.7))*sc*(Z?0.85*(1+w*0.4):1));
+  const rows=Z?Math.min(1+Math.floor((w-1)*(w<12?1.5:2.6)-(w<12?0:7.5)),60):Math.min(6+Math.floor(w*3),60), sc=w>=75?(Z?1+(w-75)*0.08:1+(Math.min(w,85)-75)*0.08+Math.max(0,w-85)*0.04):1, hp=Math.round((1+Math.floor(w*0.7))*sc*(Z?0.85*(1+w*0.4):1));
   const elP=w>=2?Math.min(0.04+w*0.01,0.18):0;
   if(Z&&w<=5){const m=2+w;for(let c=0;c<m;c++)enemies.push({x:(c-(m-1)/2)*0.7,d:40+rnd(-0.3,0.3),hp:1,el:false,rad:0.36,seed:Math.random()*6.28,flash:0,dead:false});}
   for(let r=0;r<(Z&&w<=5?0:rows);r++){
@@ -182,11 +306,11 @@ function spawnWave(){
       hp:bhp,max:bhp,boss:true,el:false,rad:1.05,seed:Math.random()*6.28,flash:0,dead:false});
     floatText(Z?'🧟 GIANT INCOMING':'BOSS INCOMING',cx,H*0.37,'#ffb36b',28);
   }
-  if(!Z&&w>=80&&w%2===1){
-    const have=enemies.filter(e=>e.rkt&&!e.dead).length, add=Math.min(Math.min(8,4+Math.floor((w-80)/10))-have,2+Math.floor((w-80)/20));
+  if(!Z&&w>=120&&w%2===1){
+    const have=enemies.filter(e=>e.rkt&&!e.dead).length, add=Math.min(Math.min(6,2+Math.floor((w-120)/12))-have,1+Math.floor((w-120)/30));
     for(let i=0;i<add;i++){
-      const side=((have+i)&1)?1:-1, rh=Math.round(Math.max(500+(w-75)*45,6*(S.gun>=5?400:S.gun>=3?120:20)*rate()));
-      enemies.push({x:side*rnd(2.4,3.6),d:46+i*3,hp:rh,max:rh,rkt:true,ft:rnd(0.5,1.5),vol:0,el:false,rad:0.8,seed:Math.random()*6.28,flash:0,dead:false});
+      const side=((have+i)&1)?1:-1, rh=Math.round(Math.max(500+(w-100)*45,6*(S.gun>=5?400:S.gun>=3?120:20)*rate()));
+      enemies.push({x:side*rnd(2.4,3.6),d:46+i*3,hp:rh,max:rh,rkt:true,ft:rnd(1.5,3),vol:0,el:false,rad:0.8,seed:Math.random()*6.28,flash:0,dead:false});
     }
     if(add>0)floatText('🚀 ROCKETEERS',cx,H*0.5,'#ff9a5a',24);
   }
@@ -202,16 +326,16 @@ function spawnWave(){
     if(w===8||w%5===0)floatText('⚡ FAST RUNNERS',cx,H*0.5,'#ffd84a',24);
   }
   if(!Z&&w>=25&&(w-25)%6===0){
-    const na=1, sneak=w>=80, ahp=Math.round((400+(w-25)*25)*(1+S.level/1500));
+    const na=1, sneak=w>=130, ahp=Math.round((400+(w-25)*25)*(1+S.level/1500));
     for(let i=0;i<na;i++)enemies.push({x:(Math.random()<0.5?-1:1)*rnd(2.4,4.2),d:58+i*5,hp:sneak?1e12:ahp,max:ahp,assassin:true,sneak:sneak,el:false,rad:0.6,
       seed:Math.random()*6.28,flash:0,dead:false});
     floatText(sneak?'☠ SNEAK ASSASSIN':'☠ ASSASSIN INCOMING',cx,H*0.5,'#ff5a5a',28);
     beep(200,0.6,'sawtooth',0.12,-120);
   }
   if(w>=20&&(w-20)%2===0){
-    const nch=1+Math.floor((w-20)/16), chp=Math.round((450+(w-20)*45+(w-20)*(w-20)*1.2)*(Z?0.5+0.5*Math.max(0,Math.min(1,(w-100)/80)):1));
-    for(let i=0;i<nch;i++)enemies.push({x:rnd(-1.4,1.4),d:46+i*3,hp:chp,max:chp,charger:true,el:false,rad:0.75,
-      seed:Math.random()*6.28,flash:0,dead:false});
+    const nch=Math.min(3,1+Math.floor((w-20)/30)), chp=Math.round((450+(w-20)*45+(w-20)*(w-20)*1.2)*(Z?0.5+0.5*Math.max(0,Math.min(1,(w-100)/80)):1));
+    for(let i=0;i<nch;i++){const off=[0,-2.2,2.2][(i+(w>>1))%3];enemies.push({x:off*1.2+rnd(-0.3,0.3),off,d:46+i*11,hp:chp,max:chp,charger:true,el:false,rad:0.75,
+      seed:Math.random()*6.28,flash:0,dead:false});}
     floatText('⚠ CHARGER INCOMING',cx,H*0.45,'#ff6a6a',28);
     beep(70,0.5,'sawtooth',0.1,60);
   }
@@ -308,7 +432,7 @@ function showOv(title,stats,goTxt,secTxt){
   $('ttl').textContent=title; $('sub').style.display='none';
   const st=$('stats'); st.style.display=stats?'block':'none'; st.innerHTML=stats||'';
   $('nameBox').style.display='none'; renderLB(); $('go').textContent=goTxt; const sc=$('sec'); sc.style.display=secTxt?'inline-block':'none'; sc.textContent=secTxt||'';
-  $('qt').style.display=(title==='PAUSED')?'inline-block':'none'; $('zm').style.display=(title==='PAUSED')?'none':'inline-block'; $('ov').classList.remove('hide');
+  $('qt').style.display=(title==='PAUSED')?'inline-block':'none'; $('zm').style.display=(title==='PAUSED')?'none':'inline-block'; $('cm').style.display=(title==='PAUSED')?'none':'inline-block'; $('ov').classList.remove('hide');
 }
 function pauseGame(){
   if(S.mode!=='play'||paused)return;
@@ -326,7 +450,7 @@ function continueSaved(){
 
 function applyMode(z){
   Z=!!z;
-  SAVE_KEY=Z?'gaterushb.zsave1':'gaterushb.save1'; BKEY=Z?'gaterushb.zboard1':'gaterushb.board1'; BESTKEY=Z?'gaterushb.zbest':'gaterushb.best';
+  SAVE_KEY=Z?'gaterushb.zsave2':'gaterushb.save1'; BKEY=Z?'gaterushb.zboard1':'gaterushb.board1'; BESTKEY=Z?'gaterushb.zbest':'gaterushb.best';
   BOARD_URL=BOARD_ID.replace(/\/+$/,'')+(Z?'/zombies/top.json':'/gaterush/top.json');
   try{localStorage.setItem('gaterushb.mode',Z?'z':'g')}catch(e){}
   try{board=JSON.parse(localStorage.getItem(BKEY)||'[]')||[]}catch(e){board=[]}
@@ -340,7 +464,7 @@ function uiTitle(){
   $('sub').innerHTML=Z?'The dead are marching. Start with one soldier.<br>Shoot the gates to raise them, then run through the good ones.':'Shoot the blue gates to power up.<br>Crack the steel gate. Hold the line.';
   $('sub').style.display='block'; $('stats').style.display='none';
   $('go').textContent=Z?'PLAY ZOMBIES':'PLAY';
-  $('zm').textContent=Z?'🎯 PLAY GATE RUSH':'🧟 PLAY ZOMBIES'; $('zm').style.display='inline-block';
+  $('zm').textContent=Z?'🎯 PLAY GATE RUSH':'🧟 PLAY ZOMBIES'; $('zm').style.display='inline-block'; $('cm').style.display='inline-block';
   $('best').textContent=S.best?('Best: '+S.best):'';
   $('qt').style.display='none'; const sc=$('sec'); sc.style.display='none';
   if(hasSave()){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.v===1){sc.textContent='CONTINUE · Wave '+d.S.wave;sc.style.display='inline-block';}}catch(e){}}
@@ -811,11 +935,11 @@ function update(dt){
     }
   }
 
-  if(!Z&&playing&&S.lz>=1&&S.wave>=80){
+  if(!Z&&playing&&S.lz>=1&&S.wave>=100){
     S.droneT-=dt;
     if(S.droneT<=0){
-      S.droneT=Math.max(3.5,8-(S.wave-80)*0.05);
-      const nd=S.wave>=110?2:1, side=Math.random()<0.5?-1:1;
+      S.droneT=Math.max(4.5,10-(S.wave-100)*0.05);
+      const nd=S.wave>=140?2:1, side=Math.random()<0.5?-1:1;
       for(let i=0;i<nd;i++)shells.push({x:(i?-side:side)*5.6,d:15+i*3,v:11,dmg:2,hp:45,max:45,missile:true,jam:true,drone:true,hv:9});
       beep(520,0.1,'square',0.05,200);
     }
@@ -848,8 +972,8 @@ function update(dt){
         const sg=e.x<0?-1:1; e.x=sg*clamp(Math.abs(e.x)+Math.sin(T*0.7+e.seed)*0.35*dt,2.3,3.9);
         e.ft-=dt;
         if(e.ft<=0&&playing){
-          e.ft=Math.max(1.8,4.0-(S.wave-80)*0.04); e.vol++;
-          const cnt=4+Math.min(4,Math.floor((S.wave-80)/20)), hm=400+Math.floor((S.wave-80)*5), dm=2+Math.floor((S.wave-80)/40), jv=e.vol%2===0;
+          e.ft=Math.max(2.6,5.0-(S.wave-120)*0.04); e.vol++;
+          const cnt=3+Math.min(3,Math.floor(Math.max(0,S.wave-120)/25)), hm=400+Math.floor(Math.max(0,S.wave-120)*5), dm=2+Math.floor(Math.max(0,S.wave-120)/40), jv=e.vol%2===0;
           for(let i=0;i<cnt;i++)shells.push({x:e.x+(i-(cnt-1)/2)*0.9,d:e.d-0.8-i*0.7,v:9,dmg:dm,hp:hm,max:hm,missile:true,arm:true,jam:jv&&i===0});
           beep(240,0.12,'square',0.05,60);
         }
@@ -875,7 +999,7 @@ function update(dt){
       continue;
     }
     e.d-=v*dt*(e.boss?0.5:e.charger?3.4:e.runner?3.2:1); e.flash=Math.max(0,e.flash-dt);
-    if(e.charger){e.x+=clamp(player.x-e.x,-3.2*dt,3.2*dt);}
+    if(e.charger){const tg=player.x+(e.off||0)*clamp((e.d-9)/28,0,1);e.x=clamp(e.x+clamp(tg-e.x,-3.2*dt,3.2*dt),-2.6,2.6);}
     else if(e.brute){e.x=clamp(e.x+clamp(player.x-e.x,-3.0*dt,3.0*dt),-2.5,2.5);}
     else if(e.boss&&Math.abs(player.x)>1.8){e.x=clamp(e.x+clamp(player.x-e.x,-0.9*dt,0.9*dt),-4.5,4.5);}
     if(e.d<=0.6){
@@ -1620,6 +1744,7 @@ window.addEventListener('keyup',e=>{
   if(e.key==='ArrowLeft'||e.key==='a')keys.l=0; if(e.key==='ArrowRight'||e.key==='d')keys.r=0;
 });
 $('go').addEventListener('click',()=>{if(paused)resumeGame();else startGame();});
+$('cm').addEventListener('click',()=>{if(paused||!window.__pwOpenFn)return;window.__pwOpenFn()});
 $('zm').addEventListener('click',()=>{if(paused)return;applyMode(!Z);refreshBoard();startGame();});
 $('nm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();submitScore();}});
 $('nm').addEventListener('keyup',e=>e.stopPropagation());
@@ -1638,6 +1763,7 @@ window.addEventListener('resize',resize);
 /* ---------- loop ---------- */
 let last=0,saveT=0;
 function frame(ts){
+  if(window.__pwOpen){last=0;requestAnimationFrame(frame);return}
   const dt=Math.min(0.05,Math.max(0,(ts-last)/1000)||0.016); last=ts;
   if(!paused){update(dt); saveT+=dt; if(saveT>4){saveT=0;saveGame();}} draw();
   requestAnimationFrame(frame);
@@ -1645,18 +1771,891 @@ function frame(ts){
 try{Z=localStorage.getItem('gaterushb.mode')==='z';}catch(e){}
 applyMode(Z); resize(); reset();
 refreshBoard();
+window.__pwRestoreTheme=()=>{try{document.querySelector('meta[name=theme-color]').setAttribute('content',Z?'#232a21':'#143d52')}catch(e){}};
 window.__dbg={get zg(){return zg},applyMode,get Z(){return Z},boardSwipe,boardTap,get board(){return S.board},gameOver,pauseGame,resumeGame,saveGame,loadGame,continueSaved,get paused(){return paused},S,M,player,throwBomb,setMega,spawnWave,hitMega,update,draw,startGame,reset,get enemies(){return enemies},get gates(){return gates},get bullets(){return bullets},get shells(){return shells},get flyBombs(){return flyBombs}};
 requestAnimationFrame(frame);
-const BUILD='1127d';
+const BUILD='1127f';
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
     const m=(await r.text()).match(/const BUILD='([^']+)'/);
-    if(m&&m[1]!==BUILD&&S.mode!=='play'){location.replace(location.pathname+'?v='+m[1]);}
+    if(m&&m[1]!==BUILD&&!window.__pwOpen&&S.mode!=='play'){location.replace(location.pathname+'?v='+m[1]);}
   }catch(e){}
 }
 checkUpdate(); document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 setInterval(()=>{if(S.mode!=='play')checkUpdate();},60000);
+})();
+</script>
+<script>
+(()=>{
+
+// ==ENGINE==
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr}
+function sizeFor(level){return level<=10?5+Math.floor((level-1)/2):level<=20?11:Math.min(12+Math.floor((level-21)/12),20)}
+
+// A valid cat layout: one per row and column, no two touching (diagonals included).
+function randomPlacement(n,rnd){
+  const cols=new Array(n),used=new Array(n).fill(false);
+  function go(r){
+    if(r===n)return true;
+    const order=shuffle([...Array(n).keys()],rnd);
+    for(const c of order){
+      if(used[c])continue;
+      if(r>0&&Math.abs(cols[r-1]-c)<=1)continue;
+      used[c]=true;cols[r]=c;
+      if(go(r+1))return true;
+      used[c]=false;
+    }
+    return false;
+  }
+  go(0);return cols;
+}
+
+// Grow one color region outward from each cat until the grid is full.
+function growRegions(n,cols,rnd){
+  const reg=Array.from({length:n},()=>new Array(n).fill(-1));
+  cols.forEach((c,r)=>{reg[r][c]=r});
+  let remaining=n*n-n;
+  const D=[[1,0],[-1,0],[0,1],[0,-1]];
+  while(remaining>0){
+    const cand=[];
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+      if(reg[r][c]!==-1)continue;
+      for(const[dr,dc]of D){
+        const a=r+dr,b=c+dc;
+        if(a>=0&&b>=0&&a<n&&b<n&&reg[a][b]!==-1){cand.push([r,c,reg[a][b]])}
+      }
+    }
+    const[r,c,g]=cand[Math.floor(rnd()*cand.length)];
+    reg[r][c]=g;remaining--;
+  }
+  return reg;
+}
+
+// Counts solutions (stops at `limit`). Rows top to bottom.
+function solve(n,reg,limit){
+  const colUsed=new Array(n).fill(false),regUsed=new Array(n).fill(false),cols=new Array(n);
+  let count=0,first=null;const all=[];
+  function go(r){
+    if(count>=limit)return;
+    if(r===n){count++;all.push(cols.slice());if(!first)first=cols.slice();return}
+    for(let c=0;c<n;c++){
+      if(colUsed[c])continue;
+      const g=reg[r][c];if(regUsed[g])continue;
+      if(r>0&&Math.abs(cols[r-1]-c)<=1)continue;
+      colUsed[c]=regUsed[g]=true;cols[r]=c;
+      go(r+1);
+      colUsed[c]=regUsed[g]=false;
+    }
+  }
+  go(0);return{count,first,all};
+}
+
+function regionConnected(n,reg,A){
+  let start=null,total=0;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(reg[r][c]===A){total++;if(!start)start=[r,c]}
+  if(!start)return false;
+  const seen=new Set([start[0]*n+start[1]]),st=[start];
+  while(st.length){
+    const[r,c]=st.pop();
+    for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){
+      const a=r+dr,b=c+dc;
+      if(a<0||b<0||a>=n||b>=n||reg[a][b]!==A||seen.has(a*n+b))continue;
+      seen.add(a*n+b);st.push([a,b]);
+    }
+  }
+  return seen.size===total;
+}
+
+// Nudge region borders until the intended cat layout is the only solution.
+function makeUnique(n,cols,reg,rnd){
+  for(let it=0;it<600;it++){
+    const sols=solve(n,reg,2).all;
+    if(sols.length===1)return true;
+    const alt=sols.find(s=>s.some((c,r)=>c!==cols[r]));
+    const cells=[];
+    for(let r=0;r<n;r++)if(alt[r]!==cols[r])cells.push([r,alt[r]]);
+    shuffle(cells,rnd);
+    let done=false;
+    for(const[r,c]of cells){
+      const A=reg[r][c],nb=[];
+      for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){
+        const a=r+dr,b=c+dc;
+        if(a>=0&&b>=0&&a<n&&b<n&&reg[a][b]!==A)nb.push(reg[a][b]);
+      }
+      shuffle(nb,rnd);
+      for(const B of nb){
+        reg[r][c]=B;
+        if(regionConnected(n,reg,A)){done=true;break}
+        reg[r][c]=A;
+      }
+      if(done)break;
+    }
+    if(!done)return false;
+  }
+  return false;
+}
+
+function combos(arr,k){
+  const out=[];
+  (function rec(s,cur){
+    if(cur.length===k){out.push(cur.slice());return}
+    for(let i=s;i<arr.length;i++){cur.push(arr[i]);rec(i+1,cur);cur.pop()}
+  })(0,[]);
+  return out;
+}
+
+// Human-style solver: how much deduction does the puzzle demand? Higher = harder.
+function logicScore(n,reg,maxK){
+  maxK=maxK||3;
+  const cand=Array.from({length:n},()=>new Array(n).fill(true));
+  const rowDone=new Array(n).fill(false),colDone=new Array(n).fill(false),regDone=new Array(n).fill(false);
+  let placed=0,score=0;
+  function place(r,c){
+    const g=reg[r][c];
+    rowDone[r]=colDone[c]=regDone[g]=true;placed++;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      if(i===r||j===c||reg[i][j]===g||(Math.abs(i-r)<=1&&Math.abs(j-c)<=1))cand[i][j]=false;
+    }
+  }
+  function singles(){
+    let ch=false;
+    for(let r=0;r<n;r++){
+      if(rowDone[r])continue;
+      const l=[];for(let c=0;c<n;c++)if(cand[r][c])l.push(c);
+      if(l.length===1){place(r,l[0]);ch=true}
+    }
+    for(let c=0;c<n;c++){
+      if(colDone[c])continue;
+      const l=[];for(let r=0;r<n;r++)if(cand[r][c])l.push(r);
+      if(l.length===1){place(l[0],c);ch=true}
+    }
+    for(let g=0;g<n;g++){
+      if(regDone[g])continue;
+      const l=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(cand[r][c]&&reg[r][c]===g)l.push([r,c]);
+      if(l.length===1){place(l[0][0],l[0][1]);ch=true}
+    }
+    return ch;
+  }
+  // k regions living inside k lines (rows or cols) -> clear those lines elsewhere,
+  // and the reverse: k lines living inside k regions -> clear those regions elsewhere.
+  function advanced(k){
+    for(const type of[0,1]){
+      const line=(r,c)=>type===0?r:c;
+      const activeRegs=[],activeLines=[];
+      for(let g=0;g<n;g++)if(!regDone[g])activeRegs.push(g);
+      for(let l=0;l<n;l++)if(!(type===0?rowDone[l]:colDone[l]))activeLines.push(l);
+      if(activeRegs.length<=k)continue;
+      for(const S of combos(activeRegs,k)){
+        const ls=new Set(),inS=new Set(S);
+        for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(cand[r][c]&&inS.has(reg[r][c]))ls.add(line(r,c));
+        if(ls.size!==k)continue;
+        let ch=false;
+        for(let r=0;r<n;r++)for(let c=0;c<n;c++)
+          if(cand[r][c]&&ls.has(line(r,c))&&!inS.has(reg[r][c])){cand[r][c]=false;ch=true}
+        if(ch)return true;
+      }
+      for(const L of combos(activeLines,k)){
+        const rs=new Set(),inL=new Set(L);
+        for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(cand[r][c]&&inL.has(line(r,c)))rs.add(reg[r][c]);
+        if(rs.size!==k)continue;
+        let ch=false;
+        for(let r=0;r<n;r++)for(let c=0;c<n;c++)
+          if(cand[r][c]&&rs.has(reg[r][c])&&!inL.has(line(r,c))){cand[r][c]=false;ch=true}
+        if(ch)return true;
+      }
+    }
+    return false;
+  }
+  let guard=0;
+  while(placed<n&&guard++<500){
+    if(singles())continue;
+    let ok=false;
+    for(let k=1;k<=maxK&&!ok;k++){if(advanced(k)){score+=k;ok=true}}
+    if(!ok)break;
+  }
+  return placed===n?score:1000+(n-placed)*10+score;
+}
+
+// Same level number always gives the same puzzle.
+function makePuzzle(level,nOverride){
+  const n=nOverride||sizeFor(level);
+  const pos=(level-1)%2;
+  const capped=level>=11;
+  const pct=capped?1:[0.15,0.85][pos];
+  const K=n>=10?5:n>=9?8:10;
+  // Deduction depth allowed: 1 = 'this color is stuck in one row/col' only; 2 adds pairs; 3 adds triples.
+  const maxK=level<=6?1:level<=12?2:3;
+  // Cap on total deduction steps early on, so the first levels are gentle: 0 = every move is forced by simple elimination.
+  const capScore=level<=2?0:level<=4?1:level<=6?2:level<=8?3:level<=10?5:99;
+  const rnd=mulberry32(level*7919+104729+n);
+  const cands=[];let tries=0;
+  // only keep puzzles a person can finish by pure deduction (no guessing needed)
+  for(let pass=0;pass<2&&!cands.length;pass++){
+    const cap=pass===0?1200:300;tries=0;
+    while(cands.length<K&&tries<cap){
+      tries++;
+      const cols=randomPlacement(n,rnd);
+      const reg=growRegions(n,cols,rnd);
+      if(!makeUnique(n,cols,reg,rnd))continue;
+      const sc=logicScore(n,reg,maxK);
+      if(pass===0&&(sc>=1000||sc>capScore))continue;
+      cands.push({n,reg,sol:cols,score:sc});
+    }
+  }
+  if(!cands.length)return makePuzzle(level,n-1);
+  cands.sort((a,b)=>a.score-b.score);
+  const p=cands[Math.floor(pct*(cands.length-1))];
+  // shuffle which color each region gets
+  const perm=shuffle([...Array(n).keys()],rnd);
+  p.reg=p.reg.map(row=>row.map(g=>perm[g]));
+  return p;
+}
+// ==/ENGINE==
+const PW_TABLE=[
+'11:088888888880088862888888888722228888477777883888877777733888777777aa8a8811177a88aa81aa77a8aa88aaa99aaa88aa9a59aaaaaa99999:0583a146297',
+'11:aaaa2a88888aaaaaaa88a8aa5aa9aaaa8aa5559aaa88aa5559aa7183a5999aa718aaa997a0718a9999777778aa996666678a9966466677aa964466666:481390726a5',
+'11:7aaaaaaa83377a55aa3333777a5aa3aa4277aaaaaaa42277a7a6aa4227777a6444277977aa444219979a44a4222979aaaaa229979999aa200999aaaaa:8a463791502',
+'11:66877773aaa66666073a3a6777677333a6767777335a666777773aa996917773aa99991aa722a99991aaaa2a99111111a2a999991aaaaa949911aaaaa:25790684a31',
+'11:aaaaaaaaaaaaa77aaaaaa8a772aa9aaa807222a9888867772794888666777944113677799944436669944449336599999493665599944936669999999:7a305968142',
+'11:955555577729777777777291777aaaa22997a7a99a22997aaa9aaaa9009aa999aa9999a999aaa33399999999338989869993889888899988888444999:391a8250746',
+'11:9999aaaaaaa99799aa888a627777aa88a6227aaaa87062277aa7877667777777776777444777766671144447736711774447777777777477777777574:397a2064158',
+'11:29991166666222916666a62929166a0a6292996aaaaa999966933aa9999669333a9949999553a99495595aaa944985955aa99998555aaa77798888888:5a803729461',
+'11:8aaa5aaaaaa8aaaaaaaaa688888aaa6a68aa88aaa6668aa8aa3366481aaaaa366688aa99a329908aa9aa32990aaa9993229aaa99999999a9997777999:4628a170935',
+'11:88844489aaa82848889aaa8284488aaaa228888aaaa52288781aa55228778111557888788055778877700577777777705777773375555776333777777:5790a836241',
+'12:99936666666696666bbbb6b699969990b6b1aa99988abbb1aaaa98aabab1a2aa88aababb22aa8aaaaabb222aaababbbb77777abbbb447577aababb4477a7aaaabbb47aaaaaabb444:3972b508416a',
+'12:aaaaaabbbbbbaaaa00999bbbaaaa0009999ba1aaa00999bba1aa70099bb8a11577099888455577779868555573333866577777383866527777388886777888888886777777788888:5a69420381b7',
+'12:bbbbbbbbb888b75555b11118b0055bbbb188aa005555b1b8ab5555b5bbb8ab5555b5bbb8abbbbbbbbbbbababbbbbbbb4aaaa3bbb9944a6333bbb99946636336bbb99666666622bb9:a192506b4837',
+'12:bbb818889999bb8888888999b888aa4a8889b8888aaaaa88b888babaaaaab8bbbabb000ab8baaaab507ab8bab2bb0077bbbbbbbbbb77bbbbb666bbb7b336b666bbb7b66666bbbbb7:49627a850b13',
+'12:44b23338888b44b3366668bb44b33888888b44bbbbb8aa8b4bb0bbbbba8b4bb00bbaaaab9bb0bbbbbbbb9bb07b5b77bb99007bbb77bb900077bb17bb99977bb7777b99997777777b:374a09b62815',
+'12:aaaaaaaaaaaaaabaaabb9a1aa4bbbbb99666a4b444bb9688a4444bb29668a77b4b559698777bbb5599993777bbb5599933377b5559b97777bbb5bbb97bbbbbbbbb99bbb00bbb9999:4a197b806253',
+'12:bbbbbb777777abb99bbb2277aab9bbbbbbb7aab99bbbbb775aaa9966b7778aaa999697748aa99999977488a989977777899989987777888888880077883388180077883888877777:591307b4a862',
+'12:79988885555a798855555aaa9998553333aa9668853aaaaa99648536abba96666666aaba96669061aaba9969909aaaba9966909bbaba9966999bbbba9666699999b2999999999992:024631795a8b',
+'12:77555666666b75555500666b77777746666b7bbbb744bb6b77b34444bb6bb7bbbb4bbbbbbbbbbbbbb9bbbb88888b199bbba88bbbbb9bbbaa8bb99999bba888889929aaaaa8999929:479036182b5a',
+'12:aaaaaaaaaaaaa99aa9a488aaa99999a44aaa9996aaa44a7a99555444aa7a995554b4447795555bbb4477999355b2444799b33bb7477790bbbb77777700b11bb77777bbbb11117777:b953a8174206',
+'12:5555551112885bbbb55112885baab51122895baabbb12b795bbaaabbbb795baaabb477775bbba4447077bbaba4747777baaaa47777a7aa33aa7aa7a7aaa3aaaaa7a7aa63333aaaa7:4a68b1957302',
+'12:77aaaaa3699977aaa2a269a97aaa22226aa97a7aaaaaaa9977777aaaa995787aaa99a9998804499999b9800844449bbb888884b99bbb844444bbbbbb88884bbbbbbb118888888bbb:7586b2913a40',
+'13:7b888888844887b8aaaa88888a7b8b0aaaa888a7bbbbba666aaa7bbaaba6a6aaa77bbaaaaaaaaabbbbbba55aaa9bbbcbaaa55599222c113aa55552cccc33a55aa52ccacc3aa5aa5ccaaaaaaaaaa5cccaaaaaaaaaa:9748a13b506c2',
+'13:bbbbbb67777774b444bbbbcc77444a4b00bc7774a4aab0cccc7c4aaabb0cbcccc4aaa5bbbbccccaaa25bbbbbcc8aaa25bbccccc8aaabbbbbbcc88b1bbbbbbbc888b1bbbbbbbcc89b111bbb999999bbbbb99999939:6c7294035a18b',
+'13:3aaaccccbb0bb3aacccccbbbbb3aacccccbbbbbaaacbcbbb666baaccbcb4b6b6bccccbbb666bbbc99c556655bb8c999515555b88c9795555b5bb89979955bbbb889979955bb8888997955bbb8b829979999bbbb88:a08179352b6c4',
+'13:5588888bbbb99558bb8bbbbbb95888b8b8bbbb9555bb888b9999177bbb8bbbbb9177bb88bbbbaa7777b8bbbbbaa777bbbb0abba6777b777aabba6777774aaaaaa6774444aaccca6277334a4cccc62222244444446:618a0b37c5942',
+'13:aaabbbbbbb111aabbb8bbbbbb1aabb8886666b1aaaa8555776b9888888477669938884447769993338884276669cccc884477799cc88884477779cc8cc88ccc7990c8ccc8c997990ccccc8cc999900cccccccccc9:28c590746a3b1',
+'13:a888888cccccca88aa8888c9ccaaaaaa89999ccaa333a8999ccca888888799cccaa8aaa877ccccaaaaa4447777ca44444777227caa4477777bbbcaaa4a0b7bbbbc66aaaab7bcccc6655abbbbbbbb165555555555b:c8a27469b5130',
+'13:55bbbbbbbcc442555bbbccc4445555bb7c4444465bbbb7ccc44c65b7777bbc4cc65b7b77bbcccc66bbbbbbaccac668bbbaaaaaac688bbb93aaccc88888b93aaa1c8998bb99acccc889bbb999cccc89999999990cc:c02495817b36a',
+'13:bbbbbb55aaaaabb99b55aaabaa9b99b55abbbba9999bb4bbb77a89bbbb444b7aa99bbbbbbbb76699999bb7777769c222bb1117669cc2cb116666699cccbbbbb6c699cbbbcccbcc09ccbb3ccbbc009cccccccccccc:792604b83ac51',
+'13:b88888bbbbbbbbbb8b8bbccbbb37b8bbbbccbc137bbbbaacbbc177aaaaaacbcc17aaaccaacccc97accccaccc9997aacccccc990079acc999999997999995996649795555599644429259999966642229999996644:470c135b86a29',
+'13:4444444422bbb4cbb4bbbbbbbb4ccbbbcbb9b9b3cccccc999b9730ccc999bbb9933ccccc9bbb993cccc899999993cccc89991199cccc66699c199cccc66c9cc119ccaccccccc519caaacacac555acccaaaaaaaaaa:84ac175062b93',
+'13:77ccccccc333677777777cc36674747ccccc336744471ccc333377b111ccc3333b7bb1accc33c3bbbccccccc3ccbbcc99c95ccccbcc99cc99c99cbc999cc9cc992bccb99999cc99bbcbb88899990bbbbbb9999000:0b1935286c47a',
+'13:2088866666666008888888664400888888886640b88b88b88864bb8bb8bbb8881bbbb8877bb811ba9b777bbccc1aa9bbbbbbccccaa9bbbbbacaccaa9aaaabacaccaa9aa5aaaaaacaa9a55aaaccccaaaa555a33333:0a1c5b6392748',
+'14:ddd7888888aaaadd4777778aaaa6dd47288888aaa6dd4748aaaaaa66d4444888811a66dddd4ddd88aaa6dddddd8888a666dddd8888b86663ddddd8ddbbbb66ddddd8dbbcbbb6ddd9ddddbccc66d999900dddcc6cd9d9000d0ddcccddd905000ccccc:3c42a8bd079615',
+'14:8bbbbbbb3bbbbd88bb88bbbbbb1d88bbb8bbbbd11d8228888bcbd1dd8288a8cccbdddd8248a888ccd99d8888a88877dd9d8a88aa88788d9d8aa8aa08888d9d8aaaaaaaa88d99aaa55aaaa8dd99a5555aaaaaad9da6666aaaadddddaa6aaaaddddddd:8ac172906d4b35',
+'14:1aaaaddddd66601aaaaadddddd60aaaaddddd7dd66aaabbdd7777dddabbbdd7777ddddabbbbcc77dd3ddabccbccc7d33ddabbcccc3333dddbbbbc989999dddcbbcc999994dddccbccccc9999ddcccc99ccc9ddddc95c999999999dc999922999dddd:d0c1b7486a3925',
+'14:bbbcccc3994999bbccc8c3199999bccc8833999999bbbcc833398889ccccc888888999cc8cc8a8899995cc8888aaaaa955cc8cc88888a999ccccccc8ccaaaacccdc7cccddddaddcdddddcdaddadccdd22dddaaaaddddd2ddd0000add6dd222dd00aa:a807bd41c53692',
+'14:ccccccccc66699cddcdcdccc6229ccdddcdcd76229ccdddddcd7d929c0d888dcddd999cddd8dccddddd9cddddddddbd999dd4dddbbdbd9bbdd55dddb3bd99bdd5ddddbbbdbbbdd5dbbbbddddbbd55ddaabbbddbb55ddddaabbbbbbddddddabbbb1bb:6ac914d283750b',
+'14:dddd77777bbb4bdddcccc7bbbbbbdccc2cc0000bbbddc22cc00bbbbbd22222c05555b3d222c2c55c5bbbdcc2cccccc5bbbdcc2ccc9ccbbbbddccc1c9a99bbbddc111c9999bbbdddd99c9cc99b9dd9999ccccc9b9666689c999999969999999999999:c79bd2a6835140',
+'14:dcc54447777777dc554477777227dc5cccc777cc27dccccbcc777c27ddcddbcc7cccc7adcddbcc7c7777addddb8ccc7337adbbdbccc77c37ddbbdb1ccc7c37dddbbb11cc7c37dbbbccccccccc7dbbcccc99cccc7bbbbbb66666666bbbbbb66000000:5b241a60c738d9',
+'14:ccccccccccbbbbdcc33cccccccbbddc933c6cccbbbdcc33d66ccbbbbddcc3dddcbbbbbddcc3dddddabbaddd333d4ddabaadddd3dd88daaaaddd2dd88dd8a7ad2222dd888887ad2dd2dd885857ad22d2d585555aadd2ddd55551aaa0ddddd511111aa:b5364d72c918a0',
+'14:66ddddddbbbbbb66677ddbbbbbbb6c67dddb99bbbb6c77ddbbb9bb9bcc7cd9b9b9bb9bccccd92999999bcccdd99995a9bbcccc99cc95aaabcccccccc9999abccccc44c9aaaabcccc449999aa11cccc4999988aaa08cc8898998a3a8888888888883a:4273169b85da0c',
+'14:aaaaaaadddddd4a666aaaaadd999aa66aaaddddd993aa6daadddd999aaaddaad22d997aaaadaad2ddd97addddddd2b9997aaddcccd2bb977aaaddaadddb997addddaa11dddd7aadada51dd5d778aaaaa55d555778888aa5dd5077788aaaa55555777:db30849527c6a1',
+'14:bbb99cccccc388bbc99cc999c888bbc99c99ccccc6bbcc9999ccaca67bcc9cccccaca6bbccccccccaaa6bbcbcdddcccaa6bbbbbdddccca66b2222ddddccaa6b1112d44ddcc6611222ddcccccc611ddddcc5555d61dddddcdddddd6dddd0dddd66666:bd850a3c261974',
+'14:cccc0000222229cccc0002222299ccc00d00209991c000cdd0000991ccccccddddd911cccddadbbbd911cddddddddbd311ccc4ddddbbbb11cccdddddddbbbb7cdddddddbbb88cccddcdbbbbb8bccccccddb66bbbcc55ccc66666bb555555566bbbbb:94ad15b360c827',
+'15:0ddd588888888dd00dd88ddd88888d00ddd88d883228d00dd88dd833d22d0ddd8dd8888d2dd00dd8ddddddddddaddddddeedb9999aaddeeeeddb9b91addceeeddebbb91ddd6eeddeeeb999ddd6eeeeebbb999ddd6e6ebbbbbb99dd66e6eebbb9999dd6666e4b999799dddddeee9999779:4169c20e38a5b7d',
+'15:23dddd9cccccbbb333ddd9cddccb7b33dddddccdbbb77ddddddddcdddbb7d88d8dcdcddbb77dd888dcccdbbbb7888dddddddddbb7eeeddddeededdd7eeedeeddedeedd0eeedeeeeeeeedd0eeee5eaaaaeeeeee1eeeeeeaaeee4ee1eeee1e444444ee11e1e1ee44666eee111111ee66666:0618d3c5e749b2a',
+'15:aaaaaaaaaa39999aaabbbbbaa3997922abdddbad3997922cbbbdbaddd9998ccbbddaaadddd98bbbdddddddd9d9888bbbddd9999998e8beeeeddd96998e8888eeeddddd9ee88eeeedddd9994ee888eddddddd94ee8eeeddd99dd94e11eddd9d9dd994ee1eddd99999904eeeeed55999999:ad18295c460b3e7',
+'15:ddddddddddddddddddd2333ddd3ddddddd2223d333d3dd0ddd3333333331d00d77777333331dc0d777ee333ee1dcccaabbe6eeee1ddccaaabeeebbeedcccabbbbeeebbecccaaaabbebbbeecccaabaabbbbbeeccaa9bbabbeeeeecca999bbbbb5eeeaca94444bbb58eeaaa994bbbbb58ee:075e829d13a4b6c',
+'15:aaaaaaaaaaaaa88aaaaaaaa3aaaaa82aaabaa33a9a8882aaaba333a988862aaaba33aa9dddd222aba35a595dd4122ab3355555d54222ab355bbb55542aaabb55bbb5444cbbbbb5bbbb554ecccbcbbbeeb55ee00ccccbeebbb55e000ccbbe7bbbeee0ccccbce7ebbbee000cccceeeeeeee:d7aeb205c631849',
+'15:44eeeeeeeeccccb4ee3e33333caccbee333333aa2abbbeee333e3aaaaaabeeeeeeeeaaaeeab08888eeeeeeeaab008999e55555abbe88889e5ea55aabe8ee89eeeaaaaabe8eeedeaeaaaaaaeeedddeaea66aaae7eeeeeaaa666aae7eeaeaaaaa61aae7e7aaaaaaa6aaae77777777a66aaa:1da7e0825946c3b',
+'15:888888848888888778998888853388bbb998988855388b99998988885338bbb999998855388bbb999e98888888ebeeeee9999888ce000ee999ccc8cceee2ee99999cccce2e2eee91cccc6ce2222eeeeddc66ceee222eeeddd6cceee222eeddddddceeee2eeedeeeccceeeeeeeeeeeccca:705da413b82c96e',
+'15:eeeeeeeeeeeeeeeeee44448eaaeaeeeeeee88881aaaaabbbeeee888aaa6abbbeee880aaa66abeeedeee00066aabeedddde0066aaabeeebdddd006aaabbebbbbbdd6666abee5bbbddd63aaabbb5bcbddb6227abbbbbcbbbb62777bbbbbcccbb62277bbccbbcccbbc7779cccccccccccc77:1597a864db3ec20',
+'15:99999999999eee698ddd9d99eeedee9888d9dd92dddde99d8d9d99999dde9ddddddd9ddddde9999999d9999cde9b9a999ddd99cde9b9aa9991dddcde9bba9999944dcdd9baa9aa4444dddd9baaaaaaa44ddddbb333aa77d4dddd0b37aaaa7ddd77d057777aa77777dd55777777777777d:eb93d6c82a74051',
+'15:225999999eeee00125599999eeeeee125999996e6eeee825888966e6eeee885899996e6eea488588996666eeaa88888899666eeea8999999999eeeba99dd999ddddbeba999dd99ddbbbbba99dd999dd7baaaa99ddddddbbbbbba9cdccdddbdbaaba9cdc3dddddbbabacccc3ddbbbbaaaa:d081e25a6b973c4',
+'15:dd8888aaaacccccdd88daaeeaeeeecddddddaeaaaecccdd55daaeeeeeec4ddd555dddee3eccddd5dddeeec33ccbddddcddcccc33cdd9dccccccc33ccd9999999cc333ccd9d9dcccc333cc6d9ddddddcc23cc6d9d11dcdcccccc6d9d7dccddc0c666ddd7dcdddc00666dddddccccc00666:291e570c68a4d3b',
+'15:a33333eeeeeeeeeaaa13333e8855eeaa333e3eee8855eeaae3eee8888888eaeeeee88eeed8deeeccce88ededddccccceee8edddddccceccee8eeeeddcccecc6eeedddd7cceeeeeeeeddd77c00e9944eddd777000e9eebe2dddd7b0eeeeebe22ddddbbbebbbbbb2bbdbbbbbbbbbbbbbbbb:53c2d9b06e741a8',
+'16:ddddd99999499999ddee99fff9999ff9dee99fffff9fff99dde99f0f9996ff99deee9fef9f66f99feeee99efff6fffffe5eee9efff66faafe777eeeeef66ffaaee77e222effffcaaee77eee22fcfcc3aeee777e22fcccccce7e7cccccfcfffcce77777cfffffcccce77177cccccccccbee71177cccccbbbbeee1877cccbbbbbb:ac06b91f7e2853d4',
+'16:effffffff3333333ef8ff8fffee03bb3e88888ffeee33bb3e8e887effeebbbb3eee8eeeeeebbbbbbeeeeeeeeeeeeebbbee9eeeeaaabbbbbbee9eeeeeeaabbbbbee99eeeaaaaab11beee9eeeccaaaaaabe999ccccaacaa666999cccccaacccc66994cccccccc2cc6699dccccc55c2cc66d9dcccccc5c22cccddddddddc52222cc:4bf536c9d71e280a',
+'16:bbbbbbcccccccdd1bb23feccccccccddbb23feeececcee4dbb22fefeeeceee4db22ffffeeeee444dbbbbbffffffe44ddbbbffffafeee44ddbffffffaaaee644dbbb88f9aaeeeedddbbbb8f999eee77ddbf888f99eee77dddbff8ff99eeee77edbbffff9feefe7eedbffffffffffe7eeebbbbbf00eefe777e5bbbfffeeeeeeeee:f3a2d1ec84b69570',
+'16:bbbbbbbbbeeeeeeeb8b8b8b88eedddee48888888eeeeddeec8ccccc88eddddeec8cdeceeeeeadeeecccdeee6eeeeddeedcddee76eeeedeeedccdee777777de20ddddd777ddddde22dd9dddddddeeee22dd9999d9dfeee2229dddd9d9dffeeeef9d99d9995ffeffef9d9999f99ffeffef999333ff9ffeffff3333333fffffff1f:1302b7af69d58c4e',
+'16:ddddddddddd0bbb6ddddddfdffddddb6ddfffffdfdd5bbb6ddffeffffd55b666ffffef2eddd5bbbbfeeeeeeeeed555bafeeefe4eeeddddbaffeefe44deddaaaacffffeeededddaaaccfeeedddeddda8acffc1e88ddddda8accccee8dd888888ac99cee8dd8dd888acc9cc88dddddd78acc99c88dd8d8dd883339998888888888:bfca6057e8429d31',
+'16:ccccccccfffff3ffffff44cccfffffff11ff44ccffffbfbf1ffffcc9fbffbbbb1bfbfffffbbff77b1bbbbffbffbfb77bbbbbbbbbbbbbb77bbeeebebeeebbbbbbb2eebebbebbb88b0b22eeebbebbe888e22eeeeebeebeeeeeeee555555eeeeeeeedee55eeeeeeeeeeeddeeeeeedaaeeeaedeeeeddedaaaaaaeddddddddd6666aa:d85720e4fc139b6a',
+'16:aaaaaa7777777777a888baab7700ee7788bbbbbb77000ee788bbddbbb7e66ee78bbbdbbbeeeeeeee88bdddbb5ebbbeee99bddbbbbebebbee9bbbddddbbbeeeee9ddddbbbbcceccce9999dbbbbccec3cedddddddbbbccccce4dddddbbbbcfffee4d44dbbb2bcfffee4dd4d2222bbffeef44d44b22bbffeeff4444bbbbb11fffff:75ac0813fdb426e9',
+'16:dddd225555555555dfdd00555f99ee5edffdd005ff9eeeeedfffdd55f9999e88fffffdfff999ee88f3fffdf888898888f333fdf88a888878ff33fdfaaa8888aaf33ffffbfaaa888af3ff3fffffaaaaaaf33333fffaacaaccfff3fffaaaccaccc11f3333a3ccaacc4ffff33333ccaacc4ffff3333ccaa66c4fffff3ccccccccc4:4850dbea72931fc6',
+'16:dddddfffffffffffadaadf22fff999ffaaa22f25fff99fffaaa2222fff99ffffaaa22fffff9999ff3affff99fff9ffffaaaaaff99999eeeea999afff9999e4beaa99999f999bbbbba99aa9ff9999ccbba96a099999ccccccaaaa09999999cccca0a00a999911c8cca000aa979771888ca00aa99777778888aaaa999997888888:137590fd6e2c4b8a',
+'16:b3bbbbbaaaaaacc4bbbebbbaaaabacc4bebebbbbbbbbaaccbeeee6bbaaaaaaccbbbee66b5addccccb0bee6aaaaadcccc00bee6aeeaadcc2200ee66aaeeadcc220eee6aaaeeacc2220eeeeaaeee7ceee20e99eeee8eeeeee20e998ee8888eeeee0ee988888ffeee119999888f8fffeeef9f999ffffffeeeefffffffffffffffff:1f258c9bda40e637',
+'16:aaaffffffffffffffaaaf6666f6fd0dffa44ff6f6f6fdddffa4fffff666fffdffa444fff666fffdffa44444f6f666fddff44f4ffff3efffdf144f4fffffeddddf1fffffffeeedeedfffcccefee8eee7dfcfceeeee8888eedccccc99ee8ee8eddce555999e88eeeddceee99eee88ebbddceeeeee888bbbbddcccccc2888dddddd:0d794fa1be352c86',
+'16:3333cccc9999999932233ccc999f9799222c33c199fff779bbccccc999fff799bbbbbbc9999fd779bbbbbbccc9ffdd99b4bbbbbc99fddd99bb6bbbcc8ffffddd6b6bbccfffaadddd6666bccfaaaaaaad666bbcfffa55aaadb66bccf5555555adb66bccff555fffaab66bbff55f5fffffb666b0f55f55feeebbbbbffffffffeee:027da41863cf9b5e',
+'17:eeee4444eeeeeeeeeeaeeeeeeefceeffffeaa9eeeefffffffffaa99eegeeefefffgfaa9ee1gggeeef3gggaa9e9112gffff3ggga99e9222ggggfffgga99999998gggfgffga999ggg99ggffggfgaaa999g99ggggggggddaaa9gggg66ggg56ddaaa99gbg66g6666ddaa999gbgg666gg6d0daab9gbgg66gg66dddddbbgbgg6gg66gdbbbbbbbbbggggg6gddb7bbbbbbbbbbggg:7aeb5d6820fcg1493',
+'17:bbggg00geeeeeeeeegbbgggggeccccceeegbggccccccceeee1egggggccgceeeeeffeggggggggccecceeff66ggccggceeceeeef6gggcccgcecceffef666ggccccccaeffef6666gdcd3c55eefffgggggddd355eeffffgggddd9ddd5eeefffgg99dd9ddd5e7efffggg9d999d5557eeefg999dd99dd4777eefg9899999dd47fffef9988829ddd4777fff998999999977777ff:61f4ce0b8g739da52',
+'17:aaaaaaacc7777777caaaaa555ccc77777cg8ggaccccgccc7cccggggaaccggc7777ccggggaagcgccc7ccccgggggggggccccc9ccggggdddegggc9999cgggggggegggc1199c2ggeeeeegccccc99c2g22ee0egc9ccc9cc22222eeegc999999f2eeeeebegccee96ff2eeeeebeeeeeee6ffeeeeeebbbbbeee6f4eeeeeeeeebbefffffeeeebbbeebeeeeeffeeeeebbbbbbb3efff:351b724d06ae8g9fc',
+'17:77777777773gggggg7e7e77477777777gg7e7ee7777aa7777ggeeeee7baaaa7707ggebbbbbbaffff007ggeeeccbaaaffffg77geeeecbafaffgfg77geeccccfffffgfggggeeeeecffffggggffgeeeeeccffffgggfdgceccccccffggggfggcc8cccfcfffffffggc88ccffffcc522ffgc888cffcfc5522gggccccccccfcc55911gcc9c9cccccccc91gg6c99999999999911g:a68gc7531f92dbe40',
+'17:aaaaaaaaeeeeee2eeaaga999aage88eeeeaggggg9aaggggeggeaagaggaagggggggee5aaagggggeegeggge555aaggggeeeeegge55gggg77gefeeeeee55ggffffgffffebbb51ggfgggggggfefbbg1ggf66666gfffffbgggffffffffffffbbfffff44f33f3ffbbffccf444f3333ffbfffccf4c4fff3fffffffcfffc44ff333ddff0cfcfccccff333dffccccccccccc3ddddf:eb63827d19gc4a50f',
+'17:ddddeeeeeccccccccdddde0081c22cggcadeede0881c22cggcadeeee0811ccccgccadee00088111cgggggeeee888888gccgcgge66eebe888gcccccgee6eeeee8gggcggcg6e6eeee8888gcgggg666ee8e8888gcggfg666e88e848gg9gfff336e888848gg9gfff366e8e884gggggggge6eeee88ggg88ggggee7eeee88888gggggeeeee888e8888g5ggeeeeeeeee8888g5gg:36ag9b5d0fc18427e',
+'17:ccccccgggggg6ddddcggggc79gggggddddcgccgcc9gggggddddcgccgcg99gggdddddccccgggggggggggdd5cccg0000gegddddd5cccggeeegeeeeded5cccccegggggeeeed555cccegeggeeeedd5cccceeeeeggeeeea553cccccceeeeeaaa5fccfceeeefeeea228fcffcceccfefeaaa8ffffccccffffe1eabffffccfff4eeeeeabbfffccccf4eeffffbbbbfffffffffffff:c6d795b41g2f0e8a3',
+'17:77770gggggggggggg77a77gggeeeg8g88ga7a7gg7geegg8868ga7a7777ge8111888gaaaaaggge88888gggafafafffe8gg8ggggafffafeeeggggggggafffffdeeeeggggggafffffddeeeegggggaafffffffeeeggggga33faffff9egggbggaaffaaf99994gcbgcafffaaffff9ggcbbcafaffaaaf99g5cbbcaaafaaaff9ccccbccaaaaaaaf9999ccccc2afffffffffcccccc:41ea396d752bfcg80',
+'17:77777222777766666777e77777b776686877eee7ee7bbbb68887eeee77e7b6666608eeeeeeee7bbbbbbb8ecccegge7eebbbb88ecccegeeeeeebbgg8ec1cegeggeebbbbggee1ccg3geeefffbgg1111cggggeefggbggcc5ccccgggeegbbggac55cccccggggbgggaccccgggcg4ggbbbgadacc99ggg44bbbbgadacc99g44444gbggaaacccgggg4g4gbbgcccccgggggggggggg:7gdf8ea26b93051c4',
+'17:gggggggbbbbbgggeedddggbbbbbgbgggeeggggggggggggggeeeggggggg5ggg44geeaggggggg55gg4gggeeggg88ggg5544ggeeeggg88gg55542eeeeeggg88gggg8444444eg6688gg8g8334eeeeg1688gg888844488ef168gg888884888ceff68888ccc848ccceff6688cc8888880ccf66ffffccccc88cccf66fff7777cc888ccfffffffcc7cc8c8ccffff9cccccccccccc:905g7fbda1c2e3684',
+'17:77777777ccc5cccccd777ddd7c7cccfffcdd77ddd777ffffcccd77dddd007fcccccfddddadddddfccc9ffdggdaadddff1116ffdggdaa44df111f66fddgggaa44fff1f66fdggaaaa44ffffffffddgagga4ffeeeefffddgagaaaaeeefffefddgggagggfeeefeef8dgggggggffeeeeef83gggffffffefeeef33gggggfggfeffeef3ggggbgfggfeffeff3gg222ggggfffffff:b9g8e6af47c20d153',
+'17:fffffffffff887377ffffffffff8887777dfdddffaaff887772dddfffa9a88887772ffffafaaaa8a87872bbbbafaaaaaa88872b1bbaaaaa88887772bbaaaaaaeeee88877baagagaaaaee8e855gggggggaaeeeee885gccccggaeeeaeee85gc6ggggaeeaae8885cc6ggaaaaaaee8555cccgggggggge88585ccccgg88888485588cggcggg8008888888cgggg888000000088:e647dg1c08a2f5b39',
+'18:ccccccccceeeeeeeeec5dccccecccceeeebecdddcc1eeeeeebbbbeddd4441eeeebebeeeed4441111ebbbbbbbeedddddbbbeeeeebeeeeddffdbeeeebbebee8eddffdbb7bbbbbbb88eddffbbb7bgggbb888edffbbbbbbbgbbb8883afffffbbggggbb8883aaffgbbbbghhbb8888aaafgbbggghhhbbb0hgfffgggggghbbbhhhhgfgffgg9gghhhhh6hhgfgffg99ggggggh6hhgfggggg9hhghhhhhhhggggg999hhhhh22hhh:81c352a7eh40g9f6bd',
+'18:666666888888488fff6dddd668f888888fffdd88dd68ffffff88ffd88888888f33ff8ff0ddaaa88a8ff3333fffdddaaaaaafff3fff1fdddddffaaffffff11fdddddffaacff1f111fdfffff7fccf1111h1fdd9fdfffccff1f1h1fdddddfffffffff1hhfg222gfgfffgefg1hhfg222gfgggggffg1hhfggg2gfggg2gfggghffbgg2ggg222ggghhhhhgg222222g2ghhhhhhhgggggg2gggghhhh5hhggggggggggghh555hh:c57hd419628be30gaf',
+'18:ggggggggg88aaaaaaagfffgffgg8aadaaaaagffffffg88aadddadagggfggff33aa4ddddagfggggff933aaaabddffffffff93aaaaabbbf6f6999993ababbb2266669h9333ababbbbb99969h333aababhbbb9e999h333bbbbbhhbbeee9ehhbbbbhbbhbbbeeeeehhbhhbhbhhb0beecc7hhhhhbhhhhb0beeeccchhhhbbhhhhhbeeccchheehbhhhbbbbeeccccce1hhhhhbbhbeeeceeeeeehhhhhhhbeeeee55eeeeeeeeeeb:a7ec6bh930dg4f2815',
+'18:aaaaaaaa6666662222ah00a3aaa6c2222212ah000333a6cccgggg2ah000333h6ccccgg22ahh0000hhccggggg22aahhh0hhhccccccg22aahhhhh77cc77gggg24aaahee7cccc7gg222ddd5hee77c777gg222ddddhee7777eggggggdhddhee77e7eggggggdhhhhee77eeeegggggddddhhee7ebeggggfgdhhddheeeebeggggffddhhhheebbbbgggggf8ddddhheebebbgffff8ddddeheebebbb999f888deeeeeeeebb999f:eg7961a03d8c5hb4f2',
+'18:hhhb444422eeeeeeeehhhbe4eeeeeceeeeeehhbbeeeccecccecccehb0bbeccceccceeecehb0beecbcccccccccchbbbbbbbbbbcaaacaahbhbdddbbbcccaaca5hhhbbdddbb8caaaaa5hbbbbdccbccccfafafhhbbddccbbccffffff7hdbdcccbbccccccffhhdddccccccfffffffhhhhdcccgccccccf6fhgghccccgggcccff6fhhgg11ccgg9ccfff66hhgccccgg99ccfff66hgggccggg99gccfff6hhgggggggggg366666:85d27ehafb031g496c',
+'18:1188888gggeeeeeeee11g888ggeeeggee0ed1gggg88ggeggggeeddgggbg88ggeggegedddgbgbggggggggeeeed6bbbbbbggeegeecedd677bbbbbggeeeeeeedd7bbbgbbbgegeegeeedbbggggggggggggggedbbghhghgffghgddgedbb33hhhgg44hgdddddb33hhhhhghhhgdgggdbbbh9hhhhhhhggg2gdbhhh9h9hhhhgg222ggbhhb999hahhgggg22gbbhb59hhaagggaaaagbbbb59hhhaggaagaagbb99999aaaaaaggggg:1f5chdg0b8a27e3946',
+'18:fbb6bbh44cccccccccfbbbbbhh4hccdccc55ffbbbbhhhhcddcdcc5ffbhhhhffhcdddddc5ffbbbbbfhhhhdhdcc5fbbbfffffhhhhhddccfbbbffffffhhdddddcffbbffffffhdd9dcdcffbbbbbf2hhdd9dcccffbbfbbf22h999dcgcffbffffff2707ggggcfbbbfff777777gg7gcfffffaff7aa77777ggfeffaaff7aaaa111ggeeaaaaf77aggggggggaaaaffff7aaaaaaaagaaaafaaa7a8aaaagag333aaaaaaaaagggggg:3846h5cfd9b7ge02a1',
+'18:hhhhffffggggggaagghhfffffgg55gaaaaaghhhfffhhgg5ggggggg4hffhhhgg555eggegghhhhhhhhhhh5egeeeghhhhhhhhheeeeeeeeghcc88hhche66666eeghhc8hhhceeeee6666ghccchhhcceeeee6g6ghcccbbbcce77ee6g6ghhhccccceee7e9gggghccc999ce7e7e99ggghh99999ce7779990gd3h99ccccccc799999d339cc9cccc7779222d399cc99cc977992ddd3999c99c9999992d22333999999992222221:6c80b24da579f31geh',
+'18:1ffg77777777777eeehhfgggg7g777g77eeehhffgg77gggggg77eehhfhggg777g87777eehhfhhgggg7ggg7eeeehhffhghhgggee7770ehffhhhhggccce7e4eehhffhggggecee7e4eahffhhgdggecceeeeeahhhhhhhggeeccce6eabheehhhhggeceee6eebhheeeeeeeece6e66ebheeeheh99eee6666ebhhhhhhh933eeee6eebb5hh999993ee6666e5b5hhh992933eeee6e555hh2222233e6666e5hhhhh333333eeee6e:0e3b5gaf6h4d9c1827',
+'18:ggggggg33gdddddhheg666ggg3gggdfddhheg6g666g3gffffddhheggggg6gggfgfddddheggeg66gaffgfddcdheggee6ggafggddhddheeeeeeggggghdhhhhhe777eeggghhhhhhehee7778eeeghhghhhehhe8788eggggggghheh2e8888eeggg5ggghee2e88888eeeg559ghheee818eeeegg5hhhheebe81888eegg5heheeebe1188eeeee55eheeebb88888888e5eeeeeebb8004e88ee5ebbbbbbb8804eeeeeeeeeeeeee:8da5e7c62g9bf40h13',
+'18:8fffffffggggggg777efffefffggfgggggg7eeffefeffffggggcc7eeeeeeeeeffgcggc77effffefffffgccccc7effffffaffggccgcc7eeeehhfffg5gccgcc7hehhhh99fggggggc77heeh9999fgggggccc7hehh94fffgggg6c777hdh999fffggcc6cc77hhh999999gccc6ccc7h2hh9gg9ggggccc777h2hh99gggggccccc73h22299g9g1gggcb773h22229g99ggcccb073h2hh299999gcgbb077hhhh29ggggggggbb77:0b8gc7a6251d3h9f4e',
+'18:gggggggggggggg2gggggggggdddggggggggg00gccggdggdddggdgg00g9ddgdddddggdddg99g99dgdddddgddddd99996ddddedddd1ddde9dddddeeeddde1111eddeedeeddddeea111edeedd5eeddddeahaaeeeedd5edddeeeaaaaeeeeeeeeeedeeeaaaafeeeefeeedde8eaeaafffefffeeeee83aeeafeeeeffffeee83aaeeffeeefbfbeee83aaeeffeeefbbbe7e33333effffffbfbb4e3e333effffffffb44eeeeeee:e530b41hf6gc7d8a29',
+'19:ffffhhhhhhhhbbb2bbbffhhhh33hddeeebbbbbfffh333hhdee1eiibbbfhhhh3hhhdeeeeiiiiifffff3hhdddedeeiiiiffhf33hhhdddddeeeeiffhhh33hhd9heeeeeeiffhhh44hdd9hheieiiifcchhh4hd59hheiiiiifccchhhhdhhheeiiiiifffchcchhhhheeeeeeiafcchcccchhhhheii8iafcchchchheeeeeeiiiff6ccchhhhhheiiiiiiff66ccchhhhgeeieiiigg06ccchggggeeeeiiigg06ggchggg7eeeeiiiggggggcgggg77eeeieiggggggggg77777eeeei:ficg84a69b1h053e27d',
+'19:4444fffffffffffffffgfffffbffbbbfff777fgfddffbbfffbf777777gggddffbbbbbffffff7ggggeffffffbb222f77gggheffeeefbbbbbbb78ghhefeeheebbhhhb778ghheeehhbbbhhbhb7bggheeh99hhbhhhbbbbbghhheh99hhhhhhhhhhbghghhhhhhhhhhhbhhbbgggghhbhhhbhbbbbh5bgggghbbbbbbbbccbbbbgggghhbhhh3bbbcbbcbgg0hhhbhh33bcccbccbg00h0hhh333bbicccii000000hhhh36biiiiiih00h0hhh3336aaaaai1hhhhhhh333aaaaaaii1:35g4f709168hea2dbic',
+'19:hh9999dddddaaaacccch99hdddhhddddcccccch9hhhhhhhhhd3cccdcchhhhhhdddddd3cddddchihhhddhdhhddddcdcchiihhd6hhhhhhdccccchiiihhhhhhhdddc88cchiihhiihhhhddfc8cc1hiihhiiihhhffff8771iihhiiihhhhif008871iiiiiiiiihhifff8771i2iiiifihhiiff88111iiiiiifiiiiiiffffffigiiiififfffffbbbbf4giggififbbbbfbffff4ggggffifggbbbbffff4g4geffffgggbbbbbff444ggffgfffggbgffff4ggggggggggggggf5ff:b2c936eifdh158a047g',
+'19:ggggggggii77eeeeeeehhghghggiiiiiieieeehhghhhhggggiiiiiiiihgggghhhhgiiiiiiiiihghgghhihiihh00hiichghghhiiiiiihhhhiichghhhhi9999ihhhiicchghhhiiiihhihhhhhhhhhhbhiihhhhhhhh88h8fddhhiihhhh6hhh8888ffdhhhhhhh66h888hh85fddhh66666hhhhhh88ffddh33h6666668h888ffddhhhhh666h68888hfddddhhahhhhh6hhhhhffdfdhhahahh66h2222ffffdhaahaah66hh222d444ddaaaahh6hh1112dddddaaaahhhhhhhh12:ag8cei793bd0514f62h',
+'19:h5599999999ddd22222h555999ddddddd42222hhh99f99999ddggg2g2hh99ff99dd9ddeggggghh9fff9ffddddeeegeghh99ff9ffddeeeeggeghh9fff99f0ddddeecegha9f999ffffdddeeceehaafff9ffffffeeeeeehaaaff99ffiiffeeeeehhhffffff33iiiieeiefhhfffff333iiiieiiifhffff7fffiiiieeiiifhh7777fbbibiiieeiif777ffffbbbbiieeiiif7fffffbbbbbbiieiiiffffff8888bbbieeeeif11fff866ibibiieiiif1ffiiiiiiiiiiiiiii:2ei7cf9gd30ah5b4681',
+'19:gggffffffffffcchhhhgggffgggffehhhhhhhhggggggfffeeeeeehehhgggggfffgee8eeeeeehddddgfffggggeeehehhggdggf9999ggehhhhhhgddggggggggeeehhhhhggdddddgaageheehhhhggggggggaggehhhhhhhggg2222ga6eeheeeehhggg2gggggeeeeeehhh7gg22gggbbbbeehhhih7gg22gggbb5beeeehih7gg21gbbbb5bbbbihihhg22gggbbb5555iihih4222igggi55i5iiiiii422iiiggi5ii55i3i4i4iii0iigi55iiii334i4i0000iiiiiiii333444:d4fb06c859i273aheg1',
+'19:dddiiiiiiiiiiiiiiiidddddi4444iifiiiaiid666dd4444iifiiaai3gg66gii4iiiiffiiaaaggg6g1iiiffffiiiiaaggg6giiggffiiiiiiaag666giiiggffffffiiag6g6gggggggfiiiiiiig6g6667ggiiffffichig6gg66gggiiififichig6ggggggiiiifiiiccigggg8gggggiiiicccci8ggg8gggggiibiiccii82228g99gbbbbbbccce80088g9ggbbeeebbcce80888g99gbeeebbbcce8888eee9995eeebbbee888ee8eee999eeebeee888888eeeeeeeeeeeee:09ig582b6hdfc317ae4',
+'19:ffffff6ffffffffffffffefffffeeeefffiifffdeeeeeeeefff5ffiiffdeee3dffeeee5fiiifdddddddffeeee5ffiifdggffffffffffffffifddgfggffbbbbf00biiidggfggffbbbffbbbiiigggfgfffffbbbbhiiiiggffgfbbbbbbbbhaa1iggfggbbbbbcbbbhaa14ggggggccbccbbbhhh11ggcccggcbchhhbbhh11ggcgggcccchhbbbhhhhgccggccgchhhhhbhhhhgc8gggggch2h9hhhhhhgcggcccccc2h99h9hhhcccgc7999c2229h99hhccccc77799999999999:6135d0eg4fi8h9b2ca7',
+'19:deddffffffffff66666dddfccffif6f666b666ddfffffiif6f66bbb66d1fiiiffii666666bb611fffiiii00666666b6f11fiii8i066hh66bb6fffffff8i0h6hhhbbbbfiifffiiihh66h2bbbbiiiffiiiihh64hbbhhbifffiiihhhh64hbhhhbiiiiiiihiihhhhhhbbbiiihhhhhhiiiihbbbb5iihhiiiiiiiiihhbhbbighhhi99999hihhhhbbighggii999hhhhhhhhbigggiii9h999hhbbbbbigggii99h99hhhhh7bbigiiiiihhhhh333777biiiiiiih33333aaaa77:150b927e4cai6h83gdf',
+'19:iiiii8888888gg777eeiiicii88iii88gggg2eicccii8iiigg88gg22eiccciiiiiigg888gg2eiicciii99igg88ggeeeiiici9999ggg8gggggecccci9444gggggghggecciiiii4hhbbgghhgeeiccccii44hhbbghhggeiiciciih4hhdbbbhggeiiciiiihhhhhbhhhhheiccciihhhfhhhhheeeeiciiihh6hffhehhheeeiiii666655fheheee11i00i6ffffffheeefe1e000iififfhhhhhffeee00ffiiifffhhhhfffffffffffiffffhffffaaa3fffffffffffffaaaaa:e6g425ca8bdf79h13i0',
+'19:99bbbbbbbcdddd888889bbbbbbbccdddd88888997bbibb6cccd88iiif9977biibbbddddiiiff9777bbiibidiiiiifffg7bbbbbibiiiiihifffgggbggbiiihiihhhfhfgbbbgbbbbihhiihhhhfgbbbgb22bbhhihhhfhfgggggbb222hhiihhfffgeeeggb222hhhhhhhffgggeeghhh22hhhhffffgggegghh2222h3h33ffgegeghhhhhh2h3hh334geeeggg1hhhhh333344gggeegg11eehhheeee4ggeeeeg1eeehhhe45e4gggaeeeeeeeehee4444aaaaaaaeeeeeeeeee04:9e80a1c26b5fdi74g3h',
+'19:bbbbg22ggggggddaaaabgggggggggdddddddaabg6ggbbbggdddddhhhabb6gggbgggdggddhhhab66gbbbgggddggdhhhabbbbbbbbgggggdddhhhbbbbbggggg9gg9ddddhbcbb775gg9999999ddhbccbb75599939999ddhbccbb775cf99hhh999hbccccc55cfhhhhhhh9hbbcccccccffhhhhh99hbbcbbccffffhhhhhhhhbbcbcccfffhhfhheeh1bbbbbc8ffffffheeeh1i00cccfffeeeeeeehhhi0iicffeeee444ehhfhiiicccffeee4f44fhffiifffffffffffffffff:5hc293d4b7g8ai6f1e0',
+'20:jjjjjjjjjhhhhh999999jjjcjjjddddddhhh9999j88c1jddhdddhhh99h9hj8cccddhhhddhhh9hh9h8828ccdddhddhhhhhhhh82288ccddhhhhccaaaah8888ccddddddhccahh3h8c888cccdccccchhhhhhcc88888cccchhhhhhghhcc88cc8chcc7hgghggghcc888ccchhhhhhggghhhcccccchhhhhgghhgghhhcccccccchcggghgghhheccc444cchccbghhg6hheccc44ccccccbghgg6fhecc44444bbbcbghgg6fffcccccc445bbbgggf66ffcccic44bbb00fffff6ffcciic4bbibb0iiiff66fccciiiiiiiiiifffffff:e1462fi0db5cjg3h8a79',
+'20:000ggggggggggggiiiii0ggggggggggggggigiiiggg111dddggggggggii4ggggg1ddddiigggiiiiigggggdddidiigigiifffggggddiiidiiiiiiifffgddddddiiii66iihhhcfgddidiii6666iihhhhhfgggiiiiii6iiiihhhhffgggiigggiiiiiffhhfffgggiigiiiii8ifhhhfffggggggg777788ffffffjgeeg55g7777a888fffjjggeg55g777aafffffjjjgeeggfg7f77affff2fjjggeegf77fffffffffffjgeeeeffffffffbffjfjjggggeeef3ffbfbbfjjjj999gee3333fbbbffffjj9eeeeffffffbbffjjjjj:13j57cif9eb84ag2dh60',
+'20:eeeeeeeeeeeeeggggaaceeeeeeeiiie0iigcccaceddeeeeeeieeiigcccacddddee57eiiiicgggcacdd22eee7eeiicccgccccdd2eeee7eeeiicccccccdd2eeee77eiiiccc9ccce22eeee77iii8c9999c8ee2ejjee7ii888888888ee2eejee7iiii8hh8h88ee2ejjeeeeeeiihhhhh8eeeejeee1eiiihhhhhh8eefjjjee1eehihhhhhh8ejjjjeee11ehhhhhhh88jjjjjjj11jejj6hjjhhhjbbbjjjjjjjjjjhhjhhhjbbbbbbjhhjjhjjjjh44jjjbjjbjjhjjhjhjjhh4jjjbbjbjhhjjhjhhhhh4jjj3bjjjhhhhhhhhhhhh:hbe6c0g18i7a29df4j53',
+'20:9999999gggggaeeeeeee99b9g9gg9ggaaaaaeee59bb9g9g99gggggaaeeee99b9ggg99gdgggeeeehe69b99999ggdgfgggehheb9bb99999gdgffeeeeeebbbb9gggggddfeeejjjebb9b99ggddddeeejjjeebb999bbgggggjjjjejjebb9bbbbbbbgjjj33eejebb9bbbibbjgjeeeeeejeb99b7iibbjgjeejjjeeebbbbbbibjjgjeejejjeebbbiiiib4jgjjjjeeeeebbbbibbbijjjeejee8eebbibii2biijjeee888eebiiiiiiiijjeee88888eb00iijjjjjjjjeeee8eec0ciiiiijijjee1ee8eecccciiiiiijje111eeee:cjgi0da59f74b8h631e2',
+'20:dddddddddiiiiiiihh7hddddiiiiiiiiiffiihhhdd3ddidiffiiiiffihhhdddcdddiiffiiffhiihhddcccddiiiffiffhhhhhddccddddiifffffffffhccccdcciic2ff9fff9hh5cdddccccccff999999jccdccccffcffff9j9j9jccccccfffff9f99j9jjjcccgcccgf0f999jj9jjjcccggcggf0jjj99j9jjjeeeggcg000jgjjjjjjjjgggggggggggggggjj1jjggaabgggjjjjjjjjj1jjgggbbbg888jj88jj111jgbbbgbgg8jj886jj188jgbbggg8888jj88jj18jjgbggggggg8jjj888888jgggg44gg888888jjjjjj:if2jb7a06hc91835dge4',
+'20:h88bbbbbiiiiiiieee6ehh8hhhbiieeeeeeeeeeehhhhbbbieeeeiiieeeeehhhhbibiiiieeeiiiiiehccccibbbbiieiieeeeehhhhiiiibiiieieeeieeiddhhhhiiiiiiiiiiieeihhhhhhhiiggiiiieeeeiihi3hi11iggiiii99eeihhiiiii1iggii9999efihhiiigiiiigii99ffffihhhigggggggga90ffffiiihiig7777gaaa0f55figihhigggg7gggaaff55igiihi4ggg7g77a55555iggiiiigig777ga5555aiggiigiiigjggga5aaaaigggggigigjggaa555aaiiggigggggjggga555aaiiiiiiiiiggg2aaaaaaa:i250371g48ehfj6b9dac',
+'20:jjjjjjjjjffjjjjjjjjjjjj9j99jjjj3jiijjjjjjj99999j9jjjjijjhhjjbb0999999j9iiijhhjjjbbb9jjjjjj9iijjjhhaacbb99999j99ii66jhhaaccc9ee9999iiiijjhaaacce9eeee999i5ijjhhaacceeeeeeiiii5888hhaacceeieiei88888hhhhhaceeeiiiei8i8iiihhhhhceeiiieeiiiiiihhhhhhceeeiiiiiihhhhhhh77hccceii2iiihhhhiih77heeeeie2iiiiiiiihhh7heeeeeeei11ihiihhh777eedeeeee11ihiihhhhh7eddddeehh1hhhhhhh777ggdggggghhhh4hhhhhh7ggggggggg4444hhhh777:9bi20e7cfjgdh164835a',
+'20:99999088888jjjjjjjjj9hhhh88ii8jjggjgijcj99hiiiii888jjgggijcj9hhhihiii888iiiiijcj999hihddi888888ijjcj99hhhhddiiiiiiiijccc999hddddiii6iijjjjcchhhhhdidi6666iiijjjchdhhddidiiifffjjjjcchddhddiddiifeejjjccbhddhdiiidifffeffjccchhddddiiiiffffffjffchhhdddddiiifccfffffc3hhd77diifffcccfcccc3hdd77diffffffcccffchhhd7ddiffaaffff4fachhh77ffffaaaaaafffach7771111f5acccaaaaach777711ffaaaacaccccchhh111ffaaacccccc2cc:5f82i1eacjd7304gb96h',
+'20:ajjjjjjjjjjjjjjjjjjjccj00cjjjjjjhhjjhjjjcjj0cccccjjjjhjhhhjec00000bcjjhjhhjjjhjec0bbb0bchhhjhjjhjhhhcccbbbbccchjhhhhhh3hcbbb6cbchchjjh2hhhggcbcccccchhhhhh2hggggccc999chhcch222222hgcccc99cccchhh22hhhhgc999999hhcch55hhggggcccc9hhhhchhhhhhhhgg449899hhhhhhhhhggggg44999hh9999hhhhhhhhg44ff9h99hhhhhhdhgghg444f999ffhhhdddhhghg4fff999fhhhhdhhhhghgffff999ff1ddddiigghgffff9fffffdddiiiggggffffffddddddd77iiigg:0bj26i47g5ca31e8h9fd',
+'20:ggdgaaaahhhhhhhhhhhfggdgg4aaaaaahhhhfhhfg55gggahhaahh1hfffffgg55gaahhhhh11hhfhffiggggiaiiihh111hhhffigiggiiihhhc1hhhhhffiiiigiiihihcccchhhhfi777giiiiihcchhhfhffiiiigihhhhhhchhhffffeiiiiihiiiiccjhhhfffeeeiiihieiiiij3hffffeieiiiiieiejjjfhf99feiiieeiieeeeejffff99eeiiieieee0jjjjfjjj9eeebbeiiej0jfffffj99ebbbeeeiejjjfjfjjj2jeebeeeeeeejjjjjjjjjjebbbbb66eej888888jjjebbbeb6eeejj8jjj8jjjeeeeeeeeeej888jjjjjj:25036cf1hbe9ja4id7g8',
+'20:aaaaiiiiiiigg00gggggaiaiijiggggggggghghgaiiiijjggggghhghhhhgaijjijjjg99hhhghghhgfjjiijgggg9hhgggghhgjjjjijjggggh1gggghhgjiiiijj22ggh1gggghggjjjjjj22ggghhhhgghggjj3333gggghhhghhhhhhj33gggggeggggg5h77hhjj333gggehhghgghh77hj33ggggeehhghhhhh7hhjj3gggcceehhhhhhh77hjj3gggcbeeehhhh777hh333gccceeeehh77776hh3g3gcccccehhe77d777h3gggc8c8ceheee7dd7dh33ggg888ceeeee77dddd3gggggccccccceeeed4d33ggggggcccccddddd4d:d24a03c6jeb197h85fig',
+'20:hhhbbbb55bbbbbbbbgggh3hbbbb5bbbbdbbbggggh3hb6bbbbbbbdbdbba1gh33b66b66bdbdddaaaaahhh66666bbdbbbdddddahhh6bb66bbddddddddddhh66bbbbbdddjdjddjddhhh666jjbjjjjdjdjjddhhh4hhjjjjjjjjjdjjddhhhhhejejjjjjjjjjdddh8hhheeeejjcccjjjddd88hhhefeejjjffjjjjjd88h99effefjfffjjjjjdhhh9eeefffjjjffffjjdh99999eeeffjffiifffdh9h9909iifffffiiidddhhhh9999iiiifiiiiiddhhhhhhh99iiffffi2iiih99hhh99iiiiiiii277i999999999999iii77777:h7i1j92d3ac40e85bg6f',
+'20:gg1111edeeehhhhhhhhhgg1ggeeeeeeeh3h3hhhhggggeeggeghhh33333hhgccggegggghghh33hhhhccggggghggggh33333hhccggggghhghgh339933hccggg8gchhhgh3h993hhccccgcccchhhhhhh9hhhcc5ccc9999h999999hh4c55cc9999999hhhh9hhh7bcc99hhhhhhhhh9999h7bccc9h9h9hh99h6hh9h7bbbc999h9999hhhhhhh77b9999hh90hhhhhaaaa77b9bb9hh900haaaaafa77bbbb999999aa22aaai77777bbb9jj9jaaaiaai7bb77b9999jjjjjaiaai7bb7bbjj9999jjjaiiii7bbbbbbjjjjjjjjjjjii:728c9d53j14f0aiehbg6',
+'20:777777777777iiiiiii4aaa7jj7jj776666iiii4jaj7jjjj66666i666iiijaj7777j616iiiiiiiiijajj77jj66iiiiiiiiiijajjjjjjjjjiiifi8iigjjjjj9jjfffifffi8iigjdjj999j99fffiii8iggjddjj9999ffjfi888iigjjdj999fffjjjjhhiiigjddj9j9fjjjjhjhh3iggjddjjjjjjjjhhhhhiiigjdddddjjhhhhbbbbiiggjddjddjj22hhhhhhhhghjd5jddjjj22222hgghghjjjjjdjjjje2hhhgggghjjjjjddjjje2hhggghghj0jddddeeeeehhghhhhhj000dccehheeehhhhhhhjjjjdeeeehhhhhhhhhhh:j0c94ha8e3gdfi2b6157',
+'20:iiiiiiiihhhhhhhhhhhhjjjjjijihiiiheeehhhhjj2jjijiiieiieehhhe1jj2gjjjjjieeeeeeehe9jj3gggjjjjjejjjeeee9j3333gjggjjjjjee9999jjj3gggggjjeeje99ee9j3j3g4g5555eeeeeee99j3j3f4ffjj5eeejjeeeej333fffjjjjeejjjjjeejj33jfjjjjjejjeeejjejjjjjjjjjjjjjjjeeeeejjd666j6jjjaajeebbeejdddd6666jaaeje8bbeejdd666jjjjaaejeebeeeddd66jjjjjeeeeeebeceddd66jdjdjj7eeebbbccdd66jjdddd77eeeebeccddjjjjjjjdddd0eeeeecddddddddddddeeeccccc:97j241g5a6e8cf30hbdi',
+'20:ddddddddiiiccibbbbbbddiiididi2iicibbbibbdiiiididijiiciiiiibbddiiiiiiijjiiiiiiiibdf55iiiiiijiijiiiiibdf00iiiijjjiijijjjiidf00ffiiiijijjij6jjedff00fifijjijjii66jedfff0fifiijjjjii6jjed77fffffijjiiiii6jjjd7777fiiiijjjiji6j6jd7d77ffffiijjjji6j6jddd777ggffijjjjj666jd8dd78gggggjjjjjj66jd888788gggjj44jjjjjjdd8888ggjjjjj444411jdd8hh8ggghj44444991j3ddhh8gghhjjj9999919ddhhhhhhhjjjjjj99999dhhhhhhhhhhjjjjaaa99:e9c13b2hj6a475dig08f',
+'20:cc6cccccccciiiiiiiiiccccciicccciiiiigiiicccciiiccccccciggggic2iiiiii9999iciggggi22ijji9999iiiciig8gg22iiji9i9i4iiiiig88g22ijjiiiiiiiieiggg8g00ijjjiieeeeeeiifg8gjiiijiiidedeiiiiff88jiijjijjdedeeiee1f88jijjjiijddddeeejfff8jijjiiijdjjje3ejfff8jiijijjjdjhjjjjjjjffjjijjjjjjjhhjjjfbjjfjjjjhjjjhhhhjjffbbjfjjhhhjhjjhhhjffbbajfjjhhhhhjhh7hjffbjajfjjjjjjhjhh7jjjffjjjfjhhhhhhjh777ffffffffjjhhhhhhhh755fffffff:24i17a50bgjd83ehf69c',
+'20:iiihhhhhhhh993ddddddbbihihiihddd33djjddjbbiiiiiihdddddddjddjbb5ihhhhhdjjjddjjjjjbiiihhjdddjjjjjjjjjjbbbihhjdjd4jeeejjc88bbbiijjjjjeeeejjjc88biiiiiij6eeejejjjcc8bbiijiajjjjjjejffcc8biijjjajjjjjjejfffccbiiiijjjj7jjjejffffciiiiiiijj7j7jejffffciggggijjj7j7jjjffcfcigggiijjj777jjjfjcfciggg2iij77777jjjjcccgggggijjj7j777jjjcccgggjggggjjjjj770cc7cgjjjjggggj7jj7700c7cgjggjgjgjj777777717cgggjjjjjjjjjj777777c:bd925ac8j603g74i1fhe',
+'20:777ccccccccc999999997cccciccchc99h999999gfccciicihh9hhh99999gfgccgiiihhhhhh99966gfgcggggiih0hh999366gggggiiiiii0hh963336ggggggggiiiihh966366gjgjjgiiihhhhhh66666gjggjgiiijjjhhh11666gjjgjgjjjjjhhhh666665bjjjjjjjjjhjhh6h666jbbjjjjjjjjjjheehh66jjbjbjjjjjjjjhhhhhh6jjbbbjjjjjjhhhhh6666jjjjbjjjjjjjjhhhhh66jjjjjjjjddjhhhh44446jaaajjjjddhhhhhh4442jaajjajddjjhjhh44442aaaaaajjdjjjjhhhhh44aaaa8aajjjjjjh444444:2c71bg68fh0ea3d9j5i4',
+'20:eejjj7777jjjjjjjjhhheejjjjj77jj0jjhhhhjhejjjjjj77jhhjhhjjjjhejjjjjjjjjhhjjjjhhhheeebjjjhhhhhhjhjhhhheebbbbjfffddhhhhh1hheeebfbjjfffdhhhhhhhceeebfbfffdddchchcchcaeebfbbbfdccccccchhceebbf3fffddddciicccceebff3ffdddcdccicc55bbbf333ffffcccci9c5cbfffffffiifciciiicccbffgfgffiiiiiiicccicbbfgggffiicciiiiiiicbffffgffcccccc6iicicbff2ggffccciicciccccfff2gg8fcccciiciiiccffffg888888ciiiiii4cfggggg8ccccccccccccc:7bd92h8a05jgcf1e36i4',
+'20:88888888888887777777888ee8eeeee8888877778488eeeejeeeee88887788jjeeeejeeeee8jj870888jjjeejejeeejjj770ijjjeeejjjjjeejgggggij6jjjjjhjjeejjggggcij666hhhhjjejj1gccccijjjhhhhjjeeej1ggggcijijijhhjjjjjjj2gggcijiiijjhhjjaaaj2jgcciiijjjjjjjjdaajjjjcjiiiijjiijjjdajjjjjjjbiiiiiijjjddddddddjjiiijjjjjdddjdddjjddjiiiiiiijd9djdddjjjddiiiiiiijjjdjdddjjdddiiiiii55jjjjdjjjjjjdiiiiii5555jjjj33j3jjiiiii55f5jjjjjj3333j:d51ajg2e4fbi80c936h7',
+'20:j000000000hhhhhaaa77j000j0j00hhahhhaah77jj00jjjj0hhaaaaahhhhjjjjjh110hhhaaaahhihcj5jjh11111hhhaahiihjj5jjhhhhhhhhhhahhihj55iiihhhhhhhhhhhiihj5555iiiiiihh44hhiihj555555ijjii444bhihhjjjjjjiijjji4iiiiihhgjjjjjjjjjjiiiddiihhgjjjiiiiiiiijiidihhigggjjjjjjijjjiidiiiigjgggggjjjj66iiddii9gjgffjgjj6j66iiidi99gjjjjjjjj666666iddddgggjjejj666666iiiiddeggjeej8866iiiidiiddeggjejji8i6ii2idddddeeeee33iiiii2222222d:9ib70g2hfce31j4a58d6',
+'20:eeeeeeee9hhhhhhhhhhhe6e6eddh9h999h2hgghhe666eeeh9992222hgghhe66eehhhhh9hhhhhgghhee6ehhehhhhhgghgghhhe66eeeeehhgggghghhhh666661hhhhhgggggghh0aaaa11hhhhhhgggghhh07agaa1hgghhgghhhhhh077gaa1hgghhggghih000ggggahhhghgghhhiiii0gggggghggggiiiiii000g4gg4ggggggggg8iiiiig4gg44gggjjg5588iiiig44444ggcjgg5j888iiigg44g44gjjjjjj8jjjiigg4gggggggggjjjjjiii44444gggbbbgbbbjjjj344444gggbgbgbbbjfjjj44ggggggggbbbbffffff:46da71530if9ec8h2jgb',
+'20:cccjjiiiiiiiffgggg22ccccjjjijjiiiigjgj22cjjjjjjjjjjiiigjjjj2cccccjjjjjjiddj6j6jjcjjjjjiiiiiiidj666jbccccjjiijiadddj66jjbcccccjjijjaaddj66jbbhhhcjjjjjjaadjjjjjbbhhccccjjjjajddjjeeebhhhhhcjjbjjjjjjj88ebhh11cccjbjbbbbjjj8ebh11111cjbbbbbjjjeeebh011bbcjbbbbjjbjjjjbhh11bbbjjjbbbjbbbjbbhhhhb9bbbjjbbbbbjjjbhb3bb9bbbbjbbb7bbbbbhbbbbb7bbbbb7b77b7bbhbbbb777bbb77777b77bhb4bb77777b75777777bhh44b77777775557777b:djeh9b8aig641f5207c3'
+];
+// ===== Levels 11+: hand-built table (see generator notes) =====
+const PW_T0=11;
+const PW_TAIL=24; // last N table puzzles are 20x20; later levels reuse them (rotated/flipped/recolored)
+function tablePuzzle(level){
+  const len=PW_TABLE.length,idx=level-PW_T0;
+  let bi,round;
+  if(idx<len){bi=idx;round=0}else{bi=len-PW_TAIL+((idx-len)%PW_TAIL);round=1+Math.floor((idx-len)/PW_TAIL)}
+  const[nn,rs,ss]=PW_TABLE[bi].split(':'),n=+nn;
+  let reg=Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>parseInt(rs[r*n+c],36)));
+  let cells=Array.from({length:n},(_,r)=>[r,parseInt(ss[r],36)]);
+  if(round>0){
+    const t=(round*3+level)%8;
+    const mp=(r,c)=>{if(t&1){const x=r;r=c;c=x}if(t&2)r=n-1-r;if(t&4)c=n-1-c;return[r,c]};
+    const nr=Array.from({length:n},()=>new Array(n));
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++){const[a,b]=mp(r,c);nr[a][b]=reg[r][c]}
+    reg=nr;cells=cells.map(([r,c])=>mp(r,c));
+  }
+  const sol=new Array(n);cells.forEach(([r,c])=>{sol[r]=c});
+  const perm=shuffle([...Array(n).keys()],mulberry32(level*977+5));
+  return{n,reg:reg.map(row=>row.map(g=>perm[g])),sol};
+}
+// ===== /Levels 11+ =====
+
+
+// ================= UI =================
+const COLORS=['#ffd84d','#2ec4c6','#5bb8f5','#b5764f','#ff9b4a','#a8e890','#f48fb1','#b39ddb','#cfd3d8','#ef7b72','#e8b4f0','#6fa8a0','#d9c27a','#8fa5e8','#f2a5a5','#7ac943','#c87fb5','#f7e08a','#5fbf9a','#a0a0e8'];
+const $=s=>document.querySelector(s);
+let save={level:1,solved:{},auto:false};
+try{const s=JSON.parse(localStorage.getItem('pawsitions-v1')||'null');if(s)save=Object.assign(save,s)}catch(e){}
+function persist(){try{localStorage.setItem('pawsitions-v1',JSON.stringify(save))}catch(e){}}
+if(!save.unlocked){let m=0;for(const k of Object.keys(save.solved||{}))m=Math.max(m,+k);save.unlocked=Math.max(1,save.level||1,m+1)}
+if(save.pv!==3){if(save.prog)for(const k of Object.keys(save.prog))if(+k>=11)delete save.prog[k];save.pv=3;persist();}
+// auto-save the puzzle in progress (board, lives, time) so leaving/closing resumes it
+// 1 hint per level, +1 more per level for every 20 levels reached (21+: 2, 41+: 3 ...)
+const hintsAllowed=lv=>1+Math.floor((Math.max(1,lv)-1)/20);
+const hintsLeft=()=>G?hintsAllowed(G.level)-G.hints:0;
+let savedT=null;
+function flashSaved(){const e=$('#pw_saved');if(!e)return;e.classList.add('show');clearTimeout(savedT);savedT=setTimeout(()=>e.classList.remove('show'),1100)}
+function saveCur(){
+  if(!G)return;
+  save.prog=save.prog||{};
+  if(G.won||G.over){delete save.prog[G.level];persist();return}
+  const el=G.started?Math.floor((Date.now()-G.t0)/1000):G.elapsed;
+  save.prog[G.level]={board:G.board,lives:G.lives,elapsed:el,hints:G.hints,wrong:[...G.wrong]};
+  const ks=Object.keys(save.prog);if(ks.length>12)delete save.prog[ks[0]];
+  persist();flashSaved();
+}
+
+const boardEl=$('#pw_board');
+let G=null,cells=[],timerId=null;
+
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tick(){if(G&&G.started&&!G.won){G.elapsed=Math.floor((Date.now()-G.t0)/1000);$('#pw_timer').textContent=fmt(G.elapsed)}}
+function startTimer(){if(G.started)return;G.started=true;G.t0=Date.now()-(G.elapsed||0)*1000;clearInterval(timerId);timerId=setInterval(tick,500)}
+
+// Puzzles are built in a background worker so big grids never freeze the screen; next level is prefetched.
+let worker=null;const cache={},waiting={},asked={};let loadToken=0;
+function resolveLevel(level,p){cache[level]=p;const w=waiting[level]||[];delete waiting[level];w.forEach(f=>f(p))}
+function syncFallback(){worker=null;Object.keys(waiting).forEach(l=>setTimeout(()=>resolveLevel(+l,makePuzzle(+l)),30))}
+try{
+  const src=[mulberry32,shuffle,sizeFor,randomPlacement,growRegions,solve,regionConnected,makeUnique,combos,logicScore,makePuzzle].map(f=>f.toString()).join('\n')+
+    '\nonmessage=function(e){postMessage({level:e.data,p:makePuzzle(e.data)})};';
+  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  worker.onmessage=e=>resolveLevel(e.data.level,e.data.p);
+  worker.onerror=()=>syncFallback();
+}catch(e){worker=null}
+function getPuzzle(level,cb){
+  if(level>=PW_T0){cb(tablePuzzle(level));return}
+  if(cache[level]){cb(cache[level]);return}
+  (waiting[level]=waiting[level]||[]).push(cb);
+  if(asked[level])return;asked[level]=true;
+  if(worker)worker.postMessage(level);else setTimeout(()=>resolveLevel(level,makePuzzle(level)),30);
+}
+const busy=()=>!G||G.won||G.over||boardEl.classList.contains('loading');
+
+function renderLives(){
+  $('#pw_lives').innerHTML=Array.from({length:3},(_,i)=>'<span class="heart'+(i<G.lives?'':' lost')+'">❤️</span>').join('');
+  saveCur();
+}
+
+function loadLevel(level){
+  level=Math.max(1,Math.min(level,save.unlocked||1));
+  level=Math.max(1,level);
+  Snd.release();
+  clearInterval(timerId);
+  $('#pw_win').hidden=true;$('#pw_over').hidden=true;
+  boardEl.className='loading';
+  $('#pw_lvltxt').textContent='Level '+level;
+  $('#pw_sizetxt').textContent='building…';
+  $('#pw_timer').textContent='0:00';
+  $('#pw_prev').disabled=level<=1;
+  $('#pw_next').disabled=level+1>(save.unlocked||1);
+  const token=++loadToken;
+  getPuzzle(level,p=>{
+    if(token!==loadToken)return;
+    if(!(save.hearts>=1))save.hearts=3;
+    G={level,n:p.n,reg:p.reg,sol:p.sol,board:Array.from({length:p.n},()=>new Array(p.n).fill(0)),hist:[],started:false,t0:0,elapsed:0,hints:0,won:false,over:false,lives:save.hearts,wrong:new Set()};
+    save.level=level;persist();
+    try{const pr=save.prog&&save.prog[level];
+      if(pr&&pr.board&&pr.board.length===p.n){G.board=pr.board.map(r=>r.slice());G.elapsed=pr.elapsed||0;G.hints=pr.hints||0;G.wrong=new Set(pr.wrong||[]);$('#pw_timer').textContent=fmt(G.elapsed);}}catch(e){}
+    build();render();renderLives();
+    boardEl.className='';
+    $('#pw_sizetxt').textContent=p.n+'×'+p.n;
+    getPuzzle(level+1,()=>{});
+  });
+}
+
+function build(){
+  const n=G.n;
+  boardEl.innerHTML='';cells=[];
+  boardEl.style.gridTemplateColumns='repeat('+n+',1fr)';
+  const thin='1px solid rgba(0,0,0,.28)',thick='3px solid #1d1d1f';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    const el=document.createElement('div');
+    el.className='cell';
+    el.style.background=COLORS[G.reg[r][c]];
+    el.style.borderRight=c<n-1?(G.reg[r][c]!==G.reg[r][c+1]?thick:thin):'0';
+    el.style.borderBottom=r<n-1?(G.reg[r][c]!==G.reg[r+1][c]?thick:thin):'0';
+    el.appendChild(document.createElement('span'));
+    el.addEventListener('click',()=>tap(r,c));
+    boardEl.appendChild(el);cells.push(el);
+  }
+  sizeUnits();
+}
+function sizeUnits(){
+  if(!G)return;
+  boardEl.style.setProperty('--u',(boardEl.clientWidth-6)/G.n+'px');
+}
+window.addEventListener('resize',sizeUnits);
+
+function conflicts(){
+  const cats=[];
+  for(let r=0;r<G.n;r++)for(let c=0;c<G.n;c++)if(G.board[r][c]===2)cats.push([r,c]);
+  const bad=new Set();
+  for(let i=0;i<cats.length;i++)for(let j=i+1;j<cats.length;j++){
+    const[a,b]=cats[i],[x,y]=cats[j];
+    if(a===x||b===y||G.reg[a][b]===G.reg[x][y]||(Math.abs(a-x)<=1&&Math.abs(b-y)<=1)){bad.add(a*G.n+b);bad.add(x*G.n+y)}
+  }
+  return{bad,count:cats.length};
+}
+
+function render(){
+  const{bad}=conflicts();
+  for(let r=0;r<G.n;r++)for(let c=0;c<G.n;c++){
+    const v=G.board[r][c],el=cells[r*G.n+c],sp=el.firstChild;
+    sp.className=v===2?'cat':v===1?'x':'';
+    sp.textContent=v===2?'🐱':v===1?'✕':'';
+    el.classList.toggle('bad',bad.has(r*G.n+c));
+  }
+  $('#pw_undo').disabled=!G.hist.length||G.won||G.over;
+  const hl=hintsLeft();
+  $('#pw_hint').disabled=G.won||G.over||hl<=0;
+  $('#pw_hint').textContent='💡 Hint ('+Math.max(0,hl)+')';
+  $('#pw_auto').classList.toggle('on',!!save.auto);
+  $('#pw_auto').textContent='Auto ✕ '+(save.auto?'ON':'OFF');
+  saveCur();
+}
+
+function snap(){G.hist.push(G.board.map(r=>r.slice()));if(G.hist.length>300)G.hist.shift()}
+
+function autoMark(r,c){
+  const g=G.reg[r][c];
+  for(let i=0;i<G.n;i++)for(let j=0;j<G.n;j++){
+    if(G.board[i][j]!==0)continue;
+    if(i===r||j===c||G.reg[i][j]===g||(Math.abs(i-r)<=1&&Math.abs(j-c)<=1))G.board[i][j]=1;
+  }
+}
+
+function tap(r,c){
+  if(busy())return;
+  startTimer();
+  const idx=r*G.n+c,g=G;
+  let v=(G.board[r][c]+1)%3;
+  if(v===2&&G.wrong.has(idx))v=0; // already proven wrong: skip the cat state
+  if(v!==2){snap();G.board[r][c]=v;render();Snd.sfx(v===1?'x':'clear');return}
+  if(G.sol[r]===c){ // correct
+    snap();G.board[r][c]=2;
+    if(save.auto)autoMark(r,c);
+    render();Snd.sfx('cat');checkWin();return;
+  }
+  // wrong guess: lose a life, flash red, mark the cell ✕
+  G.lives--;G.wrong.add(idx);save.hearts=Math.max(0,G.lives);persist();
+  G.board[r][c]=2;render();renderLives();
+  cells[idx].classList.add('oops');
+  boardEl.classList.remove('shake');void boardEl.offsetWidth;boardEl.classList.add('shake');
+  Snd.sfx('buzz');
+  if(G.lives<=0){G.over=true;clearInterval(timerId);newRun()}
+  setTimeout(()=>{
+    if(G!==g)return;
+    g.board[r][c]=1;cells[idx].classList.remove('oops');render();
+    if(g.over)gameOver();
+  },450);
+}
+
+// hearts are permanent for the whole run. Out of hearts = the run ends and you start again from level 1.
+function newRun(){
+  save.bestLevel=Math.max(save.bestLevel||0,G.level);
+  $('#pw_overtxt').textContent='Your run ended on level '+G.level+(save.bestLevel>G.level?' (best: level '+save.bestLevel+')':'')+'. Hearts don\'t come back between levels, so every guess counts. Every puzzle can be solved by logic alone.';
+  save.hearts=3;save.level=1;save.unlocked=1;save.prog={};persist();
+}
+function gameOver(){
+  Snd.hold();Snd.sfx('lose');
+  setTimeout(()=>{if(G&&G.over)$('#pw_over').hidden=false},300);
+}
+
+function checkWin(){
+  const{bad,count}=conflicts();
+  if(count===G.n&&bad.size===0)win();
+}
+
+function win(){
+  Snd.win();
+  G.won=true;tick();clearInterval(timerId);
+  boardEl.classList.add('won');
+  const prev=save.solved[G.level];
+  save.unlocked=Math.max(save.unlocked||1,G.level+1);
+  $('#pw_next').disabled=false;
+  let earned=false;
+  if(prev==null&&G.level>=25&&save.hearts<3){save.hearts++;G.lives=save.hearts;earned=true;renderLives()}
+  const best=(prev==null||G.elapsed<prev)?G.elapsed:prev;
+  save.solved[G.level]=best;persist();
+  const nextN=sizeFor(G.level+1);
+  let t='Time '+fmt(G.elapsed)+' · '+G.lives+'/3 ❤️'+(G.hints?' · '+G.hints+' hint'+(G.hints>1?'s':''):' · no hints');
+  if(prev!=null)t+=' · best '+fmt(best);
+  if(earned)t+='\n❤️ +1 heart earned!';
+  if(nextN>G.n)t+='\nNext up: '+nextN+'×'+nextN+' grid.';
+  $('#pw_wintxt').style.whiteSpace='pre-line';
+  $('#pw_wintxt').textContent=t;
+  render();
+  setTimeout(()=>{$('#pw_win').hidden=false},700);
+}
+
+$('#pw_undo').onclick=()=>{if(busy()||!G.hist.length)return;G.board=G.hist.pop();render();Snd.sfx('undo')};
+$('#pw_reset').onclick=()=>{if(busy())return;snap();G.board=G.board.map(r=>r.map(()=>0));render()};
+$('#pw_auto').onclick=()=>{save.auto=!save.auto;persist();render()};
+$('#pw_hint').onclick=()=>{
+  if(busy()||hintsLeft()<=0)return;
+  let row=-1;
+  for(let r=0;r<G.n;r++)if(G.board[r][G.sol[r]]!==2){row=r;break}
+  if(row<0)return;
+  startTimer();snap();
+  for(let c=0;c<G.n;c++)if(G.board[row][c]===2)G.board[row][c]=0;
+  G.board[row][G.sol[row]]=2;
+  if(save.auto)autoMark(row,G.sol[row]);
+  G.hints++;
+  render();Snd.sfx('hint');
+  const el=cells[row*G.n+G.sol[row]];el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  checkWin();
+};
+$('#pw_prev').onclick=()=>loadLevel(G.level-1);
+$('#pw_next').onclick=()=>loadLevel(G.level+1);
+$('#pw_replay').onclick=()=>loadLevel(G.level);
+$('#pw_retry').onclick=()=>loadLevel(1);
+$('#pw_nextlvl').onclick=()=>loadLevel(G.level+1);
+
+function openPicker(){
+  const p=$('#pw_picker');p.innerHTML='';
+  const total=Math.max(1,save.unlocked||1);
+  let lastN=0;
+  for(let l=1;l<=total;l++){
+    const n=sizeFor(l);
+    if(n!==lastN){const h=document.createElement('div');h.className='grp';h.textContent=n+'×'+n;p.appendChild(h);lastN=n}
+    const b=document.createElement('button');
+    b.textContent=l;
+    if(save.solved[l]!=null)b.classList.add('done');
+    if(G&&G.level===l)b.classList.add('cur');
+    b.onclick=()=>{$('#pw_pick').hidden=true;loadLevel(l)};
+    p.appendChild(b);
+  }
+  $('#pw_pick').hidden=false;
+}
+$('#pw_levels').onclick=openPicker;
+$('#pw_restart').onclick=()=>{if(!confirm('Restart from level 1 with 3 hearts? Your best times are kept.'))return;save.hearts=3;save.level=1;save.unlocked=1;save.prog={};persist();$('#pw_pick').hidden=true;loadLevel(1)};
+$('#pw_closepick').onclick=()=>{$('#pw_pick').hidden=true};
+
+// ================= SOUND (WebAudio chiptune, no files) =================
+let pwActive=false;
+const Snd=(()=>{
+  let ctx=null,master,mGain,sGain,noiseBuf,timer=null,step=0,nextT=0,hold=false,unlocked=false,keep=null;
+  const st=Object.assign({music:true,sfx:true,track:0},save.sound||{});
+  if(!(st.track>=0&&st.track<=3))st.track=0;
+  let S=60/138/4;
+  const mf=m=>440*Math.pow(2,(m-69)/12);
+  const CH=[{r:45,a:[69,72,76,81]},{r:41,a:[65,69,72,77]},{r:48,a:[72,76,79,84]},{r:43,a:[67,71,74,79]}];
+  const PROG=[0,1,2,3,0,1,2,3];
+  const _=null;
+  const MEL=[
+    [81,_,_,81,79,_,76,_,72,_,76,_,79,_,_,_],
+    [77,_,_,77,76,_,72,_,69,_,72,_,76,_,_,_],
+    [79,_,_,79,76,_,72,_,76,_,79,_,84,_,_,_],
+    [83,_,_,83,81,_,79,_,74,_,79,_,71,_,67,_]];
+  const ARP=[0,1,2,3,2,1,2,3];
+  function ensure(){
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+      ctx=new AC();
+      master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);
+      mGain=ctx.createGain();mGain.gain.value=.17;mGain.connect(master);
+      sGain=ctx.createGain();sGain.gain.value=.4;sGain.connect(master);
+      noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    }
+    if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
+    return true;
+  }
+  // iOS mutes WebAudio when the ringer switch is off; a looping silent <audio> flips it to "playback" mode.
+  function silentKeepAlive(){
+    if(keep)return;
+    try{
+      const n=4000,b=new Uint8Array(44+n),v=new DataView(b.buffer);
+      const w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+      w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+      for(let i=0;i<n;i++)b[44+i]=128;
+      keep=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));
+      keep.loop=true;keep.volume=.01;
+      const pr=keep.play();if(pr&&pr.catch)pr.catch(()=>{});
+    }catch(e){}
+  }
+  function tone(type,f,t,d,vol,dest,to,atk){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);
+    if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(atk||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.03);
+  }
+  function noise(t,d,vol,type,freq,dest){
+    const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    src.buffer=noiseBuf;f.type=type;f.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    src.connect(f);f.connect(g);g.connect(dest);src.start(t,Math.random()*.5);src.stop(t+d+.02);
+  }
+  function schedArcade(i,t){
+    const bar=Math.floor(i/16),k=i%16,ch=CH[PROG[bar]];
+    // bass
+    if(k%2===0)tone('triangle',mf((k%8===6)?ch.r+12:ch.r),t,S*1.7,.9,mGain);
+    // arpeggio
+    tone('square',mf(ch.a[ARP[i%8]]),t,S*.9,bar>=4?.16:.3,mGain);
+    // melody
+    if(bar>=4){const m=MEL[bar-4][k];if(m!=null)tone('square',mf(m),t,S*2.2,.42,mGain)}
+    // drums
+    if(k%4===0)tone('sine',150,t,.12,1,mGain,45);
+    if(k%8===4)noise(t,.11,.55,'bandpass',1800,mGain);
+    if(k%2===1)noise(t,.03,.18,'highpass',7000,mGain);
+  }
+  // ---- BLOCKS: a falling-blocks style folk march (traditional tune, A minor) ----
+  const BL=[ // [step in bar, midi, length in steps] per bar, 16 steps per bar
+    [[0,76,4],[4,71,2],[6,72,2],[8,74,4],[12,72,2],[14,71,2]],
+    [[0,69,4],[4,69,2],[6,72,2],[8,76,4],[12,74,2],[14,72,2]],
+    [[0,71,6],[6,72,2],[8,74,4],[12,76,4]],
+    [[0,72,4],[4,69,4],[8,69,8]],
+    [[2,74,4],[6,77,2],[8,81,4],[12,79,2],[14,77,2]],
+    [[0,76,6],[6,72,2],[8,76,4],[12,74,2],[14,72,2]],
+    [[0,71,4],[4,71,2],[6,72,2],[8,74,4],[12,76,4]],
+    [[0,72,4],[4,69,4],[8,69,8]]];
+  const BLR=[45,45,40,45,38,48,40,45];
+  function schedBlocks(i,t){
+    const bar=Math.floor(i/16)%8,k=i%16,r=BLR[bar];
+    for(const n of BL[bar])if(n[0]===k)tone('square',mf(n[1]),t,S*n[2]*.9,.4,mGain);
+    if(k===0||k===8)tone('triangle',mf(r),t,S*3,.9,mGain);
+    if(k===4||k===12)tone('triangle',mf(r+7),t,S*3,.7,mGain);
+    if(k%4===2)tone('square',mf(r+24+(k%8===2?0:7)),t,S*.7,.09,mGain);
+    if(k===0||k===8)tone('sine',140,t,.1,.9,mGain,45);
+    if(k===4||k===12)noise(t,.09,.4,'bandpass',2000,mGain);
+    if(k%2===1)noise(t,.025,.12,'highpass',7000,mGain);
+  }
+  // ---- THINK: slow, calm, spacious. Soft pads and sparse plucks for long puzzle sessions ----
+  const TH_CH=[[50,57,62,65,69],[46,53,57,62,65],[43,50,55,58,62],[45,52,55,61,64]];
+  const TH_SC=[62,65,67,69,72,74,77,79];
+  function schedThink(i,t){
+    const bar=Math.floor(i/16)%8,k=i%16,ch=TH_CH[bar%4];
+    if(k===0){for(const m of ch)tone('triangle',mf(m),t,S*15,.34,mGain,0,S*5);tone('sine',mf(ch[0]-12),t,S*15,.6,mGain,0,S*2)}
+    const h=((i*2654435761)>>>0)%1000;
+    if(k%2===0&&h<340){const m=TH_SC[((i*7+bar*3)%TH_SC.length+TH_SC.length)%TH_SC.length];tone('sine',mf(m),t,S*5,.34,mGain);tone('sine',mf(m+12),t+S*.02,S*3,.07,mGain)}
+    if(k===0&&bar%2===0)tone('sine',100,t,.2,.5,mGain,48);
+    if(k===8)noise(t,.25,.05,'highpass',9000,mGain);
+  }
+  // ---- DRIVE: mid-tempo synth pulse, minor key ----
+  const DR_R=[45,41,48,43],DR_T=[[69,72,76],[65,69,72],[72,76,79],[67,71,74]];
+  const DR_H=[[0,69],[3,72],[6,76],[8,74],[11,72],[14,69]];
+  function schedDrive(i,t){
+    const bar=Math.floor(i/16)%8,k=i%16,r=DR_R[bar%4],tr=DR_T[bar%4];
+    if(k%2===0)tone('sawtooth',mf(r+(k%8===6?12:0)),t,S*1.6,.5,mGain);
+    tone('square',mf(tr[(i%3)]+12),t,S*.8,.07,mGain);
+    if(bar>=4)for(const h of DR_H)if(h[0]===k)tone('square',mf(h[1]+(bar%4===1||bar%4===3?-3:0)),t,S*2.4,.3,mGain);
+    if(k%4===0)tone('sine',130,t,.13,1,mGain,42);
+    if(k%8===4)noise(t,.12,.5,'bandpass',1700,mGain);
+    if(k%2===1)noise(t,.03,.15,'highpass',7500,mGain);
+  }
+  const TRACKS=[{name:'ARCADE',bpm:138,len:128,f:schedArcade},{name:'BLOCKS',bpm:150,len:128,f:schedBlocks},{name:'THINK',bpm:84,len:128,f:schedThink},{name:'DRIVE',bpm:118,len:128,f:schedDrive}];
+  function pump(){
+    if(!ctx)return;
+    const T=TRACKS[st.track];S=60/T.bpm/4;
+    while(nextT<ctx.currentTime+.15){T.f(step,nextT);nextT+=S;step=(step+1)%T.len}
+  }
+  function startMusic(){
+    if(!pwActive||!ctx||timer||!st.music||hold)return;
+    nextT=ctx.currentTime+.06;timer=setInterval(pump,30);
+  }
+  function stopMusic(){if(timer){clearInterval(timer);timer=null}}
+  function persistSt(){save.sound={music:st.music,sfx:st.sfx};persist()}
+  const api={
+    st,
+    unlock(){
+      if(!ensure())return;
+      if(!unlocked){unlocked=true;silentKeepAlive()}
+      startMusic();
+    },
+    toggleMusic(){st.music=!st.music;persistSt();if(st.music){if(ensure())startMusic()}else stopMusic();return st.music},
+    // tap the 🎵 button: ARCADE → BLOCKS → THINK → DRIVE → off → ARCADE ...
+    cycleMusic(){
+      if(!st.music){st.music=true;st.track=0}
+      else if(st.track<3)st.track++;
+      else st.music=false;
+      stopMusic();step=0;persistSt();
+      if(st.music){if(ensure())startMusic()}
+      return st.music?TRACKS[st.track].name:'MUSIC OFF';
+    },
+    toggleSfx(){st.sfx=!st.sfx;persistSt();if(st.sfx&&ensure())api.sfx('cat');return st.sfx},
+    hold(){hold=true;stopMusic()},
+    release(){hold=false;if(unlocked)startMusic()},
+    pause(){stopMusic();if(ctx&&ctx.state==='running')ctx.suspend();if(keep)try{keep.pause()}catch(e){}},
+    resume(){if(pwActive&&ctx){ctx.resume();startMusic();if(keep)try{keep.play().catch(()=>{})}catch(e){}}},
+    sfx(name){
+      if(!pwActive||!st.sfx||!ctx||ctx.state!=='running')return;
+      const t=ctx.currentTime+.01;
+      switch(name){
+        case'x':tone('square',330,t,.06,.5,sGain);break;
+        case'cat':tone('square',660,t,.07,.55,sGain);tone('square',990,t+.07,.12,.55,sGain);break;
+        case'clear':tone('triangle',260,t,.09,.7,sGain,150);break;
+        case'buzz':tone('square',660,t,.05,.45,sGain);tone('sawtooth',150,t+.06,.22,.6,sGain,80);break;
+        case'lose':[392,330,262,196].forEach((f,i)=>tone('sawtooth',f,t+i*.16,.2,.6,sGain,f*.9));break;
+        case'undo':tone('square',500,t,.08,.45,sGain,300);break;
+        case'hint':[784,988,1175,1568].forEach((f,i)=>tone('square',f,t+i*.07,.1,.45,sGain));break;
+      }
+    },
+    win(){
+      api.hold();
+      if(!pwActive||!ctx||ctx.state!=='running'||!st.sfx)return;
+      const t=ctx.currentTime+.05,n=[523,659,784,1047,784,1047,1319];
+      n.forEach((f,i)=>{tone('square',f,t+i*.11,i===n.length-1?.7:.13,.5,sGain);tone('triangle',f/2,t+i*.11,i===n.length-1?.7:.13,.8,sGain)});
+    }
+  };
+  return api;
+})();
+const unlockOnce=()=>{if(pwActive)Snd.unlock()};
+document.addEventListener('click',unlockOnce,true);
+document.addEventListener('touchend',unlockOnce,true);
+document.addEventListener('visibilitychange',()=>{if(pwActive)document.hidden?(Snd.pause(),saveCur()):Snd.resume()});
+let pwToastT=null;
+function pwToast(t){const e=$('#pw_toast');if(!e)return;e.textContent=t;e.classList.add('show');clearTimeout(pwToastT);pwToastT=setTimeout(()=>e.classList.remove('show'),1400)}
+function syncSndBtns(){$('#pw_mus').classList.toggle('off',!Snd.st.music);$('#pw_sfx').classList.toggle('off',!Snd.st.sfx);$('#pw_sfx').textContent=Snd.st.sfx?'🔊':'🔇'}
+$('#pw_mus').onclick=()=>{const nm=Snd.cycleMusic();syncSndBtns();pwToast('🎵 '+nm)};
+$('#pw_sfx').onclick=()=>{Snd.toggleSfx();syncSndBtns()};
+syncSndBtns();
+
+
+const pwEl=document.getElementById('pw');
+let pwLoaded=false;
+function pwOpen(){
+  pwActive=true;window.__pwOpen=true;try{localStorage.setItem('gaterushb.last','pw')}catch(e){}pwEl.classList.add('open');pwEl.scrollTop=0;
+  try{document.querySelector('meta[name=theme-color]').setAttribute('content','#f4efe6')}catch(e){}
+  if(!pwLoaded){pwLoaded=true;loadLevel(save.level||1)}else sizeUnits();
+  Snd.unlock();
+}
+function pwClose(){
+  try{localStorage.setItem('gaterushb.last','')}catch(e){}
+  setCmLabel();
+  Snd.pause();pwActive=false;window.__pwOpen=false;pwEl.classList.remove('open');
+  clearInterval(timerId);
+  if(G&&G.started&&!G.won&&!G.over){saveCur();G.elapsed=Math.floor((Date.now()-G.t0)/1000);G.started=false;} // timer resumes on next tap
+  try{window.__pwRestoreTheme&&window.__pwRestoreTheme()}catch(e){}
+}
+document.getElementById('pw_exit').onclick=pwClose;
+window.__pwOpenFn=pwOpen;
+function setCmLabel(){try{const b=document.getElementById('cm');if(b)b.textContent=(save.level>1||(save.prog&&Object.keys(save.prog).length))?'🐱 CONTINUE CAT PUZZLE · LEVEL '+save.level:'🐱 PLAY CAT PUZZLE'}catch(e){}}
+setCmLabel();
+// reopening the page drops you straight back into Pawsitions if that's where you left off
+try{if(localStorage.getItem('gaterushb.last')==='pw')setTimeout(pwOpen,50)}catch(e){}
+window.__pwDbg={get G(){return G}};
+window.addEventListener('keydown',e=>{if(pwActive){e.stopPropagation()}},true);
+window.addEventListener('keyup',e=>{if(pwActive){e.stopPropagation()}},true);
+
+
+})();
+</script>
+
+<script>
+/* keep the screen on while you're playing; lets go after 10 minutes with no touches */
+(function(){
+  let lock=null,last=Date.now(),vid=null;const IDLE=10*60*1000;
+  async function acquire(){
+    if(document.hidden)return;
+    try{if(navigator.wakeLock&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){lock=null}
+    if(!lock)startVid();
+  }
+  function startVid(){
+    try{
+      if(!vid){vid=document.createElement('video');vid.setAttribute('playsinline','');vid.setAttribute('muted','');vid.muted=true;vid.loop=true;
+        vid.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none';
+        vid.src='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAM1bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAA+gAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAl90cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAA+gAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAPoAAAAAAABAAAAAAHXbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAKABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABgm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAUJzdGJsAAAAtnN0c2QAAAAAAAAAAQAAAKZhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALGF2Y0MBQsAK/+EAFWdCwAraewEQAAADABAAAAMAoPEiagEABGjOPIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAVoAAAFaAAAAAYc3R0cwAAAAAAAAABAAAABQAACAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAABQAAAAEAAAAoc3RzegAAAAAAAAAAAAAABQAAApAAAAAJAAAACQAAAAkAAAAJAAAAFHN0Y28AAAAAAAAAAQAAA2UAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAACvG1kYXQAAAJ6BgX//3bcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MSBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MCBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0wIHdlaWdodHA9MCBrZXlpbnQ9MjUwIGtleWludF9taW49NSBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTEwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAA5liIQFP///D0UAASq/gAAAAAVBmiAU9QAAAAVBmkAU9QAAAAVBmmAT9QAAAAVBmoAS9Q==';document.body.appendChild(vid)}
+      const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{});
+    }catch(e){}
+  }
+  function release(){try{if(lock)lock.release()}catch(e){}lock=null;try{if(vid)vid.pause()}catch(e){}}
+  function touch(){last=Date.now();acquire()}
+  for(const ev of['pointerdown','touchstart','keydown'])window.addEventListener(ev,touch,{capture:true,passive:true});
+  window.addEventListener('pointermove',()=>{last=Date.now()},{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last<IDLE)acquire()});
+  setInterval(()=>{if(Date.now()-last>IDLE)release();else acquire()},15000);
+  acquire();
 })();
 </script>
 </body>
