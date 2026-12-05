@@ -121,6 +121,40 @@
   #pw button{font-family:inherit}
   #cm{margin-top:10px;padding:12px 22px;border-radius:12px;border:1px solid rgba(255,190,220,.55);background:rgba(244,143,177,.2);color:#ffe1ee;font-size:16px;font-weight:800}
 </style>
+<style>#sm{margin-top:10px;padding:12px 22px;border-radius:12px;border:1px solid rgba(255,220,150,.6);background:rgba(247,185,46,.22);color:#fff1cf;font-size:16px;font-weight:800}</style>
+<style>
+#sl{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:linear-gradient(#a9ddf8,#d8f0fc 55%,#9db8e8);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+#sl.open{display:flex}
+#sl *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#sl .hud{flex:none;display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 2px}
+#sl .hud .mid{flex:1;min-width:0;text-align:center;line-height:1.15}
+#sl .lv{font:900 16px system-ui;color:#2c3a66}
+#sl .tr{font:700 11px system-ui;color:#2c3a66;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sl .ib{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:#fff;color:#2c3a66;font-size:17px;box-shadow:0 2px 0 #8aa;padding:0}
+#sl .qb{height:34px;flex:none;border-radius:17px;border:0;background:#2c3a66;color:#fff;font:800 14px system-ui;padding:0 12px}
+#sl .stage{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center}
+#sl canvas{display:block;touch-action:none;position:static}
+#sl .saved{position:absolute;right:10px;top:calc(48px + env(safe-area-inset-top,0px));font:800 11px system-ui;color:#2e9d5b;opacity:0;transition:opacity .3s;pointer-events:none}
+#sl .saved.show{opacity:1}
+#sl .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,30,60,.45);z-index:5}
+#sl .ov.show{display:flex}
+#sl .cardx{background:#fff;border-radius:22px;padding:22px 20px;width:min(86vw,340px);max-height:84vh;overflow-y:auto;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:slpop .3s ease;touch-action:pan-y}
+@keyframes slpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+#sl .cardx h2{margin:0 0 6px;font-size:25px;color:#2c3a66;-webkit-text-stroke:0;text-shadow:none;font-weight:900;line-height:1.15}
+#sl .cardx h1{margin:0 0 4px;font-size:40px;-webkit-text-stroke:0;text-shadow:none;background:linear-gradient(#f7b92e,#e3342b);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sl .cardx p{margin:0 0 16px;color:#5a6488;font-size:15px;line-height:1.4}
+#sl .bt{display:block;width:100%;border:0;border-radius:14px;padding:13px;font-size:17px;font-weight:800;color:#fff;background:#2fb24c;box-shadow:0 4px 0 #1f7a33;margin-top:10px}
+#sl .bt.alt{background:#5f7ae0;box-shadow:0 4px 0 #3c52a8}
+#sl .bt.gray{background:#9aa3bd;box-shadow:0 4px 0 #6d7590}
+#sl .bt:active{transform:translateY(3px);box-shadow:none}
+#sl .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:4px}
+#sl .grid .tg{grid-column:1/-1;text-align:left;font:800 12px system-ui;color:#5a6488;margin-top:8px}
+#sl .grid button{position:relative;border:0;border-radius:10px;padding:10px 0;font:800 15px system-ui;background:#e4e9f5;color:#2c3a66}
+#sl .grid button.done{background:#d5f0db}
+#sl .grid button.done::after{content:"✓";position:absolute;top:1px;right:4px;font-size:10px;color:#1f9d55}
+#sl .grid button.cur{background:#2c3a66;color:#fff}
+#sl .grid button:disabled{opacity:.35}
+</style>
 </head>
 <body>
 <div id="probe"></div>
@@ -135,11 +169,12 @@
   <button id="qt" style="display:none">QUIT TO MENU</button>
   <button id="zm"></button>
   <button id="cm">🐱 PLAY CAT PUZZLE</button>
+  <button id="sm">🏖️ PLAY SAND LOOP</button>
   <div id="nameBox" style="display:none"><div class="nbt">NEW HIGH SCORE! Enter name or initials</div>
     <input id="nm" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
     <button id="nmok">SAVE SCORE</button></div>
   <div id="lb"></div>
-  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1127h</div>
+  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1204a</div>
 </div></div>
 <div id="pw"><div class="app">
   <div class="top">
@@ -441,7 +476,7 @@ function showOv(title,stats,goTxt,secTxt){
   $('ttl').textContent=title; $('sub').style.display='none';
   const st=$('stats'); st.style.display=stats?'block':'none'; st.innerHTML=stats||'';
   $('nameBox').style.display='none'; renderLB(); $('go').textContent=goTxt; const sc=$('sec'); sc.style.display=secTxt?'inline-block':'none'; sc.textContent=secTxt||'';
-  $('qt').style.display=(title==='PAUSED')?'inline-block':'none'; $('zm').style.display=(title==='PAUSED')?'none':'inline-block'; $('cm').style.display=(title==='PAUSED')?'none':'inline-block'; $('ov').classList.remove('hide');
+  $('qt').style.display=(title==='PAUSED')?'inline-block':'none'; $('zm').style.display=(title==='PAUSED')?'none':'inline-block'; $('cm').style.display=(title==='PAUSED')?'none':'inline-block'; $('sm').style.display=(title==='PAUSED')?'none':'inline-block'; $('ov').classList.remove('hide');
 }
 function pauseGame(){
   if(S.mode!=='play'||paused)return;
@@ -473,7 +508,7 @@ function uiTitle(){
   $('sub').innerHTML=Z?'The dead are marching. Start with one soldier.<br>Shoot the gates to raise them, then run through the good ones.':'Shoot the blue gates to power up.<br>Crack the steel gate. Hold the line.';
   $('sub').style.display='block'; $('stats').style.display='none';
   $('go').textContent=Z?'PLAY ZOMBIES':'PLAY';
-  $('zm').textContent=Z?'🎯 PLAY GATE RUSH':'🧟 PLAY ZOMBIES'; $('zm').style.display='inline-block'; $('cm').style.display='inline-block';
+  $('zm').textContent=Z?'🎯 PLAY GATE RUSH':'🧟 PLAY ZOMBIES'; $('zm').style.display='inline-block'; $('cm').style.display='inline-block'; $('sm').style.display='inline-block';
   $('best').textContent=S.best?('Best: '+S.best):'';
   $('qt').style.display='none'; const sc=$('sec'); sc.style.display='none';
   if(hasSave()){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.v===1){sc.textContent='CONTINUE · Wave '+d.S.wave;sc.style.display='inline-block';}}catch(e){}}
@@ -1777,6 +1812,7 @@ window.addEventListener('keyup',e=>{
 });
 $('go').addEventListener('click',()=>{if(paused)resumeGame();else startGame();});
 $('cm').addEventListener('click',()=>{if(paused||!window.__pwOpenFn)return;window.__pwOpenFn()});
+$('sm').addEventListener('click',()=>{if(paused||!window.__slOpenFn)return;window.__slOpenFn()});
 $('zm').addEventListener('click',()=>{if(paused)return;applyMode(!Z);refreshBoard();startGame();});
 $('nm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();submitScore();}});
 $('nm').addEventListener('keyup',e=>e.stopPropagation());
@@ -1798,7 +1834,7 @@ window.addEventListener('resize',resize);
 /* ---------- loop ---------- */
 let last=0,saveT=0;
 function frame(ts){
-  if(window.__pwOpen){last=0;requestAnimationFrame(frame);return}
+  if(window.__pwOpen||window.__slOpen){last=0;requestAnimationFrame(frame);return}
   const dt=Math.min(0.05,Math.max(0,(ts-last)/1000)||0.016); last=ts;
   if(!paused){update(dt); saveT+=dt; if(saveT>4){saveT=0;saveGame();}} draw();
   requestAnimationFrame(frame);
@@ -1809,12 +1845,12 @@ refreshBoard();
 window.__pwRestoreTheme=()=>{try{document.querySelector('meta[name=theme-color]').setAttribute('content',Z?'#232a21':'#143d52')}catch(e){}};
 window.__dbg={get zg(){return zg},applyMode,get Z(){return Z},boardSwipe,boardTap,get board(){return S.board},gameOver,pauseGame,resumeGame,saveGame,loadGame,continueSaved,get paused(){return paused},S,M,player,throwBomb,setMega,spawnWave,hitMega,update,draw,startGame,reset,get enemies(){return enemies},get gates(){return gates},get bullets(){return bullets},get shells(){return shells},get flyBombs(){return flyBombs}};
 requestAnimationFrame(frame);
-const BUILD='1127h';
+const BUILD='1204a';
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
     const m=(await r.text()).match(/const BUILD='([^']+)'/);
-    if(m&&m[1]!==BUILD&&!window.__pwOpen&&S.mode!=='play'){location.replace(location.pathname+'?v='+m[1]);}
+    if(m&&m[1]!==BUILD&&!window.__pwOpen&&!window.__slOpen&&S.mode!=='play'){location.replace(location.pathname+'?v='+m[1]);}
   }catch(e){}
 }
 checkUpdate(); document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
@@ -2664,6 +2700,1123 @@ window.addEventListener('keydown',e=>{if(pwActive){e.stopPropagation()}},true);
 window.addEventListener('keyup',e=>{if(pwActive){e.stopPropagation()}},true);
 
 
+})();
+</script>
+
+<div id="sl">
+  <div class="hud">
+    <button class="qb" id="sl_quit">‹ Quit</button>
+    <div class="mid"><div class="lv" id="sl_lv">Level 1/100</div><div class="tr" id="sl_tr"></div></div>
+    <button class="ib" id="sl_lvls" aria-label="Levels">☰</button>
+    <button class="ib" id="sl_pause" aria-label="Pause">⏸</button>
+    <button class="ib" id="sl_mute" aria-label="Sound">🔊</button>
+  </div>
+  <div class="stage" id="sl_stage"><canvas id="sl_c"></canvas></div>
+  <div class="saved" id="sl_saved">saved ✓</div>
+  <div class="ov" id="sl_title"><div class="cardx">
+    <h1>Sand Loop</h1>
+    <p>Tap a bucket to put it on the belt. It scoops up its own color from the bottom of the picture. Only 5 spots on the belt, so don't jam it.</p>
+    <button class="bt" id="sl_start">Play</button>
+  </div></div>
+  <div class="ov" id="sl_win"><div class="cardx">
+    <h2 id="sl_winH">Picture cleared!</h2><p id="sl_winTxt"></p>
+    <button class="bt" id="sl_next">Next level</button>
+  </div></div>
+  <div class="ov" id="sl_jam"><div class="cardx">
+    <h2>Belt jammed</h2><p>Every bucket on the belt is waiting on a color it can't reach.</p>
+    <button class="bt alt" id="sl_slot">+1 belt spot (once per level)</button>
+    <button class="bt gray" id="sl_retry">Retry level</button>
+  </div></div>
+  <div class="ov" id="sl_paused"><div class="cardx">
+    <h2>Paused</h2><p id="sl_pauseTxt">Progress saved.</p>
+    <button class="bt" id="sl_resume">Resume</button>
+    <button class="bt alt" id="sl_restart">Restart level</button>
+    <button class="bt gray" id="sl_pquit">Quit to menu</button>
+  </div></div>
+  <div class="ov" id="sl_pick"><div class="cardx">
+    <h2>Levels</h2>
+    <div class="grid" id="sl_grid"></div>
+    <button class="bt gray" id="sl_pclose">Close</button>
+  </div></div>
+</div>
+<script>
+(()=>{
+// ===== Sand Loop core (no DOM) =====
+const G = 56, EMPTY = -1, K = 40 / G;
+const PAL = [
+  ['cream', '#f3e8cf'], ['red', '#e3342b'], ['darkred', '#9b1616'], ['orange', '#f59a1b'],
+  ['yellow', '#f7d12e'], ['green', '#33a42c'], ['darkgreen', '#1c6b23'], ['sky', '#7fcdf2'],
+  ['blue', '#2b5fd9'], ['brown', '#8a5a2b'], ['pink', '#f58bb8'], ['purple', '#8b4cc9'],
+  ['white', '#ffffff'], ['black', '#2d2d33'], ['tan', '#e0b77a'], ['lime', '#8fd14f'],
+  ['gray', '#9aa1b0'], ['teal', '#1fb5a8'], ['navy', '#1c2f6b']
+];
+const CI = {}; PAL.forEach((p, i) => CI[p[0]] = i);
+
+function mkGrid(bg) { return new Array(G * G).fill(CI[bg]); }
+function each(g, test, c) {
+  const ci = CI[c];
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) if (test((x + 0.5) * K, (y + 0.5) * K)) g[y * G + x] = ci;
+}
+const rect = (g, x0, y0, x1, y1, c) => each(g, (x, y) => x >= x0 && x < x1 && y >= y0 && y < y1, c);
+const circ = (g, cx, cy, r, c) => each(g, (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r, c);
+const ell = (g, cx, cy, rx, ry, c, f) => each(g, (x, y) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1 && (!f || f(x, y)), c);
+function poly(g, pts, c) {
+  each(g, (x, y) => {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, yi] = pts[i], [xj, yj] = pts[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }, c);
+}
+function line(g, x0, y0, x1, y1, w, c) {
+  each(g, (x, y) => {
+    const dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy;
+    let t = ((x - x0) * dx + (y - y0) * dy) / L; t = Math.max(0, Math.min(1, t));
+    return (x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2 <= (w / 2) ** 2;
+  }, c);
+}
+
+const PICS = [
+  { name: 'Heart', draw() {
+    const g = mkGrid('pink');
+    each(g, (x, y) => { const a = (x - 20) / 15, b = -(y - 19) / 15; return (a * a + b * b - 1) ** 3 - a * a * b * b * b <= 0; }, 'red');
+    ell(g, 12.5, 13.5, 3.2, 2.2, 'white');
+    return g; } },
+  { name: 'Sunset Sea', draw() {
+    const g = mkGrid('sky');
+    circ(g, 20, 17, 9, 'yellow');
+    rect(g, 0, 25, 40, 40, 'blue');
+    for (const [x, y] of [[4, 29], [22, 31], [12, 35], [30, 36], [2, 38]]) rect(g, x, y, x + 7, y + 1, 'white');
+    return g; } },
+  { name: 'Strawberry', draw() {
+    const g = mkGrid('cream');
+    ell(g, 20, 21, 14, 11, 'red');
+    poly(g, [[7, 23], [33, 23], [20, 38]], 'red');
+    for (let y = 15; y < 36; y += 4) for (let x = 8 + (y % 8 ? 2 : 0); x < 33; x += 5) {
+      ell(g, x + 0.5, y + 0.5, 0.7, 1, 'yellow', (px, py) => g[Math.floor(py / K) * G + Math.floor(px / K)] === CI.red);
+    }
+    poly(g, [[9, 12], [20, 8], [31, 12], [26, 15], [20, 12], [14, 15]], 'green');
+    rect(g, 19, 3, 22, 10, 'green');
+    return g; } },
+  { name: 'Carrot', draw() {
+    const g = mkGrid('cream');
+    poly(g, [[4, 36], [14, 17], [24, 9], [31, 16], [23, 26]], 'orange');
+    for (const [a, b] of [[[12, 22], [17, 27]], [[16, 17], [21, 22]], [[20, 13], [25, 18]], [[9, 28], [13, 32]]]) line(g, a[0], a[1], b[0], b[1], 1.6, 'red');
+    poly(g, [[25, 11], [26, 1], [30, 1], [29, 10]], 'green');
+    poly(g, [[27, 12], [37, 3], [39, 7], [30, 14]], 'green');
+    poly(g, [[29, 15], [39, 15], [38, 19], [30, 18]], 'green');
+    rect(g, 0, 36, 40, 40, 'brown');
+    return g; } },
+  { name: 'Mushroom', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 33, 40, 40, 'green');
+    ell(g, 20, 29, 6, 9, 'cream');
+    ell(g, 20, 21, 17, 14, 'red', (x, y) => y <= 22);
+    for (const [x, y, r] of [[12, 15, 2.6], [21, 11, 3], [29, 17, 2.6], [18, 19, 2]]) circ(g, x, y, r, 'white');
+    return g; } },
+  { name: 'Apple Tree', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 34, 40, 40, 'lime');
+    rect(g, 17, 20, 23, 36, 'brown');
+    circ(g, 20, 15, 13, 'darkgreen');
+    for (const [x, y] of [[13, 11], [25, 9], [28, 18], [16, 20], [21, 15]]) circ(g, x, y, 1.8, 'red');
+    return g; } },
+  { name: 'Goldfish', draw() {
+    const g = mkGrid('blue');
+    poly(g, [[27, 20], [38, 10], [38, 30]], 'orange');
+    ell(g, 18, 20, 12, 8.5, 'orange');
+    for (let i = 0; i < G * G; i++) { const x = (i % G + 0.5) * K; if (g[i] === CI.orange && ((x >= 15 && x < 17) || (x >= 22 && x < 24))) g[i] = CI.white; }
+    circ(g, 10, 18, 1.6, 'black');
+    for (const [x, y, r] of [[6, 8, 1.6], [9, 4, 1.1], [4, 2, 0.9]]) circ(g, x, y, r, 'sky');
+    return g; } },
+  { name: 'Watermelon', draw() {
+    const g = mkGrid('cream');
+    circ(g, 20, 10, 19, 'darkgreen');
+    circ(g, 20, 10, 17, 'lime');
+    circ(g, 20, 10, 15, 'red');
+    rect(g, 0, 0, 40, 10, 'cream');
+    for (const [x, y] of [[12, 15], [19, 19], [26, 15], [16, 12], [23, 12], [20, 23]]) rect(g, x, y, x + 1, y + 2, 'black');
+    return g; } },
+  { name: 'Cottage', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 33, 40, 40, 'green');
+    rect(g, 9, 18, 31, 34, 'tan');
+    poly(g, [[4, 20], [20, 5], [36, 20]], 'red');
+    rect(g, 17, 25, 23, 34, 'brown');
+    rect(g, 11, 22, 15, 26, 'yellow'); rect(g, 25, 22, 29, 26, 'yellow');
+    circ(g, 33, 6, 3.5, 'yellow');
+    return g; } },
+  { name: 'Rainbow', draw() {
+    const g = mkGrid('sky');
+    const bands = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+    bands.forEach((c, i) => each(g, (x, y) => { const d = Math.hypot(x - 20, y - 33); return y <= 33 && d <= 19 - i * 2 && d > 17 - i * 2; }, c));
+    for (const [x, y, r] of [[5, 33, 4], [10, 35, 4], [30, 35, 4], [35, 33, 4], [20, 3, 2.5], [24, 4, 2.5]]) circ(g, x, y, r, 'white');
+    rect(g, 0, 37, 40, 40, 'green');
+    return g; } },
+  { name: 'Sailboat', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 30, 40, 40, 'blue');
+    for (const [x, y] of [[3, 33], [24, 35], [12, 38]]) rect(g, x, y, x + 6, y + 1, 'white');
+    poly(g, [[7, 27], [33, 27], [28, 32], [12, 32]], 'brown');
+    line(g, 20, 4, 20, 27, 1.3, 'brown');
+    poly(g, [[21, 7], [21, 25], [34, 25]], 'white');
+    poly(g, [[19, 10], [19, 25], [9, 25]], 'white');
+    poly(g, [[20, 3], [27, 5], [20, 7]], 'red');
+    return g; } },
+  { name: 'Cherries', draw() {
+    const g = mkGrid('cream');
+    line(g, 13, 22, 21, 6, 1.4, 'green'); line(g, 27, 21, 21, 6, 1.4, 'green');
+    poly(g, [[21, 6], [28, 2], [34, 5], [27, 9]], 'darkgreen');
+    circ(g, 13, 28, 7.5, 'red'); circ(g, 27, 27, 7.5, 'red');
+    circ(g, 10.5, 25, 1.6, 'white'); circ(g, 24.5, 24, 1.6, 'white');
+    return g; } },
+  { name: 'Ice Cream', draw() {
+    const g = mkGrid('sky');
+    poly(g, [[11, 20], [29, 20], [20, 39]], 'tan');
+    each(g, (x, y) => { const inC = y > 20 && Math.abs(x - 20) < (39 - y) * 9 / 19; const a = ((x + y) % 5 + 5) % 5, b = ((x - y) % 5 + 5) % 5; return inC && (a < 0.9 || b < 0.9); }, 'brown');
+    circ(g, 20, 15, 10, 'pink');
+    for (const x of [13, 20, 27]) circ(g, x, 22.5, 2.6, 'pink');
+    circ(g, 20, 4.5, 2.8, 'red');
+    return g; } },
+  { name: 'Sunny', draw() {
+    const g = mkGrid('sky');
+    circ(g, 20, 20, 16, 'yellow');
+    ell(g, 14, 15, 2, 3, 'black'); ell(g, 26, 15, 2, 3, 'black');
+    each(g, (x, y) => { const d = Math.hypot(x - 20, y - 18); return d > 8.5 && d < 10.8 && y > 22; }, 'black');
+    circ(g, 10.5, 23, 2.6, 'pink'); circ(g, 29.5, 23, 2.6, 'pink');
+    return g; } },
+  { name: 'Ladybug', draw() {
+    const g = mkGrid('lime');
+    ell(g, 20, 24, 13, 14, 'red');
+    ell(g, 20, 9, 7.5, 5.5, 'black');
+    rect(g, 19.3, 11, 20.7, 38, 'black');
+    for (const [x, y, r] of [[13, 19, 2.6], [27, 19, 2.6], [14, 29, 3], [26, 29, 3]]) circ(g, x, y, r, 'black');
+    circ(g, 17, 8, 1.3, 'white'); circ(g, 23, 8, 1.3, 'white');
+    return g; } },
+  { name: 'Jack-o-Lantern', draw() {
+    const g = mkGrid('purple');
+    circ(g, 33, 6, 3.5, 'white');
+    ell(g, 20, 25, 16.5, 12.5, 'orange');
+    rect(g, 18, 8, 22, 14, 'green');
+    poly(g, [[11, 21], [17, 21], [14, 16]], 'yellow'); poly(g, [[23, 21], [29, 21], [26, 16]], 'yellow');
+    poly(g, [[10, 26], [30, 26], [26, 32], [14, 32]], 'yellow');
+    return g; } },
+  { name: 'Moonlight', draw() {
+    const g = mkGrid('blue');
+    circ(g, 18, 18, 11, 'yellow'); circ(g, 23.5, 14.5, 9.5, 'blue');
+    for (const [x, y] of [[31, 7], [34, 22], [7, 31], [28, 28], [6, 6], [14, 34]]) { rect(g, x - 1.5, y - 0.5, x + 1.5, y + 0.5, 'white'); rect(g, x - 0.5, y - 1.5, x + 0.5, y + 1.5, 'white'); }
+    each(g, (x, y) => y > 33 + 2 * Math.sin(x / 5), 'darkgreen');
+    return g; } },
+  { name: 'Cactus', draw() {
+    const g = mkGrid('sky');
+    circ(g, 6, 6, 3.5, 'yellow');
+    rect(g, 0, 32, 40, 40, 'tan');
+    rect(g, 16.5, 9, 23.5, 34, 'green'); circ(g, 20, 9, 3.5, 'green');
+    rect(g, 9.5, 14, 13, 25, 'green'); circ(g, 11.25, 14, 1.75, 'green'); rect(g, 13, 21, 17, 25, 'green');
+    rect(g, 27, 11, 30.5, 22, 'green'); circ(g, 28.75, 11, 1.75, 'green'); rect(g, 23, 18, 27, 22, 'green');
+    circ(g, 20, 5, 2.6, 'pink');
+    return g; } },
+  { name: 'Mountains', draw() {
+    const g = mkGrid('sky');
+    circ(g, 33, 7, 3.8, 'yellow');
+    poly(g, [[12, 33], [28, 11], [45, 33]], 'brown');
+    poly(g, [[-3, 33], [14, 7], [31, 33]], 'purple');
+    poly(g, [[10.4, 12], [14, 7], [17.6, 12]], 'white');
+    poly(g, [[25.1, 15], [28, 11], [30.9, 15]], 'white');
+    rect(g, 0, 32, 40, 40, 'green'); ell(g, 8, 33, 13, 5, 'green');
+    return g; } },
+  { name: 'Christmas Tree', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 33, 40, 40, 'white');
+    rect(g, 17, 29, 23, 36, 'brown');
+    poly(g, [[8, 22], [20, 8], [32, 22]], 'darkgreen');
+    poly(g, [[5, 31], [20, 14], [35, 31]], 'darkgreen');
+    for (const [x, y] of [[16, 17], [24, 19], [12, 27], [21, 24], [28, 27], [17, 29]]) circ(g, x, y, 1.7, 'red');
+    poly(g, [[20, 1], [22, 5], [26.5, 5], [23, 8], [24.5, 12.5], [20, 10], [15.5, 12.5], [17, 8], [13.5, 5], [18, 5]], 'yellow');
+    return g; } },
+  { name: 'Snowman', draw() {
+    const g = mkGrid('blue');
+    for (const [x, y] of [[5, 6], [33, 9], [8, 20], [35, 22], [28, 3]]) circ(g, x, y, 0.9, 'white');
+    rect(g, 0, 34, 40, 40, 'white');
+    circ(g, 20, 28, 9.5, 'white'); circ(g, 20, 15, 7, 'white');
+    circ(g, 17.5, 13.5, 1, 'black'); circ(g, 22.5, 13.5, 1, 'black');
+    poly(g, [[20, 15], [28, 16.2], [20, 17.4]], 'orange');
+    rect(g, 13.5, 20, 26.5, 23, 'red'); rect(g, 22, 22, 25, 28, 'red');
+    circ(g, 20, 27, 1.1, 'black'); circ(g, 20, 31, 1.1, 'black');
+    rect(g, 14, 7, 26, 9, 'black'); rect(g, 16.5, 0, 23.5, 8, 'black');
+    return g; } },
+  { name: 'Hot Air Balloon', draw() {
+    const g = mkGrid('sky');
+    for (const [x, y, r] of [[4, 31, 3.2], [8, 32, 3.8], [33, 35, 3.2], [37, 34, 3.4]]) circ(g, x, y, r, 'white');
+    line(g, 12, 23, 17, 32, 0.8, 'brown'); line(g, 28, 23, 23, 32, 0.8, 'brown');
+    rect(g, 16, 31, 24, 37, 'brown');
+    circ(g, 20, 14, 12, 'red'); poly(g, [[9.5, 19], [30.5, 19], [23.5, 28], [16.5, 28]], 'red');
+    for (let i = 0; i < G * G; i++) { const x = (i % G + 0.5) * K; if (g[i] === CI.red && Math.floor((x - 8) / 4) % 2 === 1) g[i] = CI.yellow; }
+    return g; } },
+  { name: 'Flower', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 34, 40, 40, 'lime');
+    rect(g, 19, 19, 21, 36, 'green'); ell(g, 25, 29, 4.5, 2, 'green'); ell(g, 15, 25, 4, 1.8, 'green');
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; circ(g, 20 + 7 * Math.cos(a), 13 + 7 * Math.sin(a), 5.2, 'pink'); }
+    circ(g, 20, 13, 4.6, 'yellow');
+    return g; } },
+  { name: 'Penguin', draw() {
+    const g = mkGrid('sky');
+    rect(g, 0, 34, 40, 40, 'white');
+    ell(g, 20, 21, 10.5, 14.5, 'black');
+    ell(g, 20, 24, 7, 10.5, 'white');
+    circ(g, 17, 11.5, 1.7, 'white'); circ(g, 23, 11.5, 1.7, 'white');
+    circ(g, 17.3, 11.8, 0.8, 'black'); circ(g, 22.7, 11.8, 0.8, 'black');
+    poly(g, [[17.5, 14.5], [22.5, 14.5], [20, 18]], 'orange');
+    ell(g, 15.5, 35.5, 3.5, 1.6, 'orange'); ell(g, 24.5, 35.5, 3.5, 1.6, 'orange');
+    return g; } },
+  { name: 'Hockey Rink', draw() {
+    const g = mkGrid('white');
+    rect(g, 0, 8, 40, 10, 'blue'); rect(g, 0, 30, 40, 32, 'blue');
+    rect(g, 0, 19, 40, 21, 'red');
+    each(g, (x, y) => { const d = Math.hypot(x - 20, y - 20); return d > 6.5 && d < 7.8; }, 'red');
+    line(g, 5, 3, 25, 29, 2.4, 'brown');
+    poly(g, [[23, 27.5], [34, 29.5], [34, 33], [23, 31.5]], 'black');
+    ell(g, 31, 22, 3.6, 2.3, 'black');
+    return g; } },
+  { name: 'Pizza', draw() {
+    const g = mkGrid('cream');
+    poly(g, [[4, 4], [36, 4], [20, 38]], 'tan');
+    poly(g, [[7.5, 9.5], [32.5, 9.5], [20, 35]], 'yellow');
+    for (const [x, y, r] of [[15, 14, 3], [25, 14, 3], [20, 22, 3], [20, 29.5, 2]]) circ(g, x, y, r, 'red');
+    for (const [x, y] of [[27, 19], [12, 11], [16, 21]]) rect(g, x, y, x + 2, y + 1, 'green');
+    return g; } },
+  { name: 'Rocket', draw() {
+    const g = mkGrid('blue');
+    for (const [x, y] of [[5, 5], [34, 8], [8, 24], [33, 30], [30, 18], [4, 36]]) circ(g, x, y, 0.8, 'white');
+    poly(g, [[16, 31], [24, 31], [20, 40]], 'orange'); poly(g, [[18, 31], [22, 31], [20, 36]], 'yellow');
+    poly(g, [[14, 22], [9, 32], [15, 30]], 'red'); poly(g, [[26, 22], [31, 32], [25, 30]], 'red');
+    ell(g, 20, 19, 6.5, 13.5, 'white');
+    for (let i = 0; i < G * G; i++) { const y = (Math.floor(i / G) + 0.5) * K; if (g[i] === CI.white && y < 10 && Math.abs((i % G + 0.5) * K - 20) < 7) g[i] = CI.red; }
+    circ(g, 20, 17, 2.8, 'sky');
+    return g; } },
+];
+const ring = (g, cx, cy, r0, r1, c) => each(g, (x, y) => { const d = Math.hypot(x - cx, y - cy); return d >= r0 && d <= r1; }, c);
+function star(g, cx, cy, ro, ri, n, c, rot = -Math.PI / 2) { const p = []; for (let k = 0; k < n * 2; k++) { const r = k % 2 ? ri : ro, a = rot + k * Math.PI / n; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } poly(g, p, c); }
+const recolor = (g, from, to, test) => { for (let i = 0; i < G * G; i++) if (g[i] === CI[from] && (!test || test(((i % G) + 0.5) * K, (Math.floor(i / G) + 0.5) * K))) g[i] = CI[to]; };
+const addPic = (name, draw) => PICS.push({ name, draw });
+addPic('Apple', () => { const g = mkGrid('cream');
+  circ(g, 14, 23, 11, 'red'); circ(g, 26, 23, 11, 'red'); ell(g, 20, 30, 12, 8, 'red');
+  rect(g, 19, 5, 21.5, 13, 'brown'); poly(g, [[21, 10], [28, 5], [33, 8], [26, 12]], 'green');
+  ell(g, 12, 19, 2, 3, 'white'); return g; });
+addPic('Banana', () => { const g = mkGrid('sky');
+  each(g, (x, y) => Math.hypot(x - 20, y - 6) <= 26 && Math.hypot(x - 20, y + 4) > 28 && y < 32 && x > 3 && x < 37, 'yellow');
+  rect(g, 3, 18, 6, 22, 'brown'); circ(g, 36, 20.5, 1.6, 'brown'); return g; });
+addPic('Orange', () => { const g = mkGrid('teal');
+  circ(g, 20, 22, 14, 'orange'); poly(g, [[20, 8], [28, 3], [33, 6], [25, 10]], 'green'); return g; });
+addPic('Lemon', () => { const g = mkGrid('blue');
+  ell(g, 20, 21, 15, 10.5, 'yellow'); circ(g, 5.5, 21, 2.4, 'yellow'); circ(g, 34.5, 21, 2.4, 'yellow');
+  ell(g, 27, 9, 6, 2.6, 'lime'); return g; });
+addPic('Fried Egg', () => { const g = mkGrid('sky');
+  for (const [x, y, r] of [[16, 18, 10], [25, 20, 9], [19, 27, 9], [27, 28, 7], [11, 25, 7]]) circ(g, x, y, r, 'white');
+  circ(g, 19, 22, 5.5, 'yellow'); return g; });
+addPic('Donut', () => { const g = mkGrid('sky');
+  ring(g, 20, 21, 5.5, 15, 'tan'); ring(g, 20, 20, 6.5, 12.5, 'pink');
+  for (const [x, y] of [[13, 13], [26, 13], [30, 21], [12, 24], [24, 28], [17, 30], [20, 11], [9, 18]]) rect(g, x, y, x + 2, y + 1, 'white');
+  return g; });
+addPic('Red Balloon', () => { const g = mkGrid('sky');
+  line(g, 20, 30, 23, 40, 0.8, 'black'); ell(g, 20, 16, 11, 13.5, 'red'); poly(g, [[18, 29], [22, 29], [20, 31.5]], 'red');
+  ell(g, 15, 10, 2, 3.4, 'white'); return g; });
+addPic('Night Star', () => { const g = mkGrid('navy');
+  star(g, 20, 21, 16, 7, 5, 'yellow');
+  for (const [x, y] of [[5, 5], [34, 6], [6, 34], [35, 33], [3, 20], [37, 19]]) circ(g, x, y, 0.9, 'white'); return g; });
+addPic('Saturn', () => { const g = mkGrid('navy');
+  for (const [x, y] of [[5, 6], [33, 4], [36, 32], [4, 33], [28, 37]]) circ(g, x, y, 0.9, 'white');
+  const band = (x, y) => { const e = ((x - 20) / 18) ** 2 + ((y - 20) / 5.5) ** 2; return e <= 1 && e >= 0.5; };
+  each(g, band, 'orange'); circ(g, 20, 20, 10, 'tan'); each(g, (x, y) => band(x, y) && y > 20, 'orange'); return g; });
+addPic('Rain Cloud', () => { const g = mkGrid('sky');
+  for (const [x, y, r] of [[12, 15, 7], [21, 11, 9], [29, 16, 7], [20, 18, 6]]) circ(g, x, y, r, 'white');
+  for (const [x, y] of [[10, 26], [18, 29], [26, 26], [14, 34], [30, 33], [22, 36]]) ell(g, x, y, 1.3, 2.4, 'blue'); return g; });
+addPic('Lightning', () => { const g = mkGrid('navy');
+  for (const [x, y, r] of [[11, 12, 7], [20, 9, 8], [29, 12, 7], [20, 14, 6]]) circ(g, x, y, r, 'gray');
+  poly(g, [[21, 16], [13, 29], [19, 29], [15, 39], [28, 24], [21, 24], [26, 16]], 'yellow'); return g; });
+addPic('Umbrella', () => { const g = mkGrid('sky');
+  each(g, (x, y) => Math.hypot(x - 20, y - 20) <= 16 && y <= 20, 'red');
+  each(g, (x, y) => y > 17 && y <= 20 && [8, 16, 24, 32].some(c => Math.hypot(x - c, y - 21) < 3.2), 'sky');
+  rect(g, 19.2, 4, 20.8, 34, 'black'); each(g, (x, y) => y > 34 && Math.hypot(x - 23, y - 34) <= 3.6 && Math.hypot(x - 23, y - 34) >= 2.1, 'black'); return g; });
+addPic('Cupcake', () => { const g = mkGrid('sky');
+  poly(g, [[10, 22], [30, 22], [27, 37], [13, 37]], 'tan');
+  each(g, (x, y) => y > 22 && y < 37 && ((x * 0.6 + 0) % 3) < 0.8 && Math.abs(x - 20) < 10 - (y - 22) * 0.2, 'brown');
+  for (const [x, y, r] of [[13, 20, 5], [20, 18, 6.5], [27, 20, 5], [20, 12, 5]]) circ(g, x, y, r, 'pink');
+  circ(g, 20, 6, 2.8, 'red'); return g; });
+addPic('Coffee Mug', () => { const g = mkGrid('cream');
+  ring(g, 29, 25, 3.5, 6, 'red'); rect(g, 9, 17, 29, 36, 'red'); ell(g, 19, 36, 10, 1.5, 'red');
+  ell(g, 19, 17, 10, 2.2, 'brown');
+  for (const x of [14, 20, 26]) each(g, (px, py) => py > 3 && py < 13 && Math.abs(px - (x + 1.2 * Math.sin(py / 2))) < 0.8, 'white'); return g; });
+addPic('Leaf', () => { const g = mkGrid('tan');
+  poly(g, [[5, 35], [8, 20], [17, 9], [33, 4], [30, 18], [22, 30]], 'green');
+  line(g, 5, 36, 30, 8, 1.2, 'darkgreen'); line(g, 15, 25, 12, 16, 0.9, 'darkgreen'); line(g, 21, 18, 27, 21, 0.9, 'darkgreen'); return g; });
+addPic('Acorn', () => { const g = mkGrid('lime');
+  ell(g, 20, 25, 10, 12, 'tan'); poly(g, [[18, 36], [22, 36], [20, 39]], 'tan');
+  ell(g, 20, 15, 13, 6.5, 'brown'); rect(g, 19, 5, 21, 10, 'brown'); return g; });
+addPic('Mitten', () => { const g = mkGrid('sky');
+  ell(g, 21, 17, 9, 12, 'red'); ell(g, 10, 21, 3.5, 6, 'red', (x, y) => true); rect(g, 12, 17, 30, 30, 'red');
+  rect(g, 11, 29, 31, 36, 'white'); return g; });
+addPic('Shield', () => { const g = mkGrid('cream');
+  poly(g, [[7, 6], [33, 6], [33, 20], [20, 37], [7, 20]], 'blue');
+  rect(g, 18, 9, 22, 30, 'yellow'); rect(g, 11, 15, 29, 19, 'yellow'); return g; });
+addPic('Gem', () => { const g = mkGrid('navy');
+  poly(g, [[8, 14], [14, 7], [26, 7], [32, 14], [20, 35]], 'teal');
+  line(g, 8, 14, 32, 14, 1, 'white'); line(g, 14, 14, 20, 34, 0.9, 'white'); line(g, 26, 14, 20, 34, 0.9, 'white');
+  line(g, 14, 7, 17, 14, 0.9, 'white'); line(g, 26, 7, 23, 14, 0.9, 'white'); return g; });
+addPic('Golden Bell', () => { const g = mkGrid('darkgreen');
+  circ(g, 20, 33, 3, 'brown');
+  circ(g, 20, 16, 9, 'yellow'); poly(g, [[11, 16], [29, 16], [33, 32], [7, 32]], 'yellow');
+  poly(g, [[13, 6], [20, 9], [27, 6], [27, 12], [20, 9.5], [13, 12]], 'red'); return g; });
+addPic('Candy Cane', () => { const g = mkGrid('green');
+  line(g, 15, 37, 15, 13, 5, 'white'); each(g, (x, y) => y <= 13 && Math.hypot(x - 21, y - 13) >= 3.6 && Math.hypot(x - 21, y - 13) <= 8.6, 'white');
+  line(g, 27, 13, 27, 18, 5, 'white');
+  recolor(g, 'white', 'red', (x, y) => ((x + y) % 6) < 2.4); return g; });
+addPic('Gift Box', () => { const g = mkGrid('sky');
+  rect(g, 8, 16, 32, 37, 'red'); rect(g, 6, 12, 34, 17, 'red');
+  rect(g, 18, 12, 22, 37, 'yellow'); rect(g, 6, 14, 34, 16, 'yellow');
+  ell(g, 15, 9, 5, 3, 'yellow'); ell(g, 25, 9, 5, 3, 'yellow'); return g; });
+addPic('Partly Cloudy', () => { const g = mkGrid('sky');
+  circ(g, 15, 15, 10, 'yellow');
+  for (const [x, y, r] of [[17, 27, 7], [25, 23, 8.5], [32, 27, 6.5], [24, 29, 6]]) circ(g, x, y, r, 'white'); return g; });
+addPic('Tulip', () => { const g = mkGrid('sky');
+  rect(g, 0, 34, 40, 40, 'lime');
+  rect(g, 19, 18, 21, 36, 'green'); ell(g, 25, 28, 5, 2, 'green'); ell(g, 14, 31, 5, 2, 'green');
+  ell(g, 20, 14, 8, 7, 'red'); poly(g, [[12, 13], [14, 3], [17, 10]], 'red'); poly(g, [[28, 13], [26, 3], [23, 10]], 'red'); poly(g, [[16, 10], [20, 2], [24, 10]], 'red');
+  return g; });
+addPic('Sea Turtle', () => { const g = mkGrid('blue');
+  for (const [x, y, rx, ry] of [[9, 13, 5, 3], [31, 13, 5, 3], [10, 30, 5, 3], [30, 30, 5, 3], [20, 6, 4, 4.5], [20, 36, 2, 2.5]]) ell(g, x, y, rx, ry, 'lime');
+  ell(g, 20, 21, 11, 13, 'green');
+  for (const [x, y] of [[20, 14], [14, 20], [26, 20], [20, 22], [16, 28], [24, 28]]) circ(g, x, y, 2.6, 'darkgreen'); return g; });
+addPic('Snail', () => { const g = mkGrid('lime');
+  ell(g, 20, 33, 16, 3.5, 'gray'); ell(g, 33, 27, 4, 7, 'gray');
+  line(g, 32, 21, 30, 13, 1, 'black'); line(g, 35, 21, 37, 13, 1, 'black');
+  circ(g, 18, 22, 11, 'brown'); ring(g, 18, 22, 4, 6.5, 'tan'); circ(g, 18, 22, 1.8, 'tan'); return g; });
+addPic('Starfish', () => { const g = mkGrid('blue');
+  star(g, 20, 21, 17, 7, 5, 'orange');
+  for (const [x, y] of [[20, 10], [20, 16], [13, 19], [27, 19], [15, 28], [25, 28], [20, 22]]) circ(g, x, y, 1.1, 'yellow'); return g; });
+addPic('Hot Dog', () => { const g = mkGrid('sky');
+  ell(g, 20, 22, 16, 7, 'tan'); ell(g, 20, 19, 18, 4, 'red');
+  each(g, (x, y) => Math.abs(y - (19 + 1.8 * Math.sin(x * 1.2))) < 0.7 && x > 4 && x < 36, 'yellow'); return g; });
+addPic('Sushi', () => { const g = mkGrid('cream');
+  ell(g, 20, 25, 15, 7, 'white');
+  ell(g, 20, 20, 15, 6, 'orange'); recolor(g, 'orange', 'white', (x, y) => ((x - y * 0.8) % 5 + 5) % 5 < 0.8);
+  rect(g, 16, 13, 24, 33, 'black'); return g; });
+addPic('Popsicle', () => { const g = mkGrid('sky');
+  rect(g, 18.5, 28, 21.5, 39, 'tan');
+  rect(g, 11, 10, 29, 30, 'pink'); circ(g, 20, 10, 9, 'pink'); recolor(g, 'pink', 'purple', (x, y) => y > 20); return g; });
+addPic('Lollipop', () => { const g = mkGrid('lime');
+  rect(g, 19, 22, 21.5, 39, 'tan');
+  each(g, (x, y) => { const d = Math.hypot(x - 20, y - 15), a = Math.atan2(y - 15, x - 20); return d < 12; }, 'red');
+  each(g, (x, y) => { const d = Math.hypot(x - 20, y - 15), a = Math.atan2(y - 15, x - 20); return d < 12 && ((d * 0.55 + a / Math.PI * 1.5) % 2 + 2) % 2 < 0.9; }, 'white');
+  return g; });
+addPic('Avocado', () => { const g = mkGrid('cream');
+  circ(g, 20, 26, 12, 'darkgreen'); circ(g, 20, 14, 8, 'darkgreen');
+  circ(g, 20, 26, 10, 'lime'); circ(g, 20, 14, 6.3, 'lime'); circ(g, 20, 27, 5.5, 'brown'); return g; });
+addPic('Grapes', () => { const g = mkGrid('cream');
+  rect(g, 19, 3, 21, 10, 'brown'); poly(g, [[21, 6], [30, 3], [34, 8], [25, 10]], 'green');
+  for (const [x, y] of [[12, 13], [20, 12], [28, 13], [16, 19], [24, 19], [12, 24], [20, 25], [28, 24], [16, 30], [24, 30], [20, 35]]) circ(g, x, y, 4.2, 'purple');
+  return g; });
+addPic('Pineapple', () => { const g = mkGrid('sky');
+  for (const [a, b] of [[[20, 14], [20, 1]], [[20, 14], [13, 3]], [[20, 14], [27, 3]], [[20, 14], [9, 8]], [[20, 14], [31, 8]]]) line(g, a[0], a[1], b[0], b[1], 3, 'green');
+  ell(g, 20, 26, 11, 13, 'yellow');
+  recolor(g, 'yellow', 'orange', (x, y) => ((x + y) % 5 + 5) % 5 < 0.8 || ((x - y) % 5 + 5) % 5 < 0.8); return g; });
+addPic('Corn', () => { const g = mkGrid('sky');
+  ell(g, 20, 18, 7, 16, 'yellow');
+  recolor(g, 'yellow', 'orange', (x, y) => (x % 3) < 0.6 || (y % 3) < 0.6);
+  poly(g, [[13, 18], [20, 39], [5, 30]], 'green'); poly(g, [[27, 18], [20, 39], [35, 30]], 'green'); return g; });
+addPic('Pear', () => { const g = mkGrid('teal');
+  circ(g, 20, 27, 11, 'lime'); circ(g, 20, 15, 7, 'lime'); poly(g, [[13, 17], [27, 17], [30, 26], [10, 26]], 'lime');
+  rect(g, 19, 3, 21, 9, 'brown'); ell(g, 25, 6, 4.5, 2, 'green'); return g; });
+addPic('Owl', () => { const g = mkGrid('navy');
+  circ(g, 32, 6, 3.5, 'yellow');
+  rect(g, 0, 34, 40, 37, 'brown');
+  ell(g, 20, 22, 12, 14, 'brown'); poly(g, [[8, 12], [11, 4], [15, 10]], 'brown'); poly(g, [[32, 12], [29, 4], [25, 10]], 'brown');
+  ell(g, 20, 27, 8, 8.5, 'tan');
+  circ(g, 15, 15, 4.5, 'white'); circ(g, 25, 15, 4.5, 'white'); circ(g, 15, 15, 2, 'black'); circ(g, 25, 15, 2, 'black');
+  poly(g, [[18, 19], [22, 19], [20, 23]], 'orange'); return g; });
+addPic('Frog', () => { const g = mkGrid('sky');
+  rect(g, 0, 28, 40, 40, 'blue'); ell(g, 20, 34, 18, 4, 'darkgreen');
+  ell(g, 20, 23, 14, 9, 'green'); circ(g, 12, 13, 5, 'green'); circ(g, 28, 13, 5, 'green');
+  circ(g, 12, 13, 3, 'white'); circ(g, 28, 13, 3, 'white'); circ(g, 12, 13.5, 1.4, 'black'); circ(g, 28, 13.5, 1.4, 'black');
+  each(g, (x, y) => Math.abs(Math.hypot(x - 20, y - 17) - 9) < 0.7 && y > 21, 'red'); return g; });
+addPic('Fox', () => { const g = mkGrid('teal');
+  poly(g, [[6, 4], [16, 12], [9, 18]], 'orange'); poly(g, [[34, 4], [24, 12], [31, 18]], 'orange');
+  poly(g, [[8, 6], [13, 12], [10, 15]], 'darkred'); poly(g, [[32, 6], [27, 12], [30, 15]], 'darkred');
+  poly(g, [[5, 14], [35, 14], [20, 36]], 'orange');
+  poly(g, [[5, 14], [20, 25], [20, 36]], 'white'); poly(g, [[35, 14], [20, 25], [20, 36]], 'white'); recolor(g, 'white', 'orange', (x, y) => y < 22);
+  circ(g, 14, 19, 1.5, 'black'); circ(g, 26, 19, 1.5, 'black'); circ(g, 20, 34, 2, 'black'); return g; });
+addPic('Kitty', () => { const g = mkGrid('pink');
+  poly(g, [[7, 3], [17, 12], [7, 17]], 'gray'); poly(g, [[33, 3], [23, 12], [33, 17]], 'gray');
+  ell(g, 20, 22, 14.5, 12.5, 'gray');
+  ell(g, 14, 20, 2.6, 3.2, 'green'); ell(g, 26, 20, 2.6, 3.2, 'green'); rect(g, 13.5, 18, 14.5, 22.5, 'black'); rect(g, 25.5, 18, 26.5, 22.5, 'black');
+  poly(g, [[18, 25], [22, 25], [20, 27.5]], 'red');
+  for (const s of [-1, 1]) { line(g, 20 + s * 4, 27, 20 + s * 13, 25, 0.6, 'white'); line(g, 20 + s * 4, 28, 20 + s * 13, 30, 0.6, 'white'); }
+  return g; });
+addPic('Puppy', () => { const g = mkGrid('sky');
+  ell(g, 20, 21, 12, 13, 'tan');
+  ell(g, 8, 19, 4.5, 10, 'brown'); ell(g, 32, 19, 4.5, 10, 'brown'); ell(g, 15, 14, 3.5, 4, 'brown');
+  circ(g, 15, 17, 1.6, 'black'); circ(g, 25, 17, 1.6, 'black'); ell(g, 20, 25, 3, 2.2, 'black');
+  ell(g, 20, 31, 2.6, 3.2, 'red'); return g; });
+addPic('Bear', () => { const g = mkGrid('lime');
+  circ(g, 9, 9, 5.5, 'brown'); circ(g, 31, 9, 5.5, 'brown'); circ(g, 9, 9, 2.8, 'tan'); circ(g, 31, 9, 2.8, 'tan');
+  circ(g, 20, 22, 14, 'brown'); ell(g, 20, 28, 7, 5.5, 'tan');
+  circ(g, 14, 19, 1.7, 'black'); circ(g, 26, 19, 1.7, 'black'); ell(g, 20, 25.5, 2.8, 2, 'black'); return g; });
+addPic('Piggy', () => { const g = mkGrid('lime');
+  poly(g, [[7, 6], [15, 10], [9, 16]], 'pink'); poly(g, [[33, 6], [25, 10], [31, 16]], 'pink');
+  circ(g, 20, 22, 14, 'pink'); ring(g, 20, 26, 5, 6, 'darkred');
+  ell(g, 18, 26, 1, 1.6, 'darkred'); ell(g, 22, 26, 1, 1.6, 'darkred');
+  circ(g, 14, 18, 1.6, 'black'); circ(g, 26, 18, 1.6, 'black'); return g; });
+addPic('Bunny', () => { const g = mkGrid('lime');
+  ell(g, 14, 10, 3.5, 10, 'white'); ell(g, 26, 10, 3.5, 10, 'white'); ell(g, 14, 10, 1.6, 7.5, 'pink'); ell(g, 26, 10, 1.6, 7.5, 'pink');
+  ell(g, 20, 27, 12, 10.5, 'white');
+  circ(g, 15, 25, 1.6, 'black'); circ(g, 25, 25, 1.6, 'black'); poly(g, [[18.5, 29], [21.5, 29], [20, 31]], 'pink'); return g; });
+addPic('Chick', () => { const g = mkGrid('sky');
+  circ(g, 20, 19, 11, 'yellow'); poly(g, [[28, 18], [35, 20], [28, 22]], 'orange');
+  circ(g, 24, 15, 1.5, 'black');
+  each(g, (x, y) => y > 25 + 2.5 * Math.abs(((x / 4) % 2) - 1) && y < 38 && Math.abs(x - 20) < 13, 'white');
+  line(g, 17, 3, 20, 8.5, 1.2, 'orange'); line(g, 22, 3, 20, 8.5, 1.2, 'orange'); return g; });
+addPic('Bumblebee', () => { const g = mkGrid('sky');
+  ell(g, 15, 11, 6, 8, 'white'); ell(g, 25, 11, 6, 8, 'white');
+  poly(g, [[33, 22], [38, 21], [33, 25]], 'black');
+  ell(g, 20, 23, 14, 9, 'yellow'); recolor(g, 'yellow', 'black', (x, y) => (x > 11 && x < 14) || (x > 18 && x < 21) || (x > 25 && x < 28));
+  circ(g, 9, 21, 1.4, 'black'); return g; });
+addPic('Butterfly', () => { const g = mkGrid('lime');
+  circ(g, 12, 13, 8, 'purple'); circ(g, 28, 13, 8, 'purple'); circ(g, 13, 27, 6, 'purple'); circ(g, 27, 27, 6, 'purple');
+  for (const [x, y, r] of [[12, 13, 3.5], [28, 13, 3.5], [13, 27, 2.5], [27, 27, 2.5]]) circ(g, x, y, r, 'orange');
+  for (const [x, y] of [[8, 9], [32, 9], [9, 30], [31, 30]]) circ(g, x, y, 1.3, 'yellow');
+  ell(g, 20, 21, 2, 12, 'black'); line(g, 20, 9, 16, 3, 0.7, 'black'); line(g, 20, 9, 24, 3, 0.7, 'black'); return g; });
+addPic('Whale', () => { const g = mkGrid('sky');
+  rect(g, 0, 24, 40, 40, 'blue');
+  ell(g, 18, 24, 14, 9, 'navy'); poly(g, [[30, 22], [39, 14], [37, 22], [39, 30]], 'navy');
+  ell(g, 16, 29, 10, 4, 'white', (x, y) => y > 27); circ(g, 10, 22, 1.4, 'white');
+  line(g, 16, 14, 16, 8, 1.2, 'white'); line(g, 16, 9, 12, 5, 1, 'white'); line(g, 16, 9, 20, 5, 1, 'white'); return g; });
+addPic('Octopus', () => { const g = mkGrid('blue');
+  for (let k = 0; k < 6; k++) { const x = 9 + k * 4.4; line(g, x, 22, x + (k % 2 ? 2 : -2), 37, 3, 'purple'); }
+  ell(g, 20, 15, 12, 11, 'purple');
+  circ(g, 15, 15, 3, 'white'); circ(g, 25, 15, 3, 'white'); circ(g, 15, 16, 1.4, 'black'); circ(g, 25, 16, 1.4, 'black'); return g; });
+addPic('Crab', () => { const g = mkGrid('tan');
+  rect(g, 0, 0, 40, 10, 'blue');
+  for (const s of [-1, 1]) for (const k of [0, 1, 2]) line(g, 20 + s * 8, 27 + k * 2, 20 + s * 16, 31 + k * 3, 1.3, 'red');
+  line(g, 12, 22, 7, 14, 1.6, 'red'); line(g, 28, 22, 33, 14, 1.6, 'red');
+  circ(g, 6, 12, 4, 'red'); circ(g, 34, 12, 4, 'red'); poly(g, [[3, 9], [6, 12], [5, 7]], 'tan'); poly(g, [[37, 9], [34, 12], [35, 7]], 'tan');
+  ell(g, 20, 26, 11, 7, 'red');
+  line(g, 17, 20, 16, 15, 0.8, 'red'); line(g, 23, 20, 24, 15, 0.8, 'red'); circ(g, 16, 15, 1.8, 'white'); circ(g, 24, 15, 1.8, 'white');
+  circ(g, 16, 15, 0.8, 'black'); circ(g, 24, 15, 0.8, 'black'); return g; });
+addPic('Dinosaur', () => { const g = mkGrid('sky');
+  rect(g, 0, 35, 40, 40, 'brown');
+  for (let k = 0; k < 5; k++) poly(g, [[12 + k * 4, 18 - k * 0.5], [14 + k * 4, 13 - k * 0.5], [16 + k * 4, 18 - k * 0.5]], 'darkgreen');
+  ell(g, 20, 24, 12, 8, 'green'); poly(g, [[30, 22], [39, 30], [29, 28]], 'green'); line(g, 10, 22, 8, 11, 5, 'green'); ell(g, 7, 9, 5, 3.5, 'green');
+  rect(g, 13, 28, 17, 36, 'green'); rect(g, 23, 28, 27, 36, 'green');
+  ell(g, 20, 27, 8, 3.5, 'lime'); circ(g, 6, 8, 0.9, 'black'); return g; });
+addPic('Red Car', () => { const g = mkGrid('sky');
+  rect(g, 0, 32, 40, 40, 'gray'); for (const x of [4, 16, 28]) rect(g, x, 35.5, x + 7, 36.5, 'white');
+  poly(g, [[12, 14], [26, 14], [31, 21], [8, 21]], 'red'); rect(g, 3, 20, 37, 29, 'red');
+  poly(g, [[13.5, 15.5], [19, 15.5], [19, 20.5], [10.5, 20.5]], 'white'); poly(g, [[21, 15.5], [25.5, 15.5], [29, 20.5], [21, 20.5]], 'white');
+  circ(g, 11, 29, 4.5, 'black'); circ(g, 29, 29, 4.5, 'black'); circ(g, 11, 29, 2, 'gray'); circ(g, 29, 29, 2, 'gray');
+  rect(g, 34, 22, 37, 25, 'yellow'); return g; });
+addPic('School Bus', () => { const g = mkGrid('sky');
+  rect(g, 0, 33, 40, 40, 'gray');
+  rect(g, 2, 10, 36, 31, 'yellow'); rect(g, 33, 17, 39, 31, 'yellow');
+  for (const x of [5, 12, 19, 26]) rect(g, x, 13, x + 5, 19, 'white'); rect(g, 33, 18.5, 37, 23, 'white');
+  rect(g, 2, 23, 39, 25, 'black');
+  circ(g, 10, 31, 4, 'black'); circ(g, 30, 31, 4, 'black'); circ(g, 10, 31, 1.7, 'gray'); circ(g, 30, 31, 1.7, 'gray'); return g; });
+addPic('Steam Train', () => { const g = mkGrid('sky');
+  for (const [x, y, r] of [[9, 7, 3], [13, 4, 3.5], [19, 3, 3]]) circ(g, x, y, r, 'white');
+  rect(g, 0, 35, 40, 37, 'gray'); rect(g, 0, 37, 40, 40, 'brown');
+  rect(g, 3, 18, 25, 30, 'blue'); rect(g, 7, 10, 11, 18, 'black'); rect(g, 24, 12, 36, 30, 'red'); rect(g, 27, 15, 33, 21, 'white'); rect(g, 22, 10, 38, 12, 'black');
+  poly(g, [[1, 30], [5, 30], [2, 34]], 'black');
+  for (const [x, r] of [[9, 4], [19, 4], [30, 4.5]]) { circ(g, x, 31, r, 'black'); circ(g, x, 31, 1.5, 'yellow'); } return g; });
+addPic('Airplane', () => { const g = mkGrid('sky');
+  for (const [x, y, r] of [[6, 31, 4], [11, 33, 4], [33, 8, 3.5], [37, 10, 3]]) circ(g, x, y, r, 'gray');
+  poly(g, [[16, 20], [26, 20], [18, 33], [13, 33]], 'red'); poly(g, [[16, 20], [26, 20], [18, 8], [13, 8]], 'red');
+  ell(g, 20, 20, 17, 4, 'white'); poly(g, [[3, 20], [6, 11], [10, 11], [10, 19]], 'red');
+  for (const x of [14, 18, 22, 26]) circ(g, x, 19.5, 1, 'blue'); circ(g, 34, 19.5, 1.6, 'blue'); return g; });
+addPic('Tractor', () => { const g = mkGrid('sky');
+  rect(g, 0, 34, 40, 40, 'brown');
+  rect(g, 6, 18, 30, 28, 'green'); rect(g, 6, 7, 18, 19, 'green'); rect(g, 8.5, 9.5, 15.5, 16, 'sky'); rect(g, 25, 11, 27, 18, 'black');
+  circ(g, 12, 28, 8, 'black'); circ(g, 12, 28, 3.5, 'yellow'); circ(g, 30, 31, 4.5, 'black'); circ(g, 30, 31, 2, 'yellow'); return g; });
+addPic('Bicycle', () => { const g = mkGrid('cream');
+  ring(g, 10, 27, 6, 8, 'black'); ring(g, 30, 27, 6, 8, 'black');
+  for (const [a, b] of [[[10, 27], [17, 15]], [[17, 15], [28, 15]], [[28, 15], [30, 27]], [[10, 27], [21, 27]], [[21, 27], [17, 15]], [[21, 27], [28, 15]], [[28, 15], [27, 10]]]) line(g, a[0], a[1], b[0], b[1], 1.4, 'red');
+  ell(g, 16, 13.5, 3.5, 1.2, 'brown'); line(g, 25, 10, 30, 9, 1.4, 'black'); return g; });
+addPic('Lighthouse', () => { const g = mkGrid('sky');
+  rect(g, 0, 34, 40, 40, 'blue'); ell(g, 20, 35, 14, 4, 'gray');
+  poly(g, [[14, 34], [26, 34], [24, 12], [16, 12]], 'white'); recolor(g, 'white', 'red', (x, y) => Math.floor((y - 12) / 5.5) % 2 === 0);
+  rect(g, 15, 6, 25, 12, 'yellow'); rect(g, 14, 11, 26, 12.5, 'black'); poly(g, [[14, 6], [26, 6], [20, 1]], 'black');
+  poly(g, [[25, 8], [39, 3], [39, 13]], 'yellow'); return g; });
+addPic('Castle', () => { const g = mkGrid('sky');
+  rect(g, 0, 34, 40, 40, 'green');
+  rect(g, 8, 17, 32, 35, 'gray'); rect(g, 3, 11, 12, 35, 'gray'); rect(g, 28, 11, 37, 35, 'gray');
+  for (const x0 of [3, 28]) for (let x = x0; x < x0 + 9; x += 3) rect(g, x, 8, x + 1.6, 11, 'gray');
+  for (let x = 12; x < 28; x += 3) rect(g, x, 14.5, x + 1.6, 17, 'gray');
+  rect(g, 16, 25, 24, 35, 'brown'); circ(g, 20, 25, 4, 'brown');
+  for (const x of [7.5, 32.5]) { rect(g, x - 0.4, 1, x + 0.4, 8, 'black'); poly(g, [[x + 0.4, 1], [x + 5, 2.5], [x + 0.4, 4]], 'red'); } return g; });
+addPic('Igloo', () => { const g = mkGrid('navy');
+  for (const [x, y] of [[5, 5], [14, 8], [30, 4], [35, 12], [24, 10]]) circ(g, x, y, 0.9, 'yellow');
+  rect(g, 0, 31, 40, 40, 'white');
+  each(g, (x, y) => Math.hypot(x - 20, y - 31) <= 15 && y <= 31, 'white');
+  each(g, (x, y) => { const d = Math.hypot(x - 20, y - 31); return d <= 15 && y <= 31 && (Math.abs(y - 25) < 0.5 || Math.abs(y - 19) < 0.5 || Math.abs(d - 15) < 0.6); }, 'sky');
+  each(g, (x, y) => Math.hypot(x - 20, y - 31) <= 5 && y <= 31, 'black'); return g; });
+addPic('Campsite', () => { const g = mkGrid('navy');
+  circ(g, 32, 7, 4, 'yellow'); rect(g, 0, 33, 40, 40, 'green');
+  for (const x of [4, 35]) poly(g, [[x - 5, 34], [x, 14], [x + 5, 34]], 'darkgreen');
+  poly(g, [[8, 34], [20, 13], [32, 34]], 'orange'); poly(g, [[16, 34], [20, 23], [24, 34]], 'brown'); return g; });
+addPic('Windmill', () => { const g = mkGrid('sky');
+  rect(g, 0, 34, 40, 40, 'green');
+  poly(g, [[14, 35], [26, 35], [23, 14], [17, 14]], 'tan'); rect(g, 18, 28, 22, 35, 'red');
+  for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) line(g, 20, 14, 20 + dx * 13, 14 + dy * 11, 2.6, 'brown');
+  circ(g, 20, 14, 1.8, 'red'); return g; });
+addPic('Red Barn', () => { const g = mkGrid('sky');
+  rect(g, 0, 33, 40, 40, 'green');
+  poly(g, [[5, 18], [12, 8], [28, 8], [35, 18]], 'gray');
+  rect(g, 7, 18, 33, 35, 'darkred');
+  rect(g, 14, 22, 26, 35, 'white'); rect(g, 15.5, 23.5, 24.5, 35, 'darkred'); line(g, 15.5, 23.5, 24.5, 35, 1, 'white'); line(g, 24.5, 23.5, 15.5, 35, 1, 'white');
+  rect(g, 17, 12, 23, 16, 'yellow'); ell(g, 34, 34, 4, 3, 'yellow'); return g; });
+addPic('Burger', () => { const g = mkGrid('sky');
+  ell(g, 20, 31, 15, 4.5, 'tan', (x, y) => y > 29);
+  rect(g, 5, 26, 35, 30, 'brown'); ell(g, 5, 28, 2, 2, 'brown'); ell(g, 35, 28, 2, 2, 'brown');
+  poly(g, [[4, 25], [36, 25], [33, 28.5], [7, 28.5]], 'yellow');
+  rect(g, 6, 22, 34, 25, 'red');
+  each(g, (x, y) => y > 19 && y < 22.5 + Math.sin(x * 1.3) && x > 3 && x < 37, 'green');
+  ell(g, 20, 19, 16, 10, 'tan', (x, y) => y < 20);
+  for (const [x, y] of [[13, 13], [20, 11], [27, 13], [16, 16], [24, 16]]) ell(g, x, y, 1, 0.6, 'white'); return g; });
+addPic('Taco', () => { const g = mkGrid('teal');
+  each(g, (x, y) => y > 9 + 2.5 * Math.sin(x * 1.1) && y < 22 && Math.abs(x - 20) < 15 - Math.max(0, 14 - y) * 0.6, 'green');
+  each(g, (x, y) => y > 15 && y < 22 && Math.abs(x - 20) < 14, 'brown');
+  for (const [x, y] of [[11, 14], [18, 12], [26, 13], [31, 16], [22, 16]]) circ(g, x, y, 1.7, 'red');
+  each(g, (x, y) => y >= 19 && Math.hypot(x - 20, y - 19) <= 16.5, 'yellow');
+  recolor(g, 'yellow', 'orange', (x, y) => ((x * 7 + y * 3) % 11) < 1 && y > 22); return g; });
+addPic('Beach Day', () => { const g = mkGrid('sky');
+  circ(g, 6, 6, 4, 'yellow'); rect(g, 0, 22, 40, 28, 'blue'); rect(g, 0, 28, 40, 40, 'tan');
+  line(g, 24, 13, 27, 37, 1.3, 'brown');
+  each(g, (x, y) => Math.hypot(x - 23, y - 15) <= 13 && y <= 15, 'red');
+  each(g, (x, y) => Math.hypot(x - 23, y - 15) <= 13 && y <= 15 && Math.floor((Math.atan2(y - 15, x - 23) + Math.PI) / (Math.PI / 5)) % 2 === 1, 'white');
+  rect(g, 4, 32, 15, 36, 'teal'); rect(g, 4, 33.2, 15, 34.4, 'yellow'); return g; });
+addPic('Parrot', () => { const g = mkGrid('darkgreen');
+  line(g, 0, 33, 40, 31, 2.4, 'brown');
+  poly(g, [[16, 26], [24, 26], [26, 40], [14, 40]], 'blue');
+  ell(g, 20, 20, 8, 12, 'red'); circ(g, 20, 9, 6.5, 'red');
+  ell(g, 15, 22, 4, 8, 'yellow'); ell(g, 14, 25, 3, 5, 'blue');
+  circ(g, 22, 8, 2.4, 'white'); circ(g, 22.5, 8, 1.1, 'black');
+  poly(g, [[25, 7], [31, 10], [26, 14]], 'gray'); rect(g, 17, 31, 19, 33, 'orange'); rect(g, 22, 31, 24, 33, 'orange'); return g; });
+addPic('Kite', () => { const g = mkGrid('sky');
+  for (const [x, y, r] of [[30, 30, 4], [35, 31, 4], [33, 27, 3.5]]) circ(g, x, y, r, 'white');
+  each(g, (x, y) => Math.abs(y - (26 + 6 * Math.sin((x - 20) / 4))) < 0.6 && y > 22 && x < 21, 'black');
+  line(g, 20, 24, 12, 38, 0.7, 'black');
+  poly(g, [[20, 2], [30, 13], [20, 24], [10, 13]], 'red');
+  recolor(g, 'red', 'yellow', (x, y) => x >= 20 && y < 13); recolor(g, 'red', 'blue', (x, y) => x >= 20 && y >= 13); recolor(g, 'red', 'green', (x, y) => x < 20 && y >= 13);
+  for (const [x, y, c] of [[12, 31, 'pink'], [16, 33, 'purple'], [8, 28, 'orange']]) poly(g, [[x - 1.5, y], [x, y - 1.5], [x + 1.5, y], [x, y + 1.5]], c); return g; });
+addPic('Northern Lights', () => { const g = mkGrid('navy');
+  for (const [c, o, w] of [['teal', 9, 2.5], ['green', 14, 2.2], ['purple', 19, 1.8]]) each(g, (x, y) => Math.abs(y - (o + 3 * Math.sin(x / 5 + o))) < w, c);
+  for (const [x, y] of [[5, 3], [16, 5], [33, 3], [27, 24], [9, 22]]) circ(g, x, y, 0.8, 'white');
+  rect(g, 0, 34, 40, 40, 'white');
+  for (const x of [5, 13, 27, 35]) poly(g, [[x - 4, 35], [x, 22], [x + 4, 35]], 'darkgreen'); return g; });
+addPic('Patchwork Quilt', () => { const g = mkGrid('cream');
+  const cs = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'teal'];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) rect(g, 2 + c * 9, 2 + r * 9, 10 + c * 9, 10 + r * 9, cs[(r * 3 + c * 5) % 8]);
+  return g; });
+addPic('Fishbowl', () => { const g = mkGrid('cream');
+  rect(g, 0, 35, 40, 40, 'brown');
+  circ(g, 20, 21, 15, 'sky'); rect(g, 10, 4, 30, 9, 'cream'); each(g, (x, y) => Math.hypot(x - 20, y - 21) <= 15 && y > 33, 'cream');
+  for (const x of [11, 15, 26]) line(g, x, 33, x + 2, 23, 1.5, 'green');
+  ell(g, 19, 20, 5, 3.2, 'orange'); poly(g, [[23, 20], [28, 16], [28, 24]], 'orange'); circ(g, 16.5, 19.5, 0.8, 'black');
+  ell(g, 10, 15, 1.2, 3, 'white'); rect(g, 10, 33, 30, 35, 'gray'); return g; });
+addPic('Fireworks', () => { const g = mkGrid('navy');
+  for (const [cx, cy, r, c] of [[12, 12, 8, 'red'], [29, 10, 7, 'yellow'], [23, 25, 8, 'teal'], [8, 29, 5, 'pink']]) {
+    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; line(g, cx + Math.cos(a) * r * 0.3, cy + Math.sin(a) * r * 0.3, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1, c); }
+    circ(g, cx, cy, 1.2, 'white'); }
+  rect(g, 0, 37, 40, 40, 'black'); return g; });
+addPic('Robot', () => { const g = mkGrid('sky');
+  line(g, 20, 3, 20, 8, 1, 'black'); circ(g, 20, 3, 2.2, 'red');
+  rect(g, 11, 8, 29, 20, 'gray'); circ(g, 16, 13, 2.6, 'teal'); circ(g, 24, 13, 2.6, 'teal'); rect(g, 15, 16.5, 25, 18, 'black');
+  rect(g, 9, 21, 31, 36, 'gray'); rect(g, 13, 24, 27, 32, 'white');
+  for (const [x, c] of [[16, 'red'], [20, 'yellow'], [24, 'teal']]) circ(g, x, 28, 1.6, c);
+  rect(g, 4, 22, 8, 32, 'gray'); rect(g, 32, 22, 36, 32, 'gray'); rect(g, 12, 36, 17, 40, 'black'); rect(g, 23, 36, 28, 40, 'black'); return g; });
+
+PICS.forEach(p => { const s = new Set(p.draw()); p.colors = s.size; });
+
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+
+const BELT = { x0: 20, x1: 380, ret: 190, speed: 80, picX: 40, cell: 320 / G };
+BELT.vis = BELT.x1 - BELT.x0; BELT.L = BELT.vis + BELT.ret;
+
+const MAX_LEVEL = 100;
+const TIER_NAMES = ['Warm-up', 'Easy', 'Steady', 'Tricky', 'Mystery', 'Tough', 'Gritty', 'Brutal', 'Expert', 'Sand Master'];
+// build a fixed 100-level table: each tier draws pictures from a color-count band, least-used first
+const LEVELS = (() => {
+  // one unique picture per level, ordered by color count (simple first); ties shuffled
+  const R = rng(20261204);
+  const order = PICS.map((p, i) => ({ i, k: p.colors + R() })).sort((a, b) => a.k - b.k).map(o => o.i).slice(0, MAX_LEVEL);
+  const SEEDS = [7932, 15851, 23770, 31689, 39608, 47527, 55446, 63365, 71284, 79203, 87122, 95041, 102960, 110879, 118798, 126717, 134636, 142555, 150474, 158393, 166312, 174231, 182150, 190069, 197988, 310636, 213826, 221745, 229664, 237583, 245502, 253421, 261340, 269259, 277178, 285097, 293016, 300935, 308854, 316773, 324692, 332611, 340530, 348449, 670555, 364287, 372206, 380125, 388044, 395963, 403882, 516530, 524449, 741826, 435558, 443477, 451396, 459315, 467234, 475153, 483072, 490991, 498910, 506829, 514748, 522667, 530586, 538505, 546424, 659072, 562262, 570181, 578100, 586019, 593938, 601857, 609776, 617695, 730343, 633533, 641452, 649371, 657290, 769938, 673128, 681047, 688966, 801614, 809533, 922181, 930100, 728561, 1155396, 849128, 1275963, 1493340, 768156, 2765926, 993452, 791913];
+  return order.map((pic, n) => ({ pic, variant: 0, seed: SEEDS ? SEEDS[n] : 0 }));
+})();
+
+function levelParams(L) {
+  const t = Math.min(9, Math.floor((L - 1) / 10)), i = (L - 1) % 10;
+  const e = L <= MAX_LEVEL ? LEVELS[L - 1] : { pic: (L * 7) % PICS.length, variant: 2 + (L % 2) };
+  return {
+    tier: t, tierName: TIER_NAMES[t], ...e,
+    pic: PICS[e.pic],
+    noise: 0.04 + 0.05 * t + 0.005 * i,
+    mystery: t === 0 ? 0 : Math.min(0.5, 0.06 + 0.05 * t),
+    target: Math.round(20 + 2.6 * t + 0.3 * i),
+    slots: 5,
+    cols: t >= 7 ? 5 : 6,
+  };
+}
+
+const ALT_BG = ['cream', 'sky', 'pink', 'lime', 'tan', 'white'];
+function picGrid(P) {
+  let g = P.pic.draw();
+  if (P.variant % 2 === 1) { const m = g.slice(); for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) g[y * G + x] = m[y * G + G - 1 - x]; }
+  if (P.variant >= 2) {
+    const have = new Set(g), bg = g[0];
+    const alts = ALT_BG.map(c => CI[c]).filter(c => !have.has(c));
+    if (alts.length) { const nb = alts[(P.variant + P.pic.name.length) % alts.length]; g = g.map(c => c === bg ? nb : c); }
+  }
+  return g;
+}
+
+function newLevel(L, seed) {
+  const P = levelParams(L), R = rng(seed || P.seed || (L * 7919 + 13));
+  const grid = picGrid(P);
+  const grain = new Float32Array(G * G).map(() => R());
+  const counts = {};
+  grid.forEach(c => counts[c] = (counts[c] || 0) + 1);
+  const cap = Math.ceil(G * G / P.target);
+  const buckets = [];
+  for (const c in counts) {
+    const hs = [];
+    for (let i = 0; i < G * G; i++) if (grid[i] == c) hs.push(G - 1 - Math.floor(i / G));
+    hs.sort((a, b) => a - b);
+    const k = Math.ceil(counts[c] / cap);
+    for (let j = 0; j < k; j++) {
+      const h = hs[Math.floor((j + 0.5) / k * hs.length)] / G;
+      buckets.push({ color: +c, fill: 0, key: h + P.noise * (R() * 2 - 1) });
+    }
+  }
+  buckets.sort((a, b) => a.key - b.key);
+  const stacks = Array.from({ length: P.cols }, () => []);
+  buckets.forEach((b, i) => { b.hidden = i >= P.cols && R() < P.mystery; stacks[i % P.cols].push(b); });
+  return {
+    L, P, grid, grain, counts, cap, stacks, R,
+    slots: new Array(P.slots).fill(null), phase: 0, t: 0, lastCollect: 0,
+    total: G * G, remaining: G * G, state: 'play', usedExtra: false, events: [],
+  };
+}
+
+function slotPos(S, i) { return (S.phase + i * BELT.L / S.slots.length) % BELT.L; }
+function slotX(p) { return BELT.x1 - p; } // moves right -> left while visible (p < vis)
+
+function canTap(S, col) {
+  const st = S.stacks[col];
+  return S.state === 'play' && st.length > 0 && S.slots.some(s => !s);
+}
+function tap(S, col) {
+  if (!canTap(S, col)) return null;
+  const b = S.stacks[col].shift();
+  b.hidden = false;
+  if (S.stacks[col][0]) S.stacks[col][0].hidden = false;
+  // prefer an empty slot currently in the hidden return pipe nearest to entering
+  let best = -1, bestD = 1e9;
+  S.slots.forEach((s, i) => {
+    if (s) return;
+    const p = slotPos(S, i); const d = p >= BELT.vis ? BELT.L - p : 1000 + p;
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  b.fly = 0.35; b.from = col;
+  S.slots[best] = b;
+  if (S.counts[b.color] === undefined) S.counts[b.color] = 0;
+  return { slot: best, b };
+}
+
+function gravity(S) {
+  const g = S.grid, R = S.R;
+  for (let y = G - 2; y >= 0; y--) {
+    const dir = R() < 0.5;
+    for (let k = 0; k < G; k++) {
+      const x = dir ? k : G - 1 - k, i = y * G + x;
+      if (g[i] === EMPTY) continue;
+      const below = i + G;
+      if (g[below] === EMPTY) { g[below] = g[i]; S.grain[below] = S.grain[i]; g[i] = EMPTY; continue; }
+      if (R() < 0.35) {
+        const d = R() < 0.5 ? -1 : 1;
+        for (const dx of [d, -d]) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= G) continue;
+          if (g[below + dx] === EMPTY && g[i + dx] === EMPTY) { g[below + dx] = g[i]; S.grain[below + dx] = S.grain[i]; g[i] = EMPTY; break; }
+        }
+      }
+    }
+  }
+}
+
+function step(S, dt) {
+  if (S.state !== 'play') return;
+  S.t += dt;
+  S.phase = (S.phase + BELT.speed * dt) % BELT.L;
+  gravity(S);
+  const per = 4;
+  S.slots.forEach((b, i) => {
+    if (!b) return;
+    if (b.fly > 0) { b.fly -= dt; return; }
+    if (b.done) return;
+    const p = slotPos(S, i);
+    if (p < BELT.vis) {
+      const x = slotX(p), col = Math.floor((x - BELT.picX) / BELT.cell);
+      let took = 0;
+      for (let dc = -3; dc <= 3 && took < per; dc++) {
+        const c = col + dc; if (c < 0 || c >= G) continue;
+        const idx = (G - 1) * G + c;
+        if (S.grid[idx] === b.color && b.fill < S.cap) {
+          S.grid[idx] = EMPTY; b.fill++; took++; S.counts[b.color]--; S.remaining--;
+          S.events.push({ type: 'grain', x: BELT.picX + (c + 0.5) * BELT.cell, color: b.color });
+        }
+      }
+      if (took) S.lastCollect = S.t;
+    }
+    if (b.fill >= S.cap || S.counts[b.color] <= 0) {
+      b.done = true; S.slots[i] = null;
+      S.events.push({ type: 'full', x: p < BELT.vis ? slotX(p) : null, b });
+      S.lastCollect = S.t; // freeing a slot is progress
+    }
+  });
+  if (S.remaining <= 0) { S.state = 'win'; S.events.push({ type: 'win' }); return; }
+  const full = S.slots.every(s => s && !(s.fly > 0));
+  if (full && S.t - S.lastCollect > BELT.L / BELT.speed + 0.4) { S.state = 'jam'; S.events.push({ type: 'jam' }); }
+}
+
+function addSlot(S) {
+  const occ = S.slots.filter(Boolean);
+  S.slots = new Array(S.slots.length + 1).fill(null);
+  occ.forEach((b, i) => S.slots[i] = b);
+  S.usedExtra = true; S.state = 'play'; S.lastCollect = S.t;
+}
+
+
+const W = 400, H = 790, TOP = 30;
+const $ = id => document.getElementById(id);
+const root = $('sl'), cv = $('sl_c'), ctx = cv.getContext('2d');
+const EMBED = !window.__SL_STANDALONE;
+let scale = 1, S = null, muted = false, parts = [], flyUps = [], shake = 0, lastTick = 0, open = false, paused = false;
+const PKEY = 'sandloop.v1', CKEY = 'sandloop.cur';
+let prog = { level: 1, unlocked: 1, done: {} };
+try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p) prog = Object.assign(prog, p); muted = !!prog.muted; } catch (e) {}
+const persist = () => { try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} };
+const COLORS = PAL.map(p => p[1]);
+const RGB = COLORS.map(h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)));
+const PIC = { x: 40, y: 64 - TOP, s: 320 }, BY = 418 - TOP, STK = { x: 20, y: 528 - TOP, w: 60, gap: 54 };
+const off = document.createElement('canvas'); off.width = off.height = G; const octx = off.getContext('2d'); const img = octx.createImageData(G, G);
+
+function resize() {
+  if (!open) return;
+  const st = $('sl_stage'), dpr = window.devicePixelRatio || 1;
+  const aw = st.clientWidth, ah = st.clientHeight;
+  scale = Math.min(aw / W, ah / H);
+  cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px';
+  cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+}
+addEventListener('resize', resize);
+
+// ---------- audio ----------
+let AC;
+function tone(f, d = 0.08, type = 'square', v = 0.05, slide = 0) {
+  if (muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+  } catch (e) {}
+}
+const sfx = {
+  tap: () => tone(520, 0.07, 'square', 0.05, 1.6),
+  grain: () => tone(900 + Math.random() * 500, 0.03, 'triangle', 0.025),
+  full: () => { [660, 880, 1320].forEach((f, i) => setTimeout(() => tone(f, 0.1, 'square', 0.05), i * 70)); },
+  win: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.14, 'square', 0.06), i * 110)); },
+  jam: () => tone(180, 0.35, 'sawtooth', 0.07, 0.5),
+  no: () => tone(140, 0.12, 'sawtooth', 0.05),
+};
+
+// ---------- save / restore ----------
+function snapshot() {
+  if (!S || S.state !== 'play') return null;
+  let gs = ''; for (let i = 0; i < S.grid.length; i++) gs += String.fromCharCode(66 + S.grid[i]);
+  return { v: 1, L: S.L, g: gs, st: S.stacks.map(s => s.map(b => [b.color, b.hidden ? 1 : 0])),
+    sl: S.slots.map(b => b && !b.done ? [b.color, b.fill] : null), ph: S.phase, t: S.t, c: S.counts, r: S.remaining, x: S.usedExtra ? 1 : 0 };
+}
+function saveCur(flash) {
+  const d = snapshot(); if (!d) return;
+  try { localStorage.setItem(CKEY, JSON.stringify(d)); } catch (e) { return; }
+  if (flash) flashSaved();
+}
+function clearCur() { try { localStorage.removeItem(CKEY); } catch (e) {} }
+function loadCur(L) {
+  try {
+    const d = JSON.parse(localStorage.getItem(CKEY) || 'null');
+    if (!d || d.v !== 1 || d.L !== L || d.g.length !== G * G) return null;
+    const s = newLevel(L);
+    for (let i = 0; i < G * G; i++) s.grid[i] = d.g.charCodeAt(i) - 66;
+    s.stacks = d.st.map(col => col.map(([c, h]) => ({ color: c, fill: 0, hidden: !!h })));
+    s.slots = d.sl.map(b => b ? { color: b[0], fill: b[1] } : null);
+    s.phase = d.ph; s.t = d.t; s.lastCollect = d.t; s.counts = d.c; s.remaining = d.r; s.usedExtra = !!d.x;
+    return s;
+  } catch (e) { return null; }
+}
+let savedT = null;
+function flashSaved() { const e = $('sl_saved'); e.classList.add('show'); clearTimeout(savedT); savedT = setTimeout(() => e.classList.remove('show'), 1100); }
+
+// ---------- flow ----------
+const hideOv = () => ['sl_win', 'sl_jam', 'sl_paused', 'sl_pick', 'sl_title'].forEach(id => $(id).classList.remove('show'));
+function start(L, resume) {
+  L = Math.max(1, L | 0);
+  S = (resume && loadCur(L)) || newLevel(L);
+  if (!resume) clearCur();
+  parts = []; flyUps = []; paused = false; hideOv();
+  prog.level = L; prog.unlocked = Math.max(prog.unlocked, L); persist();
+  $('sl_lv').textContent = L <= MAX_LEVEL ? 'Level ' + L + '/' + MAX_LEVEL : 'Level ' + L;
+  $('sl_tr').textContent = 'Tier ' + (S.P.tier + 1) + ' · ' + S.P.tierName + ' · ' + S.P.pic.name;
+  setLabel();
+}
+function pause() {
+  if (!S || paused || S.state !== 'play') return;
+  paused = true; saveCur(true);
+  $('sl_pauseTxt').textContent = 'Level ' + S.L + ' · ' + S.P.pic.name + '. Progress saved.';
+  $('sl_paused').classList.add('show');
+}
+function resume() { paused = false; $('sl_paused').classList.remove('show'); }
+function quit() {
+  saveCur(); paused = false;
+  if (!EMBED) { pause(); return; }
+  open = false; window.__slOpen = false; root.classList.remove('open');
+  try { localStorage.setItem('gaterush.last', ''); } catch (e) {}
+  try { window.__pwRestoreTheme && window.__pwRestoreTheme(); } catch (e) {}
+  setLabel();
+}
+function openSL() {
+  open = true; window.__slOpen = true; root.classList.add('open');
+  try { localStorage.setItem('gaterush.last', 'sl'); } catch (e) {}
+  try { document.querySelector('meta[name=theme-color]').setAttribute('content', '#a9ddf8'); } catch (e) {}
+  resize();
+  if (!S || S.state !== 'play') {
+    if (!prog.seen) { hideOv(); $('sl_title').classList.add('show'); $('sl_start').textContent = 'Play'; }
+    else start(prog.level, true);
+  } else { paused = false; }
+  last = performance.now();
+}
+function setLabel() {
+  const b = $('sm'); if (!b) return;
+  const has = prog.level > 1 || (() => { try { return !!localStorage.getItem(CKEY); } catch (e) { return false; } })();
+  b.textContent = has ? '🏖️ CONTINUE SAND LOOP · LEVEL ' + prog.level : '🏖️ PLAY SAND LOOP';
+}
+function openPicker() {
+  if (S && S.state === 'play') saveCur();
+  paused = true;
+  const g = $('sl_grid'); let h = '';
+  for (let t = 0; t < 10; t++) {
+    h += '<div class="tg">Tier ' + (t + 1) + ' · ' + TIER_NAMES[t] + '</div>';
+    for (let L = t * 10 + 1; L <= t * 10 + 10; L++) {
+      const cls = (prog.done[L] ? 'done ' : '') + (L === prog.level ? 'cur' : '');
+      h += '<button class="' + cls + '" data-l="' + L + '"' + (L > prog.unlocked ? ' disabled' : '') + '>' + L + '</button>';
+    }
+  }
+  g.innerHTML = h;
+  $('sl_pick').classList.add('show');
+  const cur = g.querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center' }), 30);
+}
+$('sl_grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-l]'); if (!b || b.disabled) return;
+  const L = +b.dataset.l; start(L, L === (S && S.L));
+});
+$('sl_pclose').onclick = () => { $('sl_pick').classList.remove('show'); paused = false; };
+$('sl_lvls').onclick = openPicker;
+$('sl_start').onclick = () => { prog.seen = 1; persist(); tone(1, 0.01); start(prog.level, true); };
+$('sl_next').onclick = () => start(S.L + 1);
+$('sl_retry').onclick = () => start(S.L);
+$('sl_restart').onclick = () => start(S.L);
+$('sl_resume').onclick = resume;
+$('sl_pause').onclick = () => paused ? resume() : pause();
+$('sl_pquit').onclick = () => { $('sl_paused').classList.remove('show'); paused = false; EMBED ? quit() : start(S.L, true); };
+$('sl_quit').onclick = quit;
+if (!EMBED) { $('sl_quit').style.display = 'none'; $('sl_pquit').style.display = 'none'; }
+$('sl_slot').onclick = () => { addSlot(S); $('sl_jam').classList.remove('show'); };
+const syncMute = () => $('sl_mute').textContent = muted ? '🔇' : '🔊';
+$('sl_mute').onclick = () => { muted = !muted; prog.muted = muted; persist(); syncMute(); };
+syncMute();
+
+cv.addEventListener('pointerdown', e => {
+  if (!S || S.state !== 'play' || paused) return;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale, y = (e.clientY - r.top) / scale;
+  if (y < STK.y - 40) return;
+  const col = colAt(x);
+  if (col < 0 || col >= S.stacks.length || !S.stacks[col].length) return;
+  if (!canTap(S, col)) { sfx.no(); shake = 0.3; return; }
+  tap(S, col); sfx.tap();
+});
+
+// ---------- drawing ----------
+function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+function shade(ci, k) { const [r, g, b] = RGB[ci]; return `rgb(${Math.min(255, r * k) | 0},${Math.min(255, g * k) | 0},${Math.min(255, b * k) | 0})`; }
+function drawBucket(x, y, s, ci, fill, hidden, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha;
+  const top = s, bot = s * 0.74, h = s * 0.78, y0 = y - h / 2;
+  const base = hidden ? null : ci;
+  const col = k => base === null ? (k > 1 ? '#c9ced9' : k < 0.8 ? '#7d8396' : '#a7adbd') : shade(base, k);
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(x, y0 + h + 3, bot / 2 + 3, 5, 0, 0, 7); ctx.fill();
+  const gr = ctx.createLinearGradient(x - top / 2, 0, x + top / 2, 0);
+  gr.addColorStop(0, col(0.75)); gr.addColorStop(0.35, col(1.12)); gr.addColorStop(1, col(0.7));
+  ctx.fillStyle = gr; ctx.beginPath();
+  ctx.moveTo(x - top / 2, y0 + 4); ctx.lineTo(x + top / 2, y0 + 4); ctx.lineTo(x + bot / 2, y0 + h); ctx.quadraticCurveTo(x, y0 + h + 5, x - bot / 2, y0 + h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x - top * 0.44, y0 + h * 0.45, top * 0.88, 3);
+  ctx.fillStyle = col(1.18); ctx.beginPath(); ctx.ellipse(x, y0 + 4, top / 2 + 1, s * 0.16, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = base === null ? '#5b6070' : shade(base, 0.45); ctx.beginPath(); ctx.ellipse(x, y0 + 4, top / 2 - 3, s * 0.11, 0, 0, 7); ctx.fill();
+  if (fill > 0 && base !== null) { ctx.fillStyle = shade(base, 0.95); ctx.beginPath(); ctx.ellipse(x, y0 + 4, (top / 2 - 3) * (0.4 + 0.6 * fill), s * 0.11 * (0.4 + 0.6 * fill), 0, 0, 7); ctx.fill(); }
+  if (hidden) { ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.42}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', x, y + 4); ctx.textBaseline = 'alphabetic'; }
+  ctx.restore();
+}
+function drawPicture() {
+  const d = img.data;
+  for (let i = 0; i < G * G; i++) {
+    const c = S.grid[i], o = i * 4;
+    if (c === EMPTY) { d[o] = 58; d[o + 1] = 60; d[o + 2] = 70; d[o + 3] = 255; continue; }
+    const k = 0.86 + S.grain[i] * 0.26, rgb = RGB[c];
+    d[o] = Math.min(255, rgb[0] * k); d[o + 1] = Math.min(255, rgb[1] * k); d[o + 2] = Math.min(255, rgb[2] * k); d[o + 3] = 255;
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.fillStyle = '#e9eef8'; rr(PIC.x - 12, PIC.y - 12, PIC.s + 24, PIC.s + 22, 16); ctx.fill();
+  ctx.strokeStyle = '#b8c3dc'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(off, PIC.x, PIC.y, PIC.s, PIC.s);
+}
+function drawBelt() {
+  ctx.fillStyle = '#c9d1e6'; rr(4, BY - 30, W - 8, 60, 26); ctx.fill();
+  ctx.fillStyle = '#4c5a8c'; rr(16, BY + 6, W - 32, 18, 9); ctx.fill();
+  ctx.save(); rr(16, BY + 6, W - 32, 18, 9); ctx.clip();
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2;
+  const o = (S.phase % 16);
+  for (let x = W - o + 16; x > 0; x -= 16) { ctx.beginPath(); ctx.moveTo(x, BY + 6); ctx.lineTo(x, BY + 24); ctx.stroke(); }
+  ctx.restore();
+  ctx.fillStyle = '#e95a7a'; ctx.fillRect(16, BY + 4, W - 32, 3);
+  S.slots.forEach((b, i) => {
+    if (!b) return;
+    const p = slotPos(S, i);
+    let x = slotX(p), y = BY - 4; const vis = p < BELT.vis;
+    if (b.fly > 0) {
+      const k = 1 - b.fly / 0.35, sx = STK.x + STK.w * (b.from + 0.5) + (S.stacks.length === 5 ? 30 : 0), sy = STK.y;
+      const tx = vis ? x : BELT.x1 + 8;
+      x = sx + (tx - sx) * k; y = sy + (y - sy) * k - Math.sin(k * Math.PI) * 60;
+      drawBucket(x, y, 44, b.color, 0, false); return;
+    }
+    if (!vis) return;
+    drawBucket(x, y, 40, b.color, b.fill / S.cap, false);
+    ctx.fillStyle = '#fff'; ctx.font = '800 10px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(Math.floor(b.fill / S.cap * 100) + '%', x, BY + 19);
+  });
+  for (const [x, flip] of [[0, 1], [W, -1]]) {
+    const g = ctx.createLinearGradient(0, BY - 30, 0, BY + 30); g.addColorStop(0, '#eef2fa'); g.addColorStop(1, '#9aa6c4');
+    ctx.fillStyle = g; rr(flip > 0 ? x - 6 : x - 30, BY - 32, 36, 64, 14); ctx.fill();
+    ctx.fillStyle = '#56607e'; ctx.beginPath(); ctx.ellipse(x + flip * 26, BY, 6, 22, 0, 0, 7); ctx.fill();
+  }
+  const free = S.slots.filter(s => !s).length, n = S.slots.length;
+  ctx.fillStyle = free === 0 ? '#e3342b' : '#2c3a66'; rr(W / 2 - 34, BY + 38, 68, 30, 9); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '900 18px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(free + '/' + n, W / 2, BY + 54); ctx.textBaseline = 'alphabetic';
+}
+function drawStacks(t) {
+  const sx = shake > 0 ? Math.sin(t * 60) * 4 * shake / 0.3 : 0;
+  ctx.fillStyle = 'rgba(80,100,170,.16)'; rr(10, STK.y - 34, W - 20, H - STK.y + 20, 20); ctx.fill();
+  S.stacks.forEach((st, c) => {
+    const x = STK.x + STK.w * (c + 0.5) + (S.stacks.length === 5 ? 30 : 0) + sx;
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; rr(x - 26, STK.y - 28, 52, 4 * STK.gap + 12, 12); ctx.fill();
+    const show = Math.min(4, st.length);
+    for (let k = show - 1; k >= 0; k--) {
+      const b = st[k], y = STK.y + k * STK.gap;
+      const pulse = k === 0 ? 1 + Math.sin(t * 5 + c) * 0.025 : 1;
+      drawBucket(x, y, (k === 0 ? 46 : 42) * pulse, b.color, 0, b.hidden, k === 0 ? 1 : 0.78 - k * 0.08);
+    }
+    if (st.length > 4) {
+      ctx.fillStyle = '#f7b92e'; rr(x - 15, STK.y + 3.55 * STK.gap, 30, 20, 6); ctx.fill();
+      ctx.fillStyle = '#5a3a00'; ctx.font = '900 13px system-ui'; ctx.textAlign = 'center'; ctx.fillText('+' + (st.length - 4), x, STK.y + 3.55 * STK.gap + 15);
+    }
+  });
+}
+function colAt(x) { const o = S.stacks.length === 5 ? 30 : 0; return Math.floor((x - STK.x - o) / STK.w); }
+
+function handleEvents(t) {
+  for (const e of S.events) {
+    if (e.type === 'grain') {
+      if (parts.length < 400) parts.push({ x: e.x + (Math.random() - 0.5) * 6, y: PIC.y + PIC.s, vy: 40 + Math.random() * 60, c: e.color, life: 0.35 });
+      if (t - lastTick > 0.06) { sfx.grain(); lastTick = t; }
+    } else if (e.type === 'full') {
+      const fx = e.x == null ? W - 20 : e.x;
+      flyUps.push({ x: fx, y: BY - 4, c: e.b.color, life: 0.8 });
+      for (let k = 0; k < 14; k++) parts.push({ x: fx, y: BY - 20, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 220, c: e.b.color, life: 0.7, g: 1 });
+      sfx.full();
+    } else if (e.type === 'win') {
+      sfx.win(); clearCur();
+      const L = S.L; prog.done[L] = 1; prog.level = L + 1; prog.unlocked = Math.max(prog.unlocked, L + 1); persist(); setLabel();
+      setTimeout(() => {
+        const nextTier = L % 10 === 0 && L < MAX_LEVEL;
+        $('sl_winH').textContent = L === MAX_LEVEL ? 'All 100 beaten!' : nextTier ? 'Tier ' + (S.P.tier + 1) + ' complete!' : 'Picture cleared!';
+        $('sl_winTxt').textContent = L === MAX_LEVEL ? 'You are a Sand Master. Endless levels from here on.'
+          : nextTier ? 'Next up: Tier ' + (S.P.tier + 2) + ' · ' + TIER_NAMES[S.P.tier + 1] + '. It gets tougher.'
+          : 'Level ' + L + ' · ' + S.P.pic.name + ' done.';
+        $('sl_next').textContent = L === MAX_LEVEL ? 'Keep playing' : 'Next level';
+        $('sl_win').classList.add('show');
+      }, 700);
+    } else if (e.type === 'jam') {
+      sfx.jam(); $('sl_slot').style.display = S.usedExtra ? 'none' : 'block';
+      setTimeout(() => $('sl_jam').classList.add('show'), 300);
+    }
+  }
+  S.events.length = 0;
+}
+
+let last = performance.now(), acc = 0, saveAcc = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!open) { last = now; return; }
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+  ctx.clearRect(0, 0, W, H);
+  if (!S) return;
+  if (!paused) {
+    acc += dt;
+    while (acc >= 1 / 60) { step(S, 1 / 60); acc -= 1 / 60; }
+    saveAcc += dt; if (saveAcc > 3) { saveAcc = 0; saveCur(); }
+  } else acc = 0;
+  handleEvents(t);
+  shake = Math.max(0, shake - dt);
+  drawPicture();
+  const p = 1 - S.remaining / S.total;
+  ctx.fillStyle = '#d3dbee'; rr(PIC.x, PIC.y - 26, PIC.s, 8, 4); ctx.fill();
+  ctx.fillStyle = '#2fb24c'; rr(PIC.x, PIC.y - 26, Math.max(8, PIC.s * p), 8, 4); ctx.fill();
+  parts = parts.filter(q => (q.life -= dt) > 0);
+  for (const q of parts) {
+    q.vy += (q.g ? 500 : 300) * dt; q.y += q.vy * dt; if (q.vx) q.x += q.vx * dt;
+    ctx.fillStyle = COLORS[q.c]; ctx.fillRect(q.x - 1.5, q.y - 1.5, 3, 3);
+  }
+  drawBelt();
+  flyUps = flyUps.filter(f => (f.life -= dt) > 0);
+  for (const f of flyUps) { const k = 1 - f.life / 0.8; drawBucket(f.x, f.y - k * 90, 40 * (1 + k * 0.3), f.c, 1, false, 1 - k); }
+  drawStacks(t);
+}
+requestAnimationFrame(frame);
+
+document.addEventListener('visibilitychange', () => { if (open && document.hidden) { saveCur(); if (S && S.state === 'play') pause(); } });
+window.addEventListener('pagehide', () => { if (open) saveCur(); });
+window.addEventListener('keydown', e => { if (open) { e.stopPropagation(); if (e.key === 'Escape' || e.key === 'p') paused ? resume() : pause(); } }, true);
+window.addEventListener('keyup', e => { if (open) e.stopPropagation(); }, true);
+window.__slOpenFn = openSL;
+window.__slDbg = { get S() { return S; }, start, saveCur, loadCur, pause, quit, prog: () => prog };
+setLabel();
+if (!EMBED) openSL();
+else { try { if (localStorage.getItem('gaterush.last') === 'sl') setTimeout(openSL, 60); } catch (e) {} }
 })();
 </script>
 
