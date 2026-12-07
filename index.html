@@ -235,7 +235,7 @@
     <input id="nm" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
     <button id="nmok">SAVE SCORE</button></div>
   <div id="lb"></div>
-  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1207a</div>
+  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1207b</div>
 </div></div>
 <div id="pw"><div class="app">
   <div class="top">
@@ -1907,7 +1907,7 @@ refreshBoard();
 window.__pwRestoreTheme=()=>{try{document.querySelector('meta[name=theme-color]').setAttribute('content',Z?'#232a21':'#143d52')}catch(e){}};
 window.__dbg={get zg(){return zg},applyMode,get Z(){return Z},boardSwipe,boardTap,get board(){return S.board},gameOver,pauseGame,resumeGame,saveGame,loadGame,continueSaved,get paused(){return paused},S,M,player,throwBomb,setMega,spawnWave,hitMega,update,draw,startGame,reset,get enemies(){return enemies},get gates(){return gates},get bullets(){return bullets},get shells(){return shells},get flyBombs(){return flyBombs}};
 requestAnimationFrame(frame);
-const BUILD='1207a';
+const BUILD='1207b';
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
@@ -4648,10 +4648,12 @@ function release(e) {
   if (!drag || (e && e.pointerId !== drag.id)) return;
   const d = drag, b = d.b; drag = null;
   const c = [], fx = b.fx, fy = b.fy;
-  for (const x of [Math.floor(fx), Math.ceil(fx)]) for (const y of [Math.floor(fy), Math.ceil(fy)]) c.push([x, y, Math.hypot(x - fx, y - fy)]);
+  const X0 = Math.floor(fx), Y0 = Math.floor(fy);
+  for (let x = X0 - 3; x <= X0 + 4; x++) for (let y = Y0 - 3; y <= Y0 + 4; y++) c.push([x, y, Math.hypot(x - fx, y - fy)]);
   c.sort((a, z) => a[2] - z[2]);
   let tx = d.sx, ty = d.sy;
-  for (const [x, y] of c) { if (BO.valid(st, b, x, y)) { tx = x; ty = y; break; } }
+  // a block may only come to rest fully inside the tray (never straddling a gate/wall)
+  for (const [x, y] of c) { if (BO.allInside(st.lv, b, x, y) && BO.valid(st, b, x, y) && (Math.abs(x - fx) < 1 || Math.abs(y - fy) < 1) && Math.hypot(x - fx, y - fy) < 2.2) { tx = x; ty = y; break; } }
   const rx = b.fx, ry = b.fy;
   const wasAlive = BO.place(st, b, tx, ty);
   b.rx = rx; b.ry = ry;   // ease from where the finger left it
@@ -4761,7 +4763,7 @@ window.addEventListener('keyup', e => { if (open) e.stopPropagation(); }, true);
 ['touchmove', 'gesturestart'].forEach(ev => root.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.cardx')) return; e.preventDefault(); }, { passive: false }));
 
 window.__boOpenFn = openBO;
-window.__boDbg = { get st() { return st; }, get lv() { return lv; }, get L() { return L; }, get moves() { return moves; }, get won() { return won; }, get cell() { return cell; }, get ox() { return ox; }, get oy() { return oy; }, start, undo, restart, prog: () => prog, sweep, quit, openBO };
+window.__boDbg = { get st() { return st; }, get lv() { return lv; }, get L() { return L; }, get moves() { return moves; }, get won() { return won; }, get cell() { return cell; }, get ox() { return ox; }, get oy() { return oy; }, BO, start, undo, restart, prog: () => prog, sweep, quit, openBO };
 setLabel();
 try { if (localStorage.getItem('gaterush.last') === 'bo') setTimeout(openBO, 70); } catch (e) {}
 })();
