@@ -215,6 +215,43 @@
 @media (max-width:359px){#bo .lv{font-size:16px}#bo .ib{width:31px;height:31px;font-size:14px}#bo .qb{padding:0 9px;font-size:13px}#bo .hud{gap:4px;padding-left:5px;padding-right:5px}}
 #bb{margin-top:10px;padding:12px 22px;border-radius:12px;border:1px solid rgba(190,200,255,.6);background:rgba(120,140,255,.24);color:#e6eaff;font-size:16px;font-weight:800}
 </style>
+<style>
+#pb{margin-top:10px;padding:12px 22px;border-radius:12px;border:1px solid rgba(255,170,225,.6);background:rgba(214,70,170,.26);color:#ffe3f5;font-size:16px;font-weight:800}
+#pp{position:fixed;inset:0;z-index:22;display:none;flex-direction:column;background:linear-gradient(#142b33,#10212b 60%,#0b161e);color:#f3ead8;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+#pp.open{display:flex}
+#pp *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#pp .hud{flex:none;display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 2px}
+#pp .lv{flex:1;min-width:0;text-align:center;font:900 20px system-ui;color:#f3ead8;white-space:nowrap}
+#pp .ib{width:44px;height:40px;flex:none;border-radius:12px;border:0;background:#27454f;color:#f3ead8;font-size:16px;padding:0}
+#pp .qb{height:40px;flex:none;border-radius:12px;border:0;background:#27454f;color:#f3ead8;font:800 14px system-ui;padding:0 12px;min-width:94px;text-align:left}
+#pp .trl{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;padding:2px 12px;font:700 13.5px system-ui;color:#cfdcd9;min-height:24px;text-align:center}
+#pp .trl i{width:13px;height:13px;border-radius:50%;flex:none;border:1.5px solid rgba(255,255,255,.7)}
+#pp .stage{flex:1;min-height:0;position:relative}
+#pp .stage canvas{position:absolute;left:0;top:0;display:block;touch-action:none}
+#pp .bar{flex:none;display:flex;gap:8px;justify-content:center;padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px));width:100%;max-width:520px;margin:0 auto}
+#pp .bar button{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:#27454f;color:#f3ead8;font:800 14px system-ui;padding:0 4px;white-space:nowrap}
+#pp .bar button:active,#pp .ib:active,#pp .qb:active{background:#37606e}
+#pp .bar button:disabled{opacity:.38}
+#pp .toast{position:absolute;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);max-width:88%;background:#f3ead8;color:#1b2c33;border-radius:14px;padding:10px 16px;font:700 14.5px system-ui;text-align:center;opacity:0;transition:.2s;pointer-events:none;z-index:4}
+#pp .toast.show{opacity:1;transform:translate(-50%,0)}
+#pp .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,14,20,.62);z-index:5}
+#pp .ov.show{display:flex}
+#pp .cardx{background:#f6eedd;border-radius:20px;padding:22px 20px;width:min(86vw,350px);max-height:84vh;overflow-y:auto;text-align:center;animation:pppop .25s ease;touch-action:pan-y}
+@keyframes pppop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#pp .cardx h1,#pp .cardx h2{margin:0 0 8px;color:#1b3a44;-webkit-text-stroke:0;text-shadow:none;font-weight:900;line-height:1.1}
+#pp .cardx h1{font-size:36px}#pp .cardx h2{font-size:25px}
+#pp .cardx p{margin:0 0 14px;color:#4c5f63;font-size:15.5px;line-height:1.42}
+#pp .bt{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;color:#fff;background:#c23a8f;margin-top:10px}
+#pp .bt.gray{background:#5b7076}
+#pp .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:4px}
+#pp .grid .tg{grid-column:1/-1;text-align:left;font:800 13px system-ui;color:#4c5f63;margin-top:8px}
+#pp .grid button{position:relative;border:0;border-radius:10px;height:44px;font:800 15px system-ui;background:#e2d7bf;color:#1b3a44;padding:0}
+#pp .grid button.done{background:#bfe0c4}
+#pp .grid button.star::after{content:"★";position:absolute;top:1px;right:4px;font-size:11px;color:#a4660a}
+#pp .grid button.cur{background:#1b3a44;color:#fff}
+#pp .grid button:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){#pp .cardx{animation:none}}
+</style>
 </head>
 <body>
 <div id="probe"></div>
@@ -231,11 +268,12 @@
   <button id="cm">🐱 PLAY CAT PUZZLE</button>
   <button id="sm">🏖️ PLAY SAND LOOP</button>
   <button id="bb">🧱 PLAY BLOCK OUT</button>
+  <button id="pb">🧪 PLAY POTION POUR</button>
   <div id="nameBox" style="display:none"><div class="nbt">NEW HIGH SCORE! Enter name or initials</div>
     <input id="nm" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
     <button id="nmok">SAVE SCORE</button></div>
   <div id="lb"></div>
-  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1207b</div>
+  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1231a</div>
 </div></div>
 <div id="pw"><div class="app">
   <div class="top">
@@ -539,7 +577,7 @@ function showOv(title,stats,goTxt,secTxt){
   $('ttl').textContent=title; $('sub').style.display='none';
   const st=$('stats'); st.style.display=stats?'block':'none'; st.innerHTML=stats||'';
   $('nameBox').style.display='none'; renderLB(); $('go').textContent=goTxt; const sc=$('sec'); sc.style.display=secTxt?'inline-block':'none'; sc.textContent=secTxt||'';
-  $('qt').style.display=(title==='PAUSED')?'inline-block':'none'; $('zm').style.display=(title==='PAUSED')?'none':'inline-block'; $('cm').style.display=(title==='PAUSED')?'none':'inline-block'; $('sm').style.display=(title==='PAUSED')?'none':'inline-block'; $('bb').style.display=(title==='PAUSED')?'none':'inline-block'; $('ov').classList.remove('hide');
+  $('qt').style.display=(title==='PAUSED')?'inline-block':'none'; $('zm').style.display=(title==='PAUSED')?'none':'inline-block'; $('cm').style.display=(title==='PAUSED')?'none':'inline-block'; $('sm').style.display=(title==='PAUSED')?'none':'inline-block'; $('bb').style.display=(title==='PAUSED')?'none':'inline-block'; $('pb').style.display=(title==='PAUSED')?'none':'inline-block'; $('ov').classList.remove('hide');
 }
 function pauseGame(){
   if(S.mode!=='play'||paused)return;
@@ -571,7 +609,7 @@ function uiTitle(){
   $('sub').innerHTML=Z?'The dead are marching. Start with one soldier.<br>Shoot the gates to raise them, then run through the good ones.':'Shoot the blue gates to power up.<br>Crack the steel gate. Hold the line.';
   $('sub').style.display='block'; $('stats').style.display='none';
   $('go').textContent=Z?'PLAY ZOMBIES':'PLAY';
-  $('zm').textContent=Z?'🎯 PLAY GATE RUSH':'🧟 PLAY ZOMBIES'; $('zm').style.display='inline-block'; $('cm').style.display='inline-block'; $('sm').style.display='inline-block'; $('bb').style.display='inline-block';
+  $('zm').textContent=Z?'🎯 PLAY GATE RUSH':'🧟 PLAY ZOMBIES'; $('zm').style.display='inline-block'; $('cm').style.display='inline-block'; $('sm').style.display='inline-block'; $('bb').style.display='inline-block'; $('pb').style.display='inline-block';
   $('best').textContent=S.best?('Best: '+S.best):'';
   $('qt').style.display='none'; const sc=$('sec'); sc.style.display='none';
   if(hasSave()){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.v===1){sc.textContent='CONTINUE · Wave '+d.S.wave;sc.style.display='inline-block';}}catch(e){}}
@@ -1908,6 +1946,7 @@ $('go').addEventListener('click',()=>{if(paused)resumeGame();else startGame();})
 $('cm').addEventListener('click',()=>{if(paused||!window.__pwOpenFn)return;window.__pwOpenFn()});
 $('sm').addEventListener('click',()=>{if(paused||!window.__slOpenFn)return;window.__slOpenFn()});
 $('bb').addEventListener('click',()=>{if(paused||!window.__boOpenFn)return;window.__boOpenFn()});
+$('pb').addEventListener('click',()=>{if(paused||!window.__ppOpenFn)return;window.__ppOpenFn()});
 $('zm').addEventListener('click',()=>{if(paused)return;applyMode(!Z);refreshBoard();startGame();});
 $('nm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();submitScore();}});
 $('nm').addEventListener('keyup',e=>e.stopPropagation());
@@ -1929,7 +1968,7 @@ window.addEventListener('resize',resize);
 /* ---------- loop ---------- */
 let last=0,saveT=0;
 function frame(ts){
-  if(window.__pwOpen||window.__slOpen||window.__boOpen){last=0;requestAnimationFrame(frame);return}
+  if(window.__pwOpen||window.__slOpen||window.__boOpen||window.__ppOpen){last=0;requestAnimationFrame(frame);return}
   const dt=Math.min(0.05,Math.max(0,(ts-last)/1000)||0.016); last=ts;
   if(!paused){update(dt); saveT+=dt; if(saveT>4){saveT=0;saveGame();}} draw();
   requestAnimationFrame(frame);
@@ -1940,12 +1979,12 @@ refreshBoard();
 window.__pwRestoreTheme=()=>{try{document.querySelector('meta[name=theme-color]').setAttribute('content',Z?'#232a21':'#143d52')}catch(e){}};
 window.__dbg={get zg(){return zg},applyMode,get Z(){return Z},boardSwipe,boardTap,get board(){return S.board},gameOver,pauseGame,resumeGame,saveGame,loadGame,continueSaved,get paused(){return paused},S,M,player,throwBomb,setMega,spawnWave,hitMega,update,draw,startGame,reset,get enemies(){return enemies},get gates(){return gates},get bullets(){return bullets},get shells(){return shells},get flyBombs(){return flyBombs}};
 requestAnimationFrame(frame);
-const BUILD='1207b';
+const BUILD='1231a';
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
     const m=(await r.text()).match(/const BUILD='([^']+)'/);
-    if(m&&m[1]!==BUILD&&!window.__pwOpen&&!window.__slOpen&&!window.__boOpen&&S.mode!=='play'){location.replace(location.pathname+'?v='+m[1]);}
+    if(m&&m[1]!==BUILD&&!window.__pwOpen&&!window.__slOpen&&!window.__boOpen&&!window.__ppOpen&&S.mode!=='play'){location.replace(location.pathname+'?v='+m[1]);}
   }catch(e){}
 }
 checkUpdate(); document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
@@ -4801,6 +4840,526 @@ setLabel();
 try { if (localStorage.getItem('gaterush.last') === 'bo') setTimeout(openBO, 70); } catch (e) {}
 })();
 // ==/BO-UI==
+</script>
+
+<div id="pp">
+  <div class="hud">
+    <button class="qb" id="pp_quit">‹ Quit</button>
+    <div class="lv" id="pp_lv">Level 1</div>
+    <button class="ib" id="pp_lvls" aria-label="Levels">☰</button>
+    <button class="ib" id="pp_mute" aria-label="Sound">🔊</button>
+  </div>
+  <div class="trl" id="pp_tr"></div>
+  <div class="stage" id="pp_stage"><canvas id="pp_c"></canvas></div>
+  <div class="bar">
+    <button id="pp_undo">↶ Undo</button>
+    <button id="pp_hint">💡 Hint</button>
+    <button id="pp_add">+ Bottle</button>
+    <button id="pp_reset">⟲ Restart</button>
+  </div>
+  <div class="toast" id="pp_toast" role="status"></div>
+  <div class="ov" id="pp_title"><div class="cardx">
+    <h1>Potion Pour</h1>
+    <p>Tap a bottle, then tap where to pour it. You can pour onto the same color or into an empty bottle.</p>
+    <p>The tall vat in the middle only takes the color it asks for. Fill the vat and sort everything else to win.</p>
+    <button class="bt" id="pp_start">Play</button>
+  </div></div>
+  <div class="ov" id="pp_win"><div class="cardx">
+    <h2 id="pp_winH"></h2><p id="pp_winTxt"></p>
+    <button class="bt" id="pp_next">Next level</button>
+    <button class="bt gray" id="pp_again">Replay level</button>
+  </div></div>
+  <div class="ov" id="pp_pick"><div class="cardx">
+    <h2>Levels</h2><p id="pp_ptxt"></p>
+    <div class="grid" id="pp_grid"></div>
+    <button class="bt gray" id="pp_pclose">Close</button>
+  </div></div>
+</div>
+<script>
+// ==PP-ENGINE==
+const PP = (() => {
+'use strict';
+const CAP = 4;
+// state: { b: [[bottom..top colour ids]], v: units already in the vat }; recipe: [[colour, units], ...] poured in order
+function stage(rec, v) { let a = 0; for (const [c, n] of rec) { if (v < a + n) return { c, left: a + n - v }; a += n; } return null; }
+const total = rec => rec.reduce((a, r) => a + r[1], 0);
+function run(b) { let n = 0; const c = b[b.length - 1]; for (let i = b.length - 1; i >= 0 && b[i] === c; i--) n++; return n; }
+const full = b => b.length === CAP && run(b) === CAP;
+function can(s, rec, i, j) { // units that would move from bottle i to bottle j (j === -1 is the vat)
+  const a = s.b[i]; if (!a || !a.length || i === j) return 0;
+  const c = a[a.length - 1], r = run(a);
+  if (j === -1) { const g = stage(rec, s.v); return g && g.c === c ? Math.min(r, g.left) : 0; }
+  const d = s.b[j]; if (!d || d.length >= CAP) return 0;
+  if (d.length && d[d.length - 1] !== c) return 0;
+  return Math.min(r, CAP - d.length);
+}
+function pour(s, rec, i, j) {
+  const n = can(s, rec, i, j); if (!n) return 0;
+  const c = s.b[i][s.b[i].length - 1]; s.b[i].length -= n;
+  if (j === -1) s.v += n; else for (let k = 0; k < n; k++) s.b[j].push(c);
+  return n;
+}
+const won = (s, rec) => s.v === total(rec) && s.b.every(b => !b.length || full(b));
+const clone = s => ({ b: s.b.map(b => b.slice()), v: s.v });
+const key = s => s.v + '|' + s.b.map(b => b.join('')).sort().join(',');
+// moves that can make progress, best first
+function moves(s, rec) {
+  const out = [], B = s.b, seenEmpty = {};
+  for (let i = 0; i < B.length; i++) if (can(s, rec, i, -1)) return [[i, -1]]; // feeding the vat is never wrong
+  for (let i = 0; i < B.length; i++) {
+    const a = B[i]; if (!a.length || full(a)) continue;
+    const r = run(a), mono = r === a.length; let usedEmpty = false;
+    for (let j = 0; j < B.length; j++) {
+      if (i === j) continue; const d = B[j];
+      if (!d.length) { if (mono || usedEmpty) continue; usedEmpty = true; out.push([i, j, 1]); continue; }
+      const n = can(s, rec, i, j); if (!n) continue;
+      if (n < r) { out.push([i, j, 0]); continue; }
+      out.push([i, j, 5 + (mono ? 3 : 0) + (d.length + n === CAP && run(d) === d.length ? 3 : 0) + run(d)]);
+    }
+  }
+  return out.sort((x, y) => y[2] - x[2]);
+}
+// depth-first search: {path} when solved, {dead:true} when proven stuck, {} when the node limit ran out
+function solve(s0, rec, limit) {
+  const seen = new Set(); let n = 0; const path = [];
+  function go(s) {
+    if (won(s, rec)) return 1;
+    if (path.length > 400) return 0;
+    const k = key(s); if (seen.has(k)) return 0; seen.add(k);
+    if (++n > limit) return -1;
+    for (const [i, j] of moves(s, rec)) {
+      const t = clone(s); pour(t, rec, i, j); path.push([i, j]);
+      const r = go(t); if (r) return r; path.pop();
+    }
+    return 0;
+  }
+  const r = go(s0);
+  return r === 1 ? { path, n } : r === 0 ? { dead: true, n } : { n };
+}
+const parse = d => ({ b: d.b.map(x => [...x].map(Number)), v: 0 });
+return { CAP, stage, total, run, full, can, pour, won, clone, key, moves, solve, parse };
+})();
+// ==/PP-ENGINE==
+const PP_LEVELS = [
+{"b":["5151","1515","",""],"v":[[5,4]]},
+{"b":["0787","7870","8008","",""],"v":[[7,4]]},
+{"b":["8858","8868","6858","6565","",""],"v":[[8,8]]},
+{"b":["4571","5174","7144","1557","",""],"v":[[5,4]]},
+{"b":["6627","2286","8627","8827","2227",""],"v":[[2,8]]},
+{"b":["5747","5053","7433","3047","4050",""],"v":[[0,4]]},
+{"b":["8262","2764","8264","2277","8284","2764",""],"v":[[2,8]]},
+{"b":["6682","2802","7407","0402","7678","0008","0644",""],"v":[[0,8]]},
+{"b":["8480","8542","2250","8840","4850","8852",""],"v":[[8,8]]},
+{"b":["1232","1825","8853","8880","1510","0235","8830",""],"v":[[8,8]]},
+{"b":["0084","3504","6320","3564","8552","5300","0456","5684","2402","8544",""],"v":[[5,8]]},
+{"b":["3025","2080","0002","2522","0082","2355","2522","5588","5323",""],"v":[[2,12]]},
+{"b":["6716","6378","2736","3378","8313","1332","6383","6332","6777","3373","3126","",""],"v":[[3,16]]},
+{"b":["6431","4612","3320","1126","0441","1203","1201","6222",""],"v":[[1,8]]},
+{"b":["4734","5571","4221","7713","7661","5172","6111","7277","6375","7374",""],"v":[[7,12]]},
+{"b":["5543","6006","0843","2850","4500","0443","2200","8405","6005","6445","0052","0038","",""],"v":[[0,16]]},
+{"b":["8855","7008","7758","7807","8074","8705","4804","7004",""],"v":[[7,8]]},
+{"b":["5087","6780","2071","2186","6772","8070","1855","0708","0860","0050","2187","",""],"v":[[0,12]]},
+{"b":["6054","1400","0350","6346","0504","5350","0505","0440","6400","1054","1310",""],"v":[[0,16]]},
+{"b":["5366","0053","0602","0063","6023","8605","3326","8528","8336",""],"v":[[0,8]]},
+{"b":["8131","2431","8414","2814","1345","1545","5241","3284",""],"v":[[2,4],[3,4]]},
+{"b":["4476","7682","7584","8545","2436","8546","2343","8380","2840","8070",""],"v":[[8,8],[7,4]]},
+{"b":["8078","3732","2284","2602","7601","4711","4262","8836","4880","3218",""],"v":[[0,4],[1,4]]},
+{"b":["5702","4357","2388","7753","0405","2734","7832","7830","7334",""],"v":[[7,8],[8,4]]},
+{"b":["5270","0367","2130","1623","0522","1517","2623","7562",""],"v":[[6,4],[3,4]]},
+{"b":["5428","1548","6612","0715","0241","1047","6821","0771","6185",""],"v":[[1,8],[2,4]]},
+{"b":["4108","7662","7281","8614","2171","4852","1831","5813","3604","5580","8703",""],"v":[[3,4],[4,4],[0,4]]},
+{"b":["4118","4578","8115","8648","0106","7015","6871","6480","7158",""],"v":[[4,4],[7,4],[0,4]]},
+{"b":["1064","0460","4357","6164","2421","2444","0357","3317","5725",""],"v":[[1,4],[2,4],[0,4]]},
+{"b":["7161","4181","0538","6345","1500","7310","7548","4716","8163",""],"v":[[5,4],[6,4],[8,4]]},
+{"b":["8873","0060","0837","3358","0305","6730","5338","5788","6680","",""],"v":[[0,8]],"h":[4,7,8]},
+{"b":["8368","4606","3684","8040","5668","8306","8840","8055","5088","8063","",""],"v":[[8,12]],"h":[5,6,7,8,9]},
+{"b":["8383","7555","7885","7225","3757","7727","2553","",""],"v":[[7,8]],"h":[2,3,6]},
+{"b":["0218","0802","1887","2000","6678","7102","1768","0880","0006","",""],"v":[[0,12]],"h":[0,1,2,4,6,8]},
+{"b":["6553","1100","1005","0563","6303","0556","3350","3315","",""],"v":[[0,8]],"h":[0,1,7]},
+{"b":["0337","0043","1007","0324","4277","8733","1780","2371","1700","8203","8040","",""],"v":[[0,12]],"h":[1,2,3,4,6,7,8,10]},
+{"b":["8411","6037","8776","0778","4414","8487","4480","6037","6331","8478",""],"v":[[4,8]],"h":[0,1,2,3,4,6,7,8,9]},
+{"b":["6133","6223","7633","3831","6382","1226","3727","6386","6231","8372",""],"v":[[3,12]],"h":[0,1,2,5,6,7,8,9]},
+{"b":["8337","8767","0474","6044","8744","7440","3673","8607","",""],"v":[[7,8]],"h":[0,1,3,4,5,7]},
+{"b":["3238","8321","1313","3222","1371","7733","1237","1138","3228",""],"v":[[3,12]],"h":[0,1,3,4,5,6,7,8]},
+{"b":["4415","6346","8012","8636","8085","0301","6366","2526","4351","3233",""],"v":[[8,4],[1,4],[2,4]]},
+{"b":["5157","6671","2442","5266","6547","5874","5266","1855","1886",""],"v":[[1,4],[7,4]],"h":[0,1,2,3,6]},
+{"b":["4113","1526","7528","2614","4568","5673","7738","4283",""],"v":[[4,4],[5,4],[6,4]],"h":[0,2,3,4,6,7]},
+{"b":["0616","4226","5656","6114","2355","4513","0630","6405","2355",""],"v":[[4,4],[1,4]]},
+{"b":["8457","1637","4140","3036","7558","7677","2703","1287","0845","2612",""],"v":[[4,4],[3,4],[2,4]],"h":[0,2,3,9]},
+{"b":["7773","3745","2733","1472","1615","5647","8863","1835","4327","3628",""],"v":[[4,4],[5,4]],"h":[0,1,3,4,7,8,9]},
+{"b":["1486","4155","2711","3826","6651","7741","3413","1528","7283",""],"v":[[4,4],[6,4],[8,4]]},
+{"b":["6463","1547","0546","3227","5214","1361","0203","7750",""],"v":[[0,4],[3,4]],"h":[1,2,3,4,5,6,7]},
+{"b":["4752","5606","0482","3470","6407","8622","8383","5357",""],"v":[[6,4],[2,4],[4,4]],"h":[0,3,4,5,6]},
+{"b":["5321","0074","4631","7632","4013","5132","1133","5175","6607","3214",""],"v":[[7,4],[6,4]]},
+{"b":["4202","7002","0441","0340","4761","6354","0013","6474","1555","6723",""],"v":[[7,4],[6,4],[3,4]]},
+{"b":["5226","7333","5533","2357","5524","1744","7115","6746","7276","5332","7212","",""],"v":[[7,8],[4,4]],"h":[0,3,4,5,6,7,8,9,10]},
+{"b":["0001","8403","1253","5701","4711","8015","1144","2738","7408","3445","2402",""],"v":[[7,4],[3,4],[8,4]]},
+{"b":["5331","1113","0024","1378","1081","5253","8430","2714","4373","5777","2877",""],"v":[[1,8],[2,4]],"h":[2,3,4,5,6,7,8,10]},
+{"b":["8836","2847","7506","2440","4242","5327","1241","1165","8306","3424","5270",""],"v":[[5,4],[0,4],[7,4]]},
+{"b":["0756","7067","8580","1136","1447","8464","8666","1603","3055","4040","0434",""],"v":[[0,8],[7,4]],"h":[0,2,3,4,5,6,7,10]},
+{"b":["3444","6205","0214","2643","0876","5300","1133","0734","1570","3687","8482","0543",""],"v":[[2,4],[5,4],[8,4]]},
+{"b":["7258","7656","6574","5404","0805","6761","1681","2604","5562","8152",""],"v":[[6,8],[0,4]],"h":[0,1,3,4,5,6,8,9]},
+{"b":["7170","2803","0634","5874","8611","4534","2160","3452","4582","7644",""],"v":[[6,4],[5,4],[1,4]]},
+{"b":["2286","4773","3246","0026","6478","0777","4877","2344","2822","4340","",""],"v":[[4,8],[0,4]],"h":[0,1,2,4,6,7,9]}
+];
+// ==PP-UI==
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const root = $('pp'), stageEl = $('pp_stage'), cv = $('pp_c'), ctx = cv.getContext('2d');
+const MAXL = PP_LEVELS.length;
+const TIERS = ['Warm-up', 'Full shelves', 'Layered vat', 'Mystery layers', 'Mixed trouble', 'Master brewer'];
+const NAMES = ['pink', 'red', 'orange', 'yellow', 'green', 'aqua', 'blue', 'purple', 'white'];
+const COL = ['#ff62bd', '#d92b36', '#ff8b1f', '#ffd83a', '#3cab3f', '#46dcd0', '#2f78ee', '#8b45ea', '#eef1f6'];
+const LITE = ['#ff9ad5', '#f0626a', '#ffb163', '#ffe985', '#74cf74', '#93f0e7', '#75a9ff', '#b585ff', '#ffffff'];
+const HID = '#3b4b53';
+const PKEY = 'potionpour.v1', CKEY = 'potionpour.cur';
+let prog = { unlocked: 1, done: {}, star: {}, level: 1, seen: 0, mute: 0 };
+try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p) prog = Object.assign(prog, p); } catch (e) {}
+const persist = () => { try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} };
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let open = false, L = 1, def = null, rec = null, st = null, hid = [], moves = 0, extra = 0, helped = 0, undoS = [], won = false;
+let vis = [], visHid = [], vv = 0, sel = -1, anims = [], parts = [], lift = [], cork = [], shakeI = -9, shakeT = 0, hint = null, winT = 0;
+let dpr = 1, cw = 0, ch = 0, S = 40, slots = [], shelves = [], vat = null, bg = null, last = 0, raf = 0, dirty = true;
+
+/* ---------- sound ---------- */
+let ac = null, nbuf = null;
+function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, d, type, vol, slide) {
+  if (prog.mute) return; const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+  g.gain.setValueAtTime(vol || 0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.02);
+}
+function gurgle(d, from) {
+  if (prog.mute) return; const a = audio(); if (!a) return;
+  if (!nbuf) { nbuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const x = nbuf.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; }
+  const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime;
+  n.buffer = nbuf; n.loop = true; f.type = 'bandpass'; f.Q.value = 5; f.frequency.setValueAtTime(from, t); f.frequency.linearRampToValueAtTime(from * 1.9, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.05); g.gain.setValueAtTime(0.16, t + Math.max(0.06, d - 0.08)); g.gain.linearRampToValueAtTime(0.0001, t + d);
+  n.connect(f); f.connect(g); g.connect(a.destination); n.start(t); n.stop(t + d + 0.02);
+}
+const sfx = {
+  pick: () => tone(620, 0.06, 'triangle', 0.05, 760), no: () => tone(150, 0.1, 'square', 0.025, 110),
+  cork: () => { tone(300, 0.07, 'sine', 0.12, 160); [784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.18, 'triangle', 0.06), 70 + i * 80)); },
+  win: () => [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => tone(f, 0.24, 'triangle', 0.08), i * 100)),
+  undo: () => tone(330, 0.08, 'triangle', 0.05, 220),
+};
+const syncMute = () => { $('pp_mute').textContent = prog.mute ? '🔇' : '🔊'; };
+
+/* ---------- bottle geometry: 1 = body width, origin at the middle of the mouth, y down ---------- */
+const BH = 2.42, NW = 0.21;
+const POLY = (() => {
+  const h = [[NW, 0], [NW, 0.2], [0.3, 0.3], [0.42, 0.38], [0.47, 0.5], [0.47, BH - 0.12], [0.43, BH - 0.03], [0.35, BH]];
+  return h.concat(h.slice().reverse().map(([x, y]) => [-x, y]));
+})();
+// area of the bottle below the world-horizontal line at height h (up is positive) when turned by ang
+function below(ang, h) {
+  const s = Math.sin(ang), c = Math.cos(ang); let A = 0, fx = 0, fy = 0, px = 0, py = 0, has = false;
+  const put = (x, y) => { if (!has) { fx = x; fy = y; has = true; } else A += px * y - x * py; px = x; py = y; };
+  const n = POLY.length; let q = POLY[n - 1], qx = q[0] * c - q[1] * s, qy = -(q[0] * s + q[1] * c);
+  for (let i = 0; i < n; i++) {
+    const p = POLY[i], x = p[0] * c - p[1] * s, y = -(p[0] * s + p[1] * c);
+    if ((qy <= h) !== (y <= h)) { const u = (h - qy) / (y - qy); put(qx + (x - qx) * u, h); }
+    if (y <= h) put(x, y);
+    qx = x; qy = y;
+  }
+  if (has) A += px * fy - fx * py;
+  return Math.abs(A) / 2;
+}
+const UNIT = below(0, -0.56) / PP.CAP;
+function levelOf(ang, vol) { // world height (up, from the mouth) of the liquid surface
+  let lo = -2.9, hi = 1.2; if (vol <= 0.001) { let m = 9; for (const p of POLY) m = Math.min(m, -(p[0] * Math.sin(ang) + p[1] * Math.cos(ang))); return m; }
+  for (let i = 0; i < 15; i++) { const m = (lo + hi) / 2; if (below(ang, m) < vol * UNIT) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function tiltFor(vol) { // turn needed for the liquid to just reach the lip
+  let lo = 0.25, hi = 1.95; for (let i = 0; i < 13; i++) { const a = (lo + hi) / 2; if (below(a, -NW * Math.sin(a)) > vol * UNIT) lo = a; else hi = a; } return (lo + hi) / 2;
+}
+function bottlePath(g, s) { g.beginPath(); g.moveTo(-NW * s, 0); g.lineTo(NW * s, 0); g.lineTo(NW * s, 0.2 * s); g.bezierCurveTo(NW * s, 0.34 * s, 0.47 * s, 0.32 * s, 0.47 * s, 0.56 * s); g.lineTo(0.47 * s, (BH - 0.12) * s); g.quadraticCurveTo(0.47 * s, BH * s, 0.35 * s, BH * s); g.lineTo(-0.35 * s, BH * s); g.quadraticCurveTo(-0.47 * s, BH * s, -0.47 * s, (BH - 0.12) * s); g.lineTo(-0.47 * s, 0.56 * s); g.bezierCurveTo(-0.47 * s, 0.32 * s, -NW * s, 0.34 * s, -NW * s, 0.2 * s); g.closePath(); }
+function rr(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+/* ---------- state ---------- */
+// finished for good: full of one color that the vat doesn't need
+const sorted = b => PP.full(b) && !rec.some(r => r[0] === b[0]);
+const enc = s => s.b.map(b => b.join('')).join(',') + '|' + s.v;
+const dec = t => { const [b, v] = t.split('|'); return { b: b.split(',').map(x => [...x].map(Number)), v: +v }; };
+function syncVis() {
+  vis = st.b.map(b => b.map(c => [c, 1])); visHid = hid.slice(); vv = st.v;
+  cork = st.b.map((b, i) => sorted(b) ? (cork[i] || 1) : 0); lift.length = st.b.length; for (let i = 0; i < lift.length; i++) lift[i] = lift[i] || 0;
+  dirty = true;
+}
+function snapAnims() { if (!anims.length) return; const done = anims; anims = []; const old = cork.slice(); syncVis(); done.forEach(a => { if (a.j >= 0 && cork[a.j] && !old[a.j]) complete(a.j); }); }
+function saveCur() { if (!st || won) return; try { localStorage.setItem(CKEY, JSON.stringify({ L, moves, extra, helped, s: enc(st), h: hid, u: undoS })); } catch (e) {} }
+function dropCur() { try { localStorage.removeItem(CKEY); } catch (e) {} }
+function loadCur() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CKEY) || 'null');
+    if (!c || c.L !== L) return;
+    const s = dec(c.s), units = x => x.b.reduce((a, b) => a + b.length, 0) + x.v;
+    if (units(s) !== units(st) || s.b.length !== st.b.length + (c.extra ? 1 : 0)) return;
+    st = s; hid = c.h; moves = c.moves; extra = c.extra; helped = c.helped; undoS = c.u || [];
+  } catch (e) {}
+}
+function setLabel() { const b = $('pb'); if (b) b.textContent = prog.unlocked > 1 || prog.level > 1 ? '🧪 POTION POUR · LV ' + prog.level : '🧪 PLAY POTION POUR'; }
+let toastT = 0;
+function toast(t, ms) { const e = $('pp_toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms || 2600); }
+function closeOv() { for (const id of ['pp_title', 'pp_win', 'pp_pick']) $(id).classList.remove('show'); }
+function start(n, resume) {
+  L = Math.max(1, Math.min(MAXL, n)); def = PP_LEVELS[L - 1]; rec = def.v; st = PP.parse(def);
+  hid = st.b.map((b, i) => (def.h || []).includes(i) ? b.length - PP.run(b) : 0);
+  moves = 0; extra = 0; helped = 0; undoS = []; won = false; winT = 0; sel = -1; hint = null; anims = []; parts = []; cork = []; lift = [];
+  if (resume) loadCur(); else dropCur();
+  prog.level = L; persist(); setLabel(); closeOv(); $('pp_toast').classList.remove('show'); layout(); syncVis(); hud();
+  if (!moves && L === 21) toast('New: this vat fills in layers. Follow its order from the bottom up.', 4500);
+  if (!moves && L === 31) toast('New: ? layers stay hidden until they reach the top.', 4500);
+}
+function hud() {
+  $('pp_lv').textContent = 'Level ' + L; $('pp_undo').disabled = !undoS.length || won; $('pp_add').disabled = !!extra || won; $('pp_hint').disabled = won;
+  $('pp_reset').disabled = won; $('pp_add').textContent = extra ? 'Used' : '+ Bottle';
+  const g = PP.stage(rec, st.v), t = $('pp_tr');
+  if (!g) { t.textContent = won ? '' : 'Vat full! Now sort the rest'; return; }
+  const n = rec.find(r => r[0] === g.c)[1];
+  t.innerHTML = '<i style="background:' + COL[g.c] + '"></i><span>Vat wants ' + NAMES[g.c] + ' · ' + (n - g.left) + ' of ' + n + (rec.length > 1 ? ' · layer ' + (rec.findIndex(r => r[0] === g.c) + 1) + ' of ' + rec.length : '') + '</span>';
+}
+
+/* ---------- layout ---------- */
+function layout() {
+  if (!st) return;
+  const r = stageEl.getBoundingClientRect(); cw = Math.max(200, r.width); ch = Math.max(200, r.height); dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+  const n = st.b.length, GX = 1.16, VW = 1.7, RH = BH + 0.62, TOP = 1.05; let best = null;
+  for (let p = 1; p <= 6; p++) {
+    const rows = Math.ceil(n / (2 * p)), s = Math.min((cw - 14) / (2 * p * GX + VW), (ch - 6) / (rows * RH + TOP), 84);
+    if (!best || s > best.s + 0.01) best = { p, rows, s };
+  }
+  S = best.s; const { p, rows } = best, mid = cw / 2, y0 = Math.max(0, (ch - (rows * RH + TOP) * S) / 2) + TOP * S; slots = []; shelves = [];
+  let left = n;
+  for (let q = 0; q < rows; q++) {
+    const k = Math.min(left, Math.ceil(left / (rows - q) / 2) * 2, 2 * p), a = Math.ceil(k / 2), b = k - a, y = y0 + q * RH * S; left -= k;
+    const side = (m, dir) => { const c = mid + dir * (VW / 2 + p * GX / 2) * S; for (let i = 0; i < m; i++) slots.push({ x: c + (i - (m - 1) / 2) * GX * S, y }); shelves.push([c - p * GX / 2 * S, y + BH * S, p * GX * S]); };
+    side(a, -1); side(b, 1);
+  }
+  const vt = y0 - 0.1 * S, vb = y0 + ((rows - 1) * RH + BH) * S;
+  vat = { x: mid, w: 1.02 * S, top: vt, bot: vb, uh: (vb - vt - 0.75 * S) / PP.total(rec) };
+  buildBG(); dirty = true;
+}
+function vatPath(g, pad) { const w = vat.w / 2 - pad, n = vat.w * 0.33, t = vat.top; g.beginPath(); g.moveTo(vat.x - n, t); g.lineTo(vat.x + n, t); g.lineTo(vat.x + n, t + 0.16 * S); g.quadraticCurveTo(vat.x + w, t + 0.2 * S, vat.x + w, t + 0.45 * S); g.lineTo(vat.x + w, vat.bot - 0.14 * S); g.quadraticCurveTo(vat.x + w, vat.bot - pad, vat.x + w - 0.14 * S, vat.bot - pad); g.lineTo(vat.x - w + 0.14 * S, vat.bot - pad); g.quadraticCurveTo(vat.x - w, vat.bot - pad, vat.x - w, vat.bot - 0.14 * S); g.lineTo(vat.x - w, t + 0.45 * S); g.quadraticCurveTo(vat.x - w, t + 0.2 * S, vat.x - n, t + 0.16 * S); g.closePath(); }
+function buildBG() {
+  bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height; const g = bg.getContext('2d'); g.scale(dpr, dpr);
+  // cellar wall: faint stone courses
+  g.strokeStyle = 'rgba(160,205,205,.05)'; g.lineWidth = 1.5; const bh = 34;
+  for (let y = 0, k = 0; y < ch; y += bh, k++) { g.beginPath(); g.moveTo(0, y); g.lineTo(cw, y); for (let x = (k % 2) * 38 - 10; x < cw; x += 76) { g.moveTo(x, y); g.lineTo(x, y + bh); } g.stroke(); }
+  for (const [x, y, w] of shelves) {
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 4, y + 0.2 * S, w - 8, 0.12 * S);
+    g.fillStyle = '#7c4a2a'; rr(g, x, y, w, 0.2 * S, 3); g.fill(); g.fillStyle = '#a56a3e'; g.fillRect(x + 2, y, w - 4, 0.055 * S);
+  }
+  g.fillStyle = '#5a7d86'; rr(g, vat.x - vat.w * 0.62, vat.bot, vat.w * 1.24, 0.2 * S, 4); g.fill();
+}
+
+/* ---------- drawing ---------- */
+function liquid(i, ang, s) {
+  const b = vis[i], h = visHid[i]; if (!b.length) return;
+  const bands = []; let vol = 0; // group touching units of one look
+  b.forEach(([c, a], k) => { const q = k < h ? -1 : c, z = bands[bands.length - 1]; vol += a; if (z && z.q === q) { z.v = vol; z.n++; } else bands.push({ q, v: vol, n: 1, lo: vol - a }); });
+  ctx.save(); bottlePath(ctx, s * 0.975); ctx.clip(); ctx.rotate(-ang);
+  let lo = -3.2;
+  for (const z of bands) {
+    const hi = levelOf(ang, z.v); if (z.v < 0.004) continue;
+    ctx.fillStyle = z.q < 0 ? HID : COL[z.q]; ctx.fillRect(-3 * s, -hi * s, 6 * s, (hi - lo) * s + 0.6);
+    lo = hi;
+  }
+  const t = bands[bands.length - 1]; ctx.fillStyle = t.q < 0 ? '#55666e' : LITE[t.q]; ctx.fillRect(-3 * s, -lo * s, 6 * s, Math.max(2, 0.07 * s));
+  ctx.restore();
+  if (h && Math.abs(ang) < 0.05) {
+    ctx.fillStyle = '#a9bcc2'; ctx.font = '800 ' + Math.round(0.36 * s) + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let k = 0; k < Math.min(h, b.length); k++) ctx.fillText('?', 0, -(levelOf(0, k + 0.5)) * s);
+  }
+}
+function drawBottle(i, x, y, ang) {
+  const s = S; ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  bottlePath(ctx, s); ctx.fillStyle = 'rgba(190,225,230,.10)'; ctx.fill();
+  liquid(i, ang, s);
+  bottlePath(ctx, s); ctx.strokeStyle = sel === i ? '#fff3cf' : 'rgba(214,236,238,.72)'; ctx.lineWidth = Math.max(1.4, s * (sel === i ? 0.065 : 0.045)); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.24)'; rr(ctx, -0.36 * s, 0.62 * s, 0.09 * s, 1.35 * s, 0.05 * s); ctx.fill();
+  ctx.fillStyle = 'rgba(214,236,238,.85)'; rr(ctx, -(NW + 0.05) * s, -0.05 * s, (NW + 0.05) * 2 * s, 0.1 * s, 0.05 * s); ctx.fill();
+  if (cork[i]) { const d = (1 - cork[i]) * 0.7 * s; ctx.globalAlpha = Math.min(1, cork[i] * 2); ctx.fillStyle = '#c99559'; rr(ctx, -0.18 * s, -0.24 * s - d, 0.36 * s, 0.34 * s, 0.06 * s); ctx.fill(); ctx.fillStyle = '#e0b27c'; ctx.fillRect(-0.15 * s, -0.24 * s - d, 0.3 * s, 0.07 * s); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+const vatY = u => vat.bot - 0.05 * S - u * vat.uh;
+function drawVat(ts) {
+  ctx.save(); vatPath(ctx, 1); ctx.fillStyle = 'rgba(190,225,230,.09)'; ctx.fill(); ctx.clip();
+  let a = 0;
+  for (const [c, n] of rec) { // faint bands show the order
+    ctx.globalAlpha = 0.2; ctx.fillStyle = COL[c]; ctx.fillRect(vat.x - vat.w, vatY(a + n), vat.w * 2, n * vat.uh); ctx.globalAlpha = 1;
+    const f = Math.max(0, Math.min(n, vv - a)); if (f > 0) { ctx.fillStyle = COL[c]; ctx.fillRect(vat.x - vat.w, vatY(a + f), vat.w * 2, f * vat.uh + (a ? 0.6 : S)); if (vv <= a + n + 1e-6) { ctx.fillStyle = LITE[c]; ctx.fillRect(vat.x - vat.w, vatY(a + f), vat.w * 2, Math.max(2, 0.07 * S)); } }
+    a += n;
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; for (let u = 1; u <= a; u++) { ctx.beginPath(); ctx.moveTo(vat.x + vat.w * (u % 4 ? 0.3 : 0.16), vatY(u)); ctx.lineTo(vat.x + vat.w / 2, vatY(u)); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,255,255,.2)'; rr(ctx, vat.x - vat.w * 0.38, vat.top + 0.6 * S, vat.w * 0.09, (vat.bot - vat.top) - 1.1 * S, 4); ctx.fill();
+  ctx.restore();
+  const ok = sel >= 0 && PP.can(st, rec, sel, -1) > 0;
+  vatPath(ctx, 0); ctx.strokeStyle = ok ? '#ffe9a8' : '#c79a4e'; ctx.lineWidth = Math.max(2, S * (ok ? 0.11 : 0.065)); ctx.stroke();
+  ctx.fillStyle = ok ? '#ffe9a8' : '#c79a4e'; rr(ctx, vat.x - vat.w * 0.42, vat.top - 0.07 * S, vat.w * 0.84, 0.13 * S, 0.06 * S); ctx.fill();
+}
+const ease = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+function stepAnim(a, dt) {
+  a.t += dt; const T = a.T, mv = 0.2, P = T + a.fall;
+  const us = Math.max(0, Math.min(1, (a.t - mv) / T)), ud = Math.max(0, Math.min(1, (a.t - mv - a.fall) / T));
+  let d = (us - a.us) * a.n; a.us = us; const src = vis[a.i];
+  while (d > 1e-9 && src.length) { const z = src[src.length - 1], m = Math.min(d, z[1]); z[1] -= m; d -= m; if (z[1] < 1e-6) src.pop(); }
+  d = (ud - a.ud) * a.n; a.ud = ud;
+  if (d > 0) { if (a.j < 0) vv += d; else { const D = vis[a.j]; while (d > 1e-9) { let z = D[D.length - 1]; if (!z || z[1] >= 1 - 1e-6) { z = [a.c, 0]; D.push(z); } const m = Math.min(d, 1 - z[1]); z[1] += m; d -= m; if (m < 1e-9) break; } } }
+  return a.t >= mv + P + mv;
+}
+function pose(a) {
+  const mv = 0.2, P = a.T + a.fall, from = slots[a.i], to = a.j < 0 ? { x: vat.x, y: vat.top - 0.1 * S } : slots[a.j];
+  const rem = a.len - a.us * a.n, th = Math.max(0.35, tiltFor(Math.max(0.02, rem))), ang = a.side * th;
+  const px = to.x - NW * S * a.side * Math.cos(th), py = to.y - 0.42 * S;
+  let u = a.t < mv ? ease(a.t / mv) : a.t < mv + P ? 1 : 1 - ease(Math.min(1, (a.t - mv - P) / mv));
+  const sy = from.y - 0.22 * S * (a.t < mv ? 1 : 0);
+  return { x: from.x + (px - from.x) * u, y: sy + (py - sy) * u, ang: ang * u, sx: to.x, sy: to.y - 0.42 * S + NW * S * Math.sin(th) };
+}
+function drawStream(a, p) {
+  const t = a.t - 0.2; if (t <= 0 || t >= a.T + a.fall) return;
+  const surf = a.j < 0 ? vatY(vv) : slots[a.j].y - levelOf(0, vis[a.j].reduce((x, z) => x + z[1], 0)) * S;
+  const y1 = t < a.fall ? p.sy + (surf - p.sy) * Math.pow(t / a.fall, 1.6) : surf, y0 = t > a.T ? p.sy + (surf - p.sy) * Math.pow((t - a.T) / a.fall, 1.6) : p.sy;
+  ctx.strokeStyle = COL[a.c]; ctx.lineWidth = Math.max(3, S * 0.13); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.sx, y0); ctx.lineTo(p.sx, Math.max(y0, y1)); ctx.stroke();
+}
+function burst(x, y, c, n, wide) { if (calm) return; for (let i = 0; i < n; i++) { const q = Math.random() * 6.28, v = (0.4 + Math.random()) * (wide || 90); parts.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v - 70, t: 0, life: 0.6 + Math.random() * (wide ? 1.2 : 0.4), col: c === 9 ? COL[i % 9] : LITE[c], r: 2 + Math.random() * 3 }); } }
+function complete(i) { cork[i] = 0.01; sfx.cork(); burst(slots[i].x, slots[i].y, st.b[i][0], 12); }
+function frame(ts) {
+  raf = 0; if (!open) return; const dt = Math.min(0.05, Math.max(0, (ts - last) / 1000) || 0.016); last = ts;
+  let busy = dirty || anims.length || parts.length || hint || shakeT > 0; dirty = false;
+  const fin = []; for (const a of anims) if (stepAnim(a, dt)) fin.push(a);
+  for (const a of fin) {
+    anims.splice(anims.indexOf(a), 1); visHid[a.i] = hid[a.i];
+    if (a.j >= 0 && !cork[a.j] && sorted(st.b[a.j]) && !anims.some(z => z.j === a.j)) complete(a.j);
+  }
+  for (let i = 0; i < lift.length; i++) { const g = sel === i ? 1 : 0; if (Math.abs(lift[i] - g) > 0.01) { lift[i] += (g - lift[i]) * Math.min(1, dt * 24); busy = true; } else lift[i] = g; if (cork[i] && cork[i] < 1) { cork[i] = Math.min(1, cork[i] + dt * 5); busy = true; } }
+  if (won && !anims.length) { if (!winT) { winT = 1; celebrate(); } }
+  if (busy || fin.length) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch); ctx.drawImage(bg, 0, 0, cw, ch); drawVat(ts);
+    shakeT = Math.max(0, shakeT - dt); const flying = new Set(anims.map(a => a.i));
+    for (let i = 0; i < slots.length; i++) if (!flying.has(i)) drawBottle(i, slots[i].x + (i === shakeI && shakeT ? Math.sin(shakeT * 60) * 0.07 * S : 0), slots[i].y - lift[i] * 0.22 * S, 0);
+    for (const a of anims) { const p = pose(a); drawStream(a, p); drawBottle(a.i, p.x, p.y, p.ang); }
+    if (hint) {
+      const f = slots[hint.i], to = hint.j < 0 ? { x: vat.x, y: vat.top } : slots[hint.j], u = (ts / 1100) % 1, bx = f.x + (to.x - f.x) * ease(u), by = f.y - 0.5 * S + (to.y - f.y) * ease(u) - Math.sin(u * Math.PI) * 0.35 * S;
+      ctx.strokeStyle = '#ffe9a8'; ctx.lineWidth = 3; for (const q of [f, to]) { ctx.beginPath(); ctx.ellipse(q.x, q.y, 0.42 * S, 0.17 * S, 0, 0, 7); ctx.stroke(); }
+      ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(bx, by, 0.15 * S, 0, 7); ctx.fill();
+    }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t > p.life) { parts.splice(i, 1); dirty = true; continue; } p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+    if (anims.length || fin.length || shakeT > 0) dirty = true;
+  }
+  loop();
+}
+function loop() { if (!raf && open) raf = requestAnimationFrame(frame); }
+
+/* ---------- play ---------- */
+function doPour(i, j) {
+  const n = PP.can(st, rec, i, j); if (!n) return false;
+  if (anims.some(a => a.i === i || a.j === i || a.i === j)) snapAnims();
+  const c = st.b[i][st.b[i].length - 1], len = st.b[i].length;
+  undoS.push(enc(st)); if (undoS.length > 250) undoS.shift();
+  PP.pour(st, rec, i, j); moves++; hid[i] = Math.min(hid[i], st.b[i].length ? st.b[i].length - PP.run(st.b[i]) : 0);
+  const fx = slots[i].x, tx = j < 0 ? vat.x : slots[j].x; let side = Math.abs(fx - tx) < 2 ? (tx < cw / 2 ? -1 : 1) : fx > tx ? -1 : 1;
+  const end = q => tx - q * BH * S; if ((end(side) < 0 || end(side) > cw) && end(-side) >= 0 && end(-side) <= cw) side = -side;
+  const T = 0.16 + 0.13 * n, fall = j < 0 ? 0.2 : 0.1;
+  anims.push({ i, j, n, c, len, side, T, fall, t: 0, us: 0, ud: 0 }); lift[i] = 0;
+  setTimeout(() => { if (open) gurgle(T + fall, j < 0 ? 380 : 520); }, 200);
+  sel = -1; hint = null; dirty = true; won = PP.won(st, rec);
+  if (won) dropCur(); else { saveCur(); if (!PP.moves(st, rec).some(m => m.length < 3 || m[2] > 0)) setTimeout(() => { if (open && !won && !PP.moves(st, rec).some(m => m.length < 3 || m[2] > 0)) toast(extra ? 'No useful pours left. Undo a few.' : 'No useful pours left. Undo, or add a bottle.', 4000); }, 900); }
+  hud(); return true;
+}
+function bad(i) { shakeI = i; shakeT = 0.25; sfx.no(); dirty = true; }
+function tap(k) { // k: bottle index, -1 vat, -2 nothing
+  if (won) return; hint = null; dirty = true;
+  if (k === -2) { sel = -1; return; }
+  if (sel < 0) {
+    if (k < 0) { const g = PP.stage(rec, st.v); toast(g ? 'Tap a bottle with ' + NAMES[g.c] + ' on top, then tap the vat.' : 'The vat is full.'); return; }
+    if (!st.b[k].length || sorted(st.b[k])) { bad(k); return; }
+    if (anims.some(a => a.i === k || a.j === k)) snapAnims();
+    sel = k; sfx.pick(); return;
+  }
+  if (k === sel) { sel = -1; return; }
+  if (doPour(sel, k)) return;
+  if (k >= 0 && st.b[k].length && !sorted(st.b[k])) { sel = k; sfx.pick(); return; }
+  if (k < 0) { const g = PP.stage(rec, st.v); toast(g ? 'The vat only takes ' + NAMES[g.c] + ' right now.' : 'The vat is full.'); }
+  bad(sel); sel = -1;
+}
+function hit(x, y) {
+  if (Math.abs(x - vat.x) < 0.8 * S && y > vat.top - 0.8 * S && y < vat.bot + 0.4 * S) return -1;
+  for (let i = 0; i < slots.length; i++) if (Math.abs(x - slots[i].x) <= 0.58 * S && y > slots[i].y - 0.35 * S && y < slots[i].y + (BH + 0.25) * S) return i;
+  return -2;
+}
+cv.addEventListener('pointerdown', e => { if (!open || !st) return; e.preventDefault(); audio(); const r = cv.getBoundingClientRect(); tap(hit(e.clientX - r.left, e.clientY - r.top)); });
+function undo() {
+  if (!undoS.length || won) return; anims = []; st = dec(undoS.pop()); moves = Math.max(0, moves - 1); sel = -1; hint = null;
+  hid = hid.map((h, i) => Math.min(h, st.b[i].length ? st.b[i].length - PP.run(st.b[i]) : 0)); syncVis(); sfx.undo(); hud(); saveCur();
+}
+function addBottle() {
+  if (extra || won) return; snapAnims(); extra = 1; helped = 1; sel = -1; hint = null; st.b.push([]); hid.push(0);
+  undoS = undoS.map(t => { const s = dec(t); s.b.push([]); return enc(s); }); layout(); syncVis(); sfx.pick(); hud(); saveCur();
+}
+function showHint() {
+  if (won) return; snapAnims(); sel = -1; let r = PP.solve(PP.clone(st), rec, 25000);
+  if (r.path) { hint = { i: r.path[0][0], j: r.path[0][1] }; helped = 1; saveCur(); dirty = true; return; }
+  for (let k = undoS.length - 1, n = 1; k >= 0 && n <= 40; k--, n++) if (PP.solve(dec(undoS[k]), rec, 8000).path) { helped = 1; saveCur(); toast(r.dead || n < 3 ? 'This spot is stuck. Undo ' + n + (n === 1 ? ' pour' : ' pours') + ' to get back on track.' : 'Safest way out: undo ' + n + ' pours.', 4000); return; }
+  toast('No hint found here. Try Restart.', 3500);
+}
+function celebrate() {
+  sfx.win(); burst(cw / 2, ch * 0.35, 9, 70, 260); const first = !prog.done[L], best = prog.done[L];
+  if (!best || moves < best) prog.done[L] = moves; if (!helped) prog.star[L] = 1;
+  prog.unlocked = Math.max(prog.unlocked, Math.min(MAXL, L + 1)); if (L < MAXL) prog.level = L + 1; persist(); setLabel();
+  const at = L; setTimeout(() => {
+    if (!open || !won || L !== at) return; const lastL = L >= MAXL;
+    $('pp_winH').textContent = lastL ? 'You brewed all ' + MAXL + '!' : 'Level ' + L + ' done!';
+    $('pp_winTxt').textContent = moves + ' pours' + (first || moves <= prog.done[L] ? '' : ' · your best is ' + prog.done[L]) + (helped ? '. Win without a hint or extra bottle to earn the ★.' : '. ★ No help needed.');
+    $('pp_next').textContent = lastL ? 'Pick a level' : 'Next level'; $('pp_win').classList.add('show');
+  }, 800);
+}
+
+/* ---------- menus ---------- */
+function openPicker() {
+  saveCur(); let h = '';
+  for (let t = 0; t < Math.ceil(MAXL / 10); t++) { h += '<div class="tg">' + TIERS[t] + '</div>'; for (let n = t * 10 + 1; n <= Math.min(MAXL, t * 10 + 10); n++) h += '<button class="' + (prog.done[n] ? 'done ' : '') + (prog.star[n] ? 'star ' : '') + (n === L ? 'cur' : '') + '" data-l="' + n + '"' + (n > prog.unlocked ? ' disabled' : '') + '>' + n + '</button>'; }
+  $('pp_ptxt').textContent = Object.keys(prog.done).length + ' of ' + MAXL + ' done · ' + Object.keys(prog.star).length + ' ★'; $('pp_grid').innerHTML = h; $('pp_win').classList.remove('show'); $('pp_pick').classList.add('show');
+  const cur = $('pp_grid').querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center' }), 30);
+}
+$('pp_grid').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b || b.disabled) return; const n = +b.dataset.l; if (n === L && !won) closeOv(); else start(n, false); });
+$('pp_pclose').onclick = () => { $('pp_pick').classList.remove('show'); if (won) $('pp_win').classList.add('show'); };
+$('pp_lvls').onclick = openPicker; $('pp_undo').onclick = undo; $('pp_hint').onclick = showHint; $('pp_add').onclick = addBottle; $('pp_reset').onclick = () => start(L, false);
+$('pp_mute').onclick = () => { prog.mute = prog.mute ? 0 : 1; persist(); syncMute(); };
+$('pp_quit').onclick = quit; $('pp_next').onclick = () => L >= MAXL ? openPicker() : start(L + 1, false); $('pp_again').onclick = () => start(L, false);
+$('pp_start').onclick = () => { prog.seen = 1; persist(); audio(); $('pp_title').classList.remove('show'); };
+function openPP() {
+  open = true; window.__ppOpen = true; root.classList.add('open'); last = performance.now();
+  try { localStorage.setItem('gaterush.last', 'pp'); } catch (e) {}
+  try { document.querySelector('meta[name=theme-color]').setAttribute('content', '#142b33'); } catch (e) {}
+  syncMute(); if (!st || won) start(prog.level, true); else { layout(); syncVis(); hud(); }
+  if (!prog.seen) $('pp_title').classList.add('show'); loop();
+}
+function quit() {
+  snapAnims(); saveCur(); if (won && !winT) { winT = 1; celebrate(); } open = false; window.__ppOpen = false; root.classList.remove('open'); sel = -1; hint = null;
+  try { localStorage.setItem('gaterush.last', ''); } catch (e) {}
+  try { window.__pwRestoreTheme && window.__pwRestoreTheme(); } catch (e) {}
+  setLabel();
+}
+const relay = () => { if (open) { layout(); } };
+window.addEventListener('resize', relay); window.addEventListener('orientationchange', () => setTimeout(relay, 200));
+document.addEventListener('visibilitychange', () => { if (open) { if (document.hidden) saveCur(); else { dirty = true; last = performance.now(); } } });
+window.addEventListener('pagehide', () => { if (open) saveCur(); });
+window.addEventListener('keydown', e => { if (open) { e.stopPropagation(); if (e.key === 'z' || e.key === 'u') undo(); } }, true);
+window.addEventListener('keyup', e => { if (open) e.stopPropagation(); }, true);
+['touchmove', 'gesturestart'].forEach(ev => root.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.cardx')) return; e.preventDefault(); }, { passive: false }));
+window.__ppOpenFn = openPP;
+window.__ppDbg = { get st() { return st; }, get rec() { return rec; }, get L() { return L; }, get won() { return won; }, get slots() { return slots; }, get vat() { return vat; }, get S() { return S; }, get anims() { return anims; }, get hint() { return hint; }, get moves() { return moves; }, PP, start, tap, prog: () => prog };
+setLabel();
+try { if (localStorage.getItem('gaterush.last') === 'pp') setTimeout(openPP, 80); } catch (e) {}
+})();
+// ==/PP-UI==
 </script>
 
 <script>
