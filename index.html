@@ -232,7 +232,7 @@
 #pp .bar button{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:#27454f;color:#f3ead8;font:800 14px system-ui;padding:0 4px;white-space:nowrap}
 #pp .bar button:active,#pp .ib:active,#pp .qb:active{background:#37606e}
 #pp .bar button:disabled{opacity:.38}
-#pp .toast{position:absolute;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);max-width:88%;background:#f3ead8;color:#1b2c33;border-radius:14px;padding:10px 16px;font:700 14.5px system-ui;text-align:center;opacity:0;transition:.2s;pointer-events:none;z-index:4}
+#pp .toast{position:absolute;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);width:max-content;max-width:88%;background:#f3ead8;color:#1b2c33;border-radius:14px;padding:10px 16px;font:700 14.5px system-ui;text-align:center;opacity:0;transition:.2s;pointer-events:none;z-index:4}
 #pp .toast.show{opacity:1;transform:translate(-50%,0)}
 #pp .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,14,20,.62);z-index:5}
 #pp .ov.show{display:flex}
@@ -273,7 +273,7 @@
     <input id="nm" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
     <button id="nmok">SAVE SCORE</button></div>
   <div id="lb"></div>
-  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1231a</div>
+  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1231b</div>
 </div></div>
 <div id="pw"><div class="app">
   <div class="top">
@@ -1979,7 +1979,7 @@ refreshBoard();
 window.__pwRestoreTheme=()=>{try{document.querySelector('meta[name=theme-color]').setAttribute('content',Z?'#232a21':'#143d52')}catch(e){}};
 window.__dbg={get zg(){return zg},applyMode,get Z(){return Z},boardSwipe,boardTap,get board(){return S.board},gameOver,pauseGame,resumeGame,saveGame,loadGame,continueSaved,get paused(){return paused},S,M,player,throwBomb,setMega,spawnWave,hitMega,update,draw,startGame,reset,get enemies(){return enemies},get gates(){return gates},get bullets(){return bullets},get shells(){return shells},get flyBombs(){return flyBombs}};
 requestAnimationFrame(frame);
-const BUILD='1231a';
+const BUILD='1231b';
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
@@ -4884,9 +4884,10 @@ const CAP = 4;
 function stage(rec, v) { let a = 0; for (const [c, n] of rec) { if (v < a + n) return { c, left: a + n - v }; a += n; } return null; }
 const total = rec => rec.reduce((a, r) => a + r[1], 0);
 function run(b) { let n = 0; const c = b[b.length - 1]; for (let i = b.length - 1; i >= 0 && b[i] === c; i--) n++; return n; }
+const shut = (s, i) => !!(s.k && s.k[i] > s.v); // sealed until the vat holds k[i] units
 const full = b => b.length === CAP && run(b) === CAP;
 function can(s, rec, i, j) { // units that would move from bottle i to bottle j (j === -1 is the vat)
-  const a = s.b[i]; if (!a || !a.length || i === j) return 0;
+  const a = s.b[i]; if (!a || !a.length || i === j || shut(s, i) || (j >= 0 && shut(s, j))) return 0;
   const c = a[a.length - 1], r = run(a);
   if (j === -1) { const g = stage(rec, s.v); return g && g.c === c ? Math.min(r, g.left) : 0; }
   const d = s.b[j]; if (!d || d.length >= CAP) return 0;
@@ -4900,14 +4901,15 @@ function pour(s, rec, i, j) {
   return n;
 }
 const won = (s, rec) => s.v === total(rec) && s.b.every(b => !b.length || full(b));
-const clone = s => ({ b: s.b.map(b => b.slice()), v: s.v });
-const key = s => s.v + '|' + s.b.map(b => b.join('')).sort().join(',');
+const str = b => b.map(c => c.toString(36)).join('');
+const clone = s => ({ b: s.b.map(b => b.slice()), v: s.v, k: s.k });
+const key = s => s.v + '|' + s.b.map((b, i) => (shut(s, i) ? 'L' + s.k[i] : '') + str(b)).sort().join(',');
 // moves that can make progress, best first
 function moves(s, rec) {
   const out = [], B = s.b, seenEmpty = {};
   for (let i = 0; i < B.length; i++) if (can(s, rec, i, -1)) return [[i, -1]]; // feeding the vat is never wrong
   for (let i = 0; i < B.length; i++) {
-    const a = B[i]; if (!a.length || full(a)) continue;
+    const a = B[i]; if (!a.length || full(a) || shut(s, i)) continue;
     const r = run(a), mono = r === a.length; let usedEmpty = false;
     for (let j = 0; j < B.length; j++) {
       if (i === j) continue; const d = B[j];
@@ -4936,8 +4938,8 @@ function solve(s0, rec, limit) {
   const r = go(s0);
   return r === 1 ? { path, n } : r === 0 ? { dead: true, n } : { n };
 }
-const parse = d => ({ b: d.b.map(x => [...x].map(Number)), v: 0 });
-return { CAP, stage, total, run, full, can, pour, won, clone, key, moves, solve, parse };
+const parse = d => ({ b: d.b.map(x => [...x].map(c => parseInt(c, 36))), v: 0, k: d.k });
+return { CAP, str, shut, stage, total, run, full, can, pour, won, clone, key, moves, solve, parse };
 })();
 // ==/PP-ENGINE==
 const PP_LEVELS = [
@@ -5000,7 +5002,47 @@ const PP_LEVELS = [
 {"b":["3444","6205","0214","2643","0876","5300","1133","0734","1570","3687","8482","0543",""],"v":[[2,4],[5,4],[8,4]]},
 {"b":["7258","7656","6574","5404","0805","6761","1681","2604","5562","8152",""],"v":[[6,8],[0,4]],"h":[0,1,3,4,5,6,8,9]},
 {"b":["7170","2803","0634","5874","8611","4534","2160","3452","4582","7644",""],"v":[[6,4],[5,4],[1,4]]},
-{"b":["2286","4773","3246","0026","6478","0777","4877","2344","2822","4340","",""],"v":[[4,8],[0,4]],"h":[0,1,2,4,6,7,9]}
+{"b":["2286","4773","3246","0026","6478","0777","4877","2344","2822","4340","",""],"v":[[4,8],[0,4]],"h":[0,1,2,4,6,7,9]},
+{"b":["5768","1877","0a01","a978","3a7a","432a","5536","575a","5a95","6a80","1209","1428","3745","4888","9726","",""],"v":[[5,8],[4,4]]},
+{"b":["4aaa","97a2","096a","5225","9760","4209","5775","1810","0144","a726","71a8","8a02","0867","0227","",""],"v":[[10,8],[8,4]]},
+{"b":["0381","3553","8406","a302","8256","5060","008a","1645","6431","2565","a443","3264","5a30","6441","",""],"v":[[3,8]]},
+{"b":["3183","4377","8340","8123","81a4","2181","7927","2a19","0223","401a","43aa","99a4","8a90","2424","991a","3898","",""],"v":[[8,8]]},
+{"b":["1069","44a3","9610","8646","41a0","1893","1569","a765","9563","1109","4884","7134","5094","3555","7003","337a","5906","",""],"v":[[9,8],[10,4]]},
+{"b":["4783","881a","9109","7613","64a0","76aa","96a3","0173","a094","3844","3346","9796","7917","7168","a148","3a91","4886","",""],"v":[[4,8]]},
+{"b":["8283","0224","7319","1821","5204","9930","4386","0860","5421","7039","9957","8706","9173","6723","8157","0821","7193","",""],"v":[[8,8],[5,4]]},
+{"b":["256a","3225","73a9","1261","9753","a999","1353","1534","9747","76a4","a162","7365","a994","1626","a422","1751","7543","644a","",""],"v":[[1,8]]},
+{"b":["1325","5248","2298","9885","0315","1199","6040","00aa","3061","2444","9564","2466","9881","6318","368a","51a3","0963","0249","3552","",""],"v":[[5,8]]},
+{"b":["8190","6333","196a","5a2a","6339","9666","0547","1759","a834","7205","1549","4412","5243","6212","7056","a815","8a12","99a4","a324","",""],"v":[[4,8],[8,4]]},
+{"b":["5447","0047","1a99","7764","0151","749a","1101","795a","a694","a056","70a1","1a07","5560","99a9","5445","",""],"v":[[5,8],[6,4]],"k":[5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"b":["446a","0229","7a55","4aa6","9611","2450","1445","661a","72a1","65a5","0074","9141","1759","566a","",""],"v":[[5,8],[2,4]],"k":[0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0]},
+{"b":["08a8","3955","557a","4889","4a17","a437","5997","4a43","8940","5494","4819","535a","0404","118a","48a9","",""],"v":[[4,12]],"k":[0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"b":["1443","9194","1816","1366","3315","4453","9335","6568","1641","6554","9583","8611","1415","",""],"v":[[1,12]],"k":[0,0,0,0,0,0,0,0,0,0,0,5,0,0,0]},
+{"b":["4546","5717","6726","9aa6","4a22","9152","5198","522a","67a1","5164","7171","a249","8461","a797","8264","5899","9a45","",""],"v":[[6,8],[8,4]],"k":[0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0]},
+{"b":["2424","0583","82a4","075a","a645","a423","033a","766a","0365","4505","4804","a050","7a83","7656","3366","",""],"v":[[5,8],[7,4]],"k":[0,0,0,0,3,0,0,7,0,0,0,0,0,0,0,0,0]},
+{"b":["947a","2559","3593","3222","2947","9744","3557","79a9","aa59","a935","7743","724a","39a3","4299","4a25","",""],"v":[[9,12]],"k":[0,0,0,0,0,0,7,3,0,0,0,0,0,0,0,0,0]},
+{"b":["3033","aa00","a2a7","3553","0120","4774","3203","317a","3a35","1204","5544","aa42","7420","2274","5575","1373","",""],"v":[[3,12]],"k":[0,0,0,0,0,0,3,0,0,7,0,0,0,0,0,0,0,0]},
+{"b":["242a","0216","3a31","a4a0","1888","3061","0434","028a","a8a4","3140","0143","a118","3663","8806","6664","",""],"v":[[0,8],[2,4]],"k":[0,0,0,0,0,0,0,0,0,0,0,0,3,7,0,0,0]},
+{"b":["09a1","4a98","4992","18a1","0448","301a","0323","0a39","3220","9892","4223","4899","1291","19a8","0883","943a","1a04","",""],"v":[[9,12]],"k":[0,0,0,0,3,7,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"b":["7379","57a0","8333","7918","973a","95a7","1785","6180","0a11","a327","4811","32a2","8466","54a1","6884","2a03",""],"v":[[6,4],[4,4],[0,4],[5,4]],"h":[1,3,7,8,13,15]},
+{"b":["6972","6623","3120","1893","2149","9667","5551","732a","009a","8030","6064","9323","3402","60a9","9784","2a58",""],"v":[[1,4],[10,4],[5,4],[4,4]]},
+{"b":["7679","a162","1770","0282","a616","7182","7457","5541","8853","5006","2810","4a34","5801","5691","309a","5862","0293","6728",""],"v":[[3,4],[9,4],[4,4],[10,4]]},
+{"b":["2513","5352","7976","6366","5369","9031","6641","1450","a153","5a20","47a9","2118","136a","3808","5847",""],"v":[[10,4],[9,4],[2,4],[8,4]],"h":[0,1,6,7,8]},
+{"b":["a798","3718","17a9","9419","1975","5169","1274","64a4","98a6","42a3","0734","4a07","a568","0721","a921","5043",""],"v":[[2,4],[3,4],[8,4],[5,4]]},
+{"b":["6542","8459","7aa1","2972","3a38","5349","2533","9186","4349","9730","4410","4051","5689","5973","5a60",""],"v":[[10,4],[1,4],[8,4],[6,4]]},
+{"b":["3598","124a","0908","3025","4660","6377","2150","6695","8a91","4989","5095","2736","5a64","6509","70a1",""],"v":[[7,4],[1,4],[4,4],[8,4]]},
+{"b":["9825","a758","4454","0359","018a","2500","1631","04a4","564a","0a4a","7825","1151","4996","7271","600a","3a31",""],"v":[[6,4],[3,4],[2,4],[8,4]]},
+{"b":["a343","2884","9737","9954","6386","a413","4a95","1964","4a91","8725","68aa","2097","6806","a040","2309","3a31","8660","8500",""],"v":[[1,4],[7,4],[5,4],[2,4]],"h":[0,6,8,13,14]},
+{"b":["22a1","8439","8aa9","4948","a049","a698","a4a3","7a28","3024","1689","6122","0892","2775","4051","8647","5395",""],"v":[[7,4],[3,4],[0,4],[1,4]]},
+{"b":["7360","6314","7798","0199","8563","8a06","36a3","8912","3318","1a62","7825","7011","0803","2282","6219","6979","7445","a020","4795",""],"v":[[7,8],[5,4],[4,4],[10,4]]},
+{"b":["1573","427a","21a2","7181","6784","5608","5411","aa51","2474","9735","9528","6790","1223","9a39","9a53","9934","3434","057a","62a0",""],"v":[[9,8],[0,4],[8,4],[6,4]],"h":[4,10,12,18]},
+{"b":["8655","4167","6153","451a","7a10","1303","4269","8180","8566","3063","9479","8212","2452","7384","1a25","42a2","9568","3384",""],"v":[[4,8],[7,4],[10,4],[9,4]]},
+{"b":["4755","8439","5230","0a86","6046","4389","16a0","1782","0388","7931","2518","a539","9054","9a04","4853","5427","9930",""],"v":[[10,4],[7,4],[6,4],[2,4],[1,4]],"h":[0,1,4,5,6,9,10,13]},
+{"b":["4093","6362","a909","2737","2789","217a","3936","7482","a256","1a43","a037","6996","a145","41a9","675a","4573","6028","2844",""],"v":[[2,8],[0,4],[8,4],[5,4]],"h":[0,3,4,5,8,10,13,14,16,17]},
+{"b":["46a5","5185","5577","5763","5748","87a3","3420","96a4","4791","38a5","1364","42a9","a302","7662","9130","663a","7a40",""],"v":[[9,4],[8,4],[0,4],[2,4],[1,4]]},
+{"b":["0229","9413","76a0","aa87","4123","0070","4056","1532","0515","3229","8a46","1a39","5512","3399","1a55","87a9","1a68","0239",""],"v":[[10,8],[4,4],[7,4],[8,4]],"k":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"b":["8394","5837","1697","1144","aa29","8679","9049","4208","a332","3563","9583","a918","3785","8546","2044","5550",""],"v":[[2,4],[7,4],[1,4],[0,4],[6,4]]},
+{"b":["8299","4851","3911","2908","4482","9306","0285","7821","a08a","4221","6905","a793","8630","1520","6071","19a7",""],"v":[[4,4],[10,4],[5,4],[3,4],[7,4]],"k":[0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"b":["a039","2555","5591","2656","a980","74a0","33aa","7973","3356","9710","8319","9148","136a","24a6","2415","961a","1668",""],"v":[[8,4],[2,4],[0,4],[7,4],[4,4]]}
 ];
 // ==PP-UI==
 (() => {
@@ -5008,12 +5050,13 @@ const PP_LEVELS = [
 const $ = id => document.getElementById(id);
 const root = $('pp'), stageEl = $('pp_stage'), cv = $('pp_c'), ctx = cv.getContext('2d');
 const MAXL = PP_LEVELS.length;
-const TIERS = ['Warm-up', 'Full shelves', 'Layered vat', 'Mystery layers', 'Mixed trouble', 'Master brewer'];
-const NAMES = ['pink', 'red', 'orange', 'yellow', 'green', 'aqua', 'blue', 'purple', 'white'];
-const COL = ['#ff62bd', '#d92b36', '#ff8b1f', '#ffd83a', '#3cab3f', '#46dcd0', '#2f78ee', '#8b45ea', '#eef1f6'];
-const LITE = ['#ff9ad5', '#f0626a', '#ffb163', '#ffe985', '#74cf74', '#93f0e7', '#75a9ff', '#b585ff', '#ffffff'];
+const TIERS = ['Warm-up', 'Full shelves', 'Layered vat', 'Mystery layers', 'Mixed trouble', 'Master brewer', 'Big cellar', 'Sealed bottles', 'Deep vat', 'Nightmare shift'];
+const NAMES = ['pink', 'red', 'orange', 'yellow', 'green', 'aqua', 'blue', 'purple', 'white', 'brown', 'peach'];
+const COL = ['#ff62bd', '#d92b36', '#ff8b1f', '#ffd83a', '#3cab3f', '#46dcd0', '#2f78ee', '#8b45ea', '#eef1f6', '#8a5232', '#ffc49b'];
+const LITE = ['#ff9ad5', '#f0626a', '#ffb163', '#ffe985', '#74cf74', '#93f0e7', '#75a9ff', '#b585ff', '#ffffff', '#b57a55', '#ffdfc8'];
 const HID = '#3b4b53';
 const PKEY = 'potionpour.v1', CKEY = 'potionpour.cur';
+const isOpen = n => n <= prog.unlocked || n % 10 === 1 || !!prog.done[n - 1]; // every tier's first level is open
 let prog = { unlocked: 1, done: {}, star: {}, level: 1, seen: 0, mute: 0 };
 try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p) prog = Object.assign(prog, p); } catch (e) {}
 const persist = () => { try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} };
@@ -5084,8 +5127,8 @@ function rr(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.
 /* ---------- state ---------- */
 // finished for good: full of one color that the vat doesn't need
 const sorted = b => PP.full(b) && !rec.some(r => r[0] === b[0]);
-const enc = s => s.b.map(b => b.join('')).join(',') + '|' + s.v;
-const dec = t => { const [b, v] = t.split('|'); return { b: b.split(',').map(x => [...x].map(Number)), v: +v }; };
+const enc = s => s.b.map(PP.str).join(',') + '|' + s.v;
+const dec = t => { const [b, v] = t.split('|'); return { b: b.split(',').map(x => [...x].map(c => parseInt(c, 36))), v: +v, k: def.k }; };
 function syncVis() {
   vis = st.b.map(b => b.map(c => [c, 1])); visHid = hid.slice(); vv = st.v;
   cork = st.b.map((b, i) => sorted(b) ? (cork[i] || 1) : 0); lift.length = st.b.length; for (let i = 0; i < lift.length; i++) lift[i] = lift[i] || 0;
@@ -5114,6 +5157,7 @@ function start(n, resume) {
   if (resume) loadCur(); else dropCur();
   prog.level = L; persist(); setLabel(); closeOv(); $('pp_toast').classList.remove('show'); layout(); syncVis(); hud();
   if (!moves && L === 21) toast('New: this vat fills in layers. Follow its order from the bottom up.', 4500);
+  if (!moves && L === 71) toast('New: sealed bottles open once the vat holds the number shown.', 4500);
   if (!moves && L === 31) toast('New: ? layers stay hidden until they reach the top.', 4500);
 }
 function hud() {
@@ -5185,6 +5229,13 @@ function drawBottle(i, x, y, ang) {
   bottlePath(ctx, s); ctx.strokeStyle = sel === i ? '#fff3cf' : 'rgba(214,236,238,.72)'; ctx.lineWidth = Math.max(1.4, s * (sel === i ? 0.065 : 0.045)); ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,.24)'; rr(ctx, -0.36 * s, 0.62 * s, 0.09 * s, 1.35 * s, 0.05 * s); ctx.fill();
   ctx.fillStyle = 'rgba(214,236,238,.85)'; rr(ctx, -(NW + 0.05) * s, -0.05 * s, (NW + 0.05) * 2 * s, 0.1 * s, 0.05 * s); ctx.fill();
+  if (st.k && st.k[i] > vv + 1e-6) { // wax band with a padlock and the vat level that opens it
+    ctx.fillStyle = 'rgba(10,20,26,.45)'; bottlePath(ctx, s); ctx.fill();
+    ctx.fillStyle = '#d8b25f'; rr(ctx, -0.5 * s, 1.02 * s, s, 0.72 * s, 0.1 * s); ctx.fill();
+    ctx.strokeStyle = '#4a3410'; ctx.lineWidth = 0.07 * s; ctx.beginPath(); ctx.arc(-0.24 * s, 1.34 * s, 0.1 * s, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle = '#4a3410'; rr(ctx, -0.39 * s, 1.34 * s, 0.3 * s, 0.24 * s, 0.04 * s); ctx.fill();
+    ctx.font = '900 ' + Math.round(0.42 * s) + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(st.k[i], 0.2 * s, 1.4 * s);
+  }
   if (cork[i]) { const d = (1 - cork[i]) * 0.7 * s; ctx.globalAlpha = Math.min(1, cork[i] * 2); ctx.fillStyle = '#c99559'; rr(ctx, -0.18 * s, -0.24 * s - d, 0.36 * s, 0.34 * s, 0.06 * s); ctx.fill(); ctx.fillStyle = '#e0b27c'; ctx.fillRect(-0.15 * s, -0.24 * s - d, 0.3 * s, 0.07 * s); ctx.globalAlpha = 1; }
   ctx.restore();
 }
@@ -5228,7 +5279,7 @@ function drawStream(a, p) {
   const y1 = t < a.fall ? p.sy + (surf - p.sy) * Math.pow(t / a.fall, 1.6) : surf, y0 = t > a.T ? p.sy + (surf - p.sy) * Math.pow((t - a.T) / a.fall, 1.6) : p.sy;
   ctx.strokeStyle = COL[a.c]; ctx.lineWidth = Math.max(3, S * 0.13); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.sx, y0); ctx.lineTo(p.sx, Math.max(y0, y1)); ctx.stroke();
 }
-function burst(x, y, c, n, wide) { if (calm) return; for (let i = 0; i < n; i++) { const q = Math.random() * 6.28, v = (0.4 + Math.random()) * (wide || 90); parts.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v - 70, t: 0, life: 0.6 + Math.random() * (wide ? 1.2 : 0.4), col: c === 9 ? COL[i % 9] : LITE[c], r: 2 + Math.random() * 3 }); } }
+function burst(x, y, c, n, wide) { if (calm) return; for (let i = 0; i < n; i++) { const q = Math.random() * 6.28, v = (0.4 + Math.random()) * (wide || 90); parts.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v - 70, t: 0, life: 0.6 + Math.random() * (wide ? 1.2 : 0.4), col: c < 0 ? COL[i % 9] : LITE[c], r: 2 + Math.random() * 3 }); } }
 function complete(i) { cork[i] = 0.01; sfx.cork(); burst(slots[i].x, slots[i].y, st.b[i][0], 12); }
 function frame(ts) {
   raf = 0; if (!open) return; const dt = Math.min(0.05, Math.max(0, (ts - last) / 1000) || 0.016); last = ts;
@@ -5236,6 +5287,7 @@ function frame(ts) {
   const fin = []; for (const a of anims) if (stepAnim(a, dt)) fin.push(a);
   for (const a of fin) {
     anims.splice(anims.indexOf(a), 1); visHid[a.i] = hid[a.i];
+    if (st.k && a.v1 > a.v0) st.k.forEach((n, i) => { if (n > a.v0 && n <= a.v1) { tone(240, 0.16, 'triangle', 0.12, 620); burst(slots[i].x, slots[i].y + 1.3 * S, 3, 16); } });
     if (a.j >= 0 && !cork[a.j] && sorted(st.b[a.j]) && !anims.some(z => z.j === a.j)) complete(a.j);
   }
   for (let i = 0; i < lift.length; i++) { const g = sel === i ? 1 : 0; if (Math.abs(lift[i] - g) > 0.01) { lift[i] += (g - lift[i]) * Math.min(1, dt * 24); busy = true; } else lift[i] = g; if (cork[i] && cork[i] < 1) { cork[i] = Math.min(1, cork[i] + dt * 5); busy = true; } }
@@ -5261,29 +5313,32 @@ function loop() { if (!raf && open) raf = requestAnimationFrame(frame); }
 function doPour(i, j) {
   const n = PP.can(st, rec, i, j); if (!n) return false;
   if (anims.some(a => a.i === i || a.j === i || a.i === j)) snapAnims();
-  const c = st.b[i][st.b[i].length - 1], len = st.b[i].length;
+  const v0 = st.v, c = st.b[i][st.b[i].length - 1], len = st.b[i].length;
   undoS.push(enc(st)); if (undoS.length > 250) undoS.shift();
   PP.pour(st, rec, i, j); moves++; hid[i] = Math.min(hid[i], st.b[i].length ? st.b[i].length - PP.run(st.b[i]) : 0);
   const fx = slots[i].x, tx = j < 0 ? vat.x : slots[j].x; let side = Math.abs(fx - tx) < 2 ? (tx < cw / 2 ? -1 : 1) : fx > tx ? -1 : 1;
   const end = q => tx - q * BH * S; if ((end(side) < 0 || end(side) > cw) && end(-side) >= 0 && end(-side) <= cw) side = -side;
   const T = 0.16 + 0.13 * n, fall = j < 0 ? 0.2 : 0.1;
-  anims.push({ i, j, n, c, len, side, T, fall, t: 0, us: 0, ud: 0 }); lift[i] = 0;
+  anims.push({ v0, v1: st.v, i, j, n, c, len, side, T, fall, t: 0, us: 0, ud: 0 }); lift[i] = 0;
   setTimeout(() => { if (open) gurgle(T + fall, j < 0 ? 380 : 520); }, 200);
   sel = -1; hint = null; dirty = true; won = PP.won(st, rec);
   if (won) dropCur(); else { saveCur(); if (!PP.moves(st, rec).some(m => m.length < 3 || m[2] > 0)) setTimeout(() => { if (open && !won && !PP.moves(st, rec).some(m => m.length < 3 || m[2] > 0)) toast(extra ? 'No useful pours left. Undo a few.' : 'No useful pours left. Undo, or add a bottle.', 4000); }, 900); }
   hud(); return true;
 }
 function bad(i) { shakeI = i; shakeT = 0.25; sfx.no(); dirty = true; }
+function sealedMsg(k) { bad(k); toast('Sealed until the vat holds ' + st.k[k] + '. It has ' + st.v + ' now.'); }
 function tap(k) { // k: bottle index, -1 vat, -2 nothing
   if (won) return; hint = null; dirty = true;
   if (k === -2) { sel = -1; return; }
   if (sel < 0) {
     if (k < 0) { const g = PP.stage(rec, st.v); toast(g ? 'Tap a bottle with ' + NAMES[g.c] + ' on top, then tap the vat.' : 'The vat is full.'); return; }
+    if (PP.shut(st, k)) { sealedMsg(k); return; }
     if (!st.b[k].length || sorted(st.b[k])) { bad(k); return; }
     if (anims.some(a => a.i === k || a.j === k)) snapAnims();
     sel = k; sfx.pick(); return;
   }
   if (k === sel) { sel = -1; return; }
+  if (k >= 0 && PP.shut(st, k)) { sealedMsg(k); return; }
   if (doPour(sel, k)) return;
   if (k >= 0 && st.b[k].length && !sorted(st.b[k])) { sel = k; sfx.pick(); return; }
   if (k < 0) { const g = PP.stage(rec, st.v); toast(g ? 'The vat only takes ' + NAMES[g.c] + ' right now.' : 'The vat is full.'); }
@@ -5310,12 +5365,12 @@ function showHint() {
   toast('No hint found here. Try Restart.', 3500);
 }
 function celebrate() {
-  sfx.win(); burst(cw / 2, ch * 0.35, 9, 70, 260); const first = !prog.done[L], best = prog.done[L];
+  sfx.win(); burst(cw / 2, ch * 0.35, -1, 70, 260); const first = !prog.done[L], best = prog.done[L];
   if (!best || moves < best) prog.done[L] = moves; if (!helped) prog.star[L] = 1;
-  prog.unlocked = Math.max(prog.unlocked, Math.min(MAXL, L + 1)); if (L < MAXL) prog.level = L + 1; persist(); setLabel();
+  while (prog.unlocked < MAXL && prog.done[prog.unlocked]) prog.unlocked++; if (L < MAXL) prog.level = L + 1; persist(); setLabel();
   const at = L; setTimeout(() => {
     if (!open || !won || L !== at) return; const lastL = L >= MAXL;
-    $('pp_winH').textContent = lastL ? 'You brewed all ' + MAXL + '!' : 'Level ' + L + ' done!';
+    $('pp_winH').textContent = lastL && Object.keys(prog.done).length >= MAXL ? 'You brewed all ' + MAXL + '!' : 'Level ' + L + ' done!';
     $('pp_winTxt').textContent = moves + ' pours' + (first || moves <= prog.done[L] ? '' : ' · your best is ' + prog.done[L]) + (helped ? '. Win without a hint or extra bottle to earn the ★.' : '. ★ No help needed.');
     $('pp_next').textContent = lastL ? 'Pick a level' : 'Next level'; $('pp_win').classList.add('show');
   }, 800);
@@ -5324,8 +5379,8 @@ function celebrate() {
 /* ---------- menus ---------- */
 function openPicker() {
   saveCur(); let h = '';
-  for (let t = 0; t < Math.ceil(MAXL / 10); t++) { h += '<div class="tg">' + TIERS[t] + '</div>'; for (let n = t * 10 + 1; n <= Math.min(MAXL, t * 10 + 10); n++) h += '<button class="' + (prog.done[n] ? 'done ' : '') + (prog.star[n] ? 'star ' : '') + (n === L ? 'cur' : '') + '" data-l="' + n + '"' + (n > prog.unlocked ? ' disabled' : '') + '>' + n + '</button>'; }
-  $('pp_ptxt').textContent = Object.keys(prog.done).length + ' of ' + MAXL + ' done · ' + Object.keys(prog.star).length + ' ★'; $('pp_grid').innerHTML = h; $('pp_win').classList.remove('show'); $('pp_pick').classList.add('show');
+  for (let t = 0; t < Math.ceil(MAXL / 10); t++) { h += '<div class="tg">' + TIERS[t] + '</div>'; for (let n = t * 10 + 1; n <= Math.min(MAXL, t * 10 + 10); n++) h += '<button class="' + (prog.done[n] ? 'done ' : '') + (prog.star[n] ? 'star ' : '') + (n === L ? 'cur' : '') + '" data-l="' + n + '"' + (isOpen(n) ? '' : ' disabled') + '>' + n + '</button>'; }
+  $('pp_ptxt').textContent = Object.keys(prog.done).length + ' of ' + MAXL + ' done · ' + Object.keys(prog.star).length + ' ★. Too easy? The first level of every tier is open.'; $('pp_grid').innerHTML = h; $('pp_win').classList.remove('show'); $('pp_pick').classList.add('show');
   const cur = $('pp_grid').querySelector('.cur'); if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center' }), 30);
 }
 $('pp_grid').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b || b.disabled) return; const n = +b.dataset.l; if (n === L && !won) closeOv(); else start(n, false); });
