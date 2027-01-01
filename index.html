@@ -273,7 +273,7 @@
     <input id="nm" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME">
     <button id="nmok">SAVE SCORE</button></div>
   <div id="lb"></div>
-  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 1231b</div>
+  <div id="best"></div><div style="position:fixed;left:8px;bottom:6px;font:10px system-ui;color:rgba(255,255,255,.45);z-index:5;pointer-events:none">build 0101a</div>
 </div></div>
 <div id="pw"><div class="app">
   <div class="top">
@@ -1979,7 +1979,7 @@ refreshBoard();
 window.__pwRestoreTheme=()=>{try{document.querySelector('meta[name=theme-color]').setAttribute('content',Z?'#232a21':'#143d52')}catch(e){}};
 window.__dbg={get zg(){return zg},applyMode,get Z(){return Z},boardSwipe,boardTap,get board(){return S.board},gameOver,pauseGame,resumeGame,saveGame,loadGame,continueSaved,get paused(){return paused},S,M,player,throwBomb,setMega,spawnWave,hitMega,update,draw,startGame,reset,get enemies(){return enemies},get gates(){return gates},get bullets(){return bullets},get shells(){return shells},get flyBombs(){return flyBombs}};
 requestAnimationFrame(frame);
-const BUILD='1231b';
+const BUILD='0101a';
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
@@ -5252,8 +5252,10 @@ function drawVat(ts) {
   ctx.fillStyle = 'rgba(255,255,255,.2)'; rr(ctx, vat.x - vat.w * 0.38, vat.top + 0.6 * S, vat.w * 0.09, (vat.bot - vat.top) - 1.1 * S, 4); ctx.fill();
   ctx.restore();
   const ok = sel >= 0 && PP.can(st, rec, sel, -1) > 0;
-  vatPath(ctx, 0); ctx.strokeStyle = ok ? '#ffe9a8' : '#c79a4e'; ctx.lineWidth = Math.max(2, S * (ok ? 0.11 : 0.065)); ctx.stroke();
-  ctx.fillStyle = ok ? '#ffe9a8' : '#c79a4e'; rr(ctx, vat.x - vat.w * 0.42, vat.top - 0.07 * S, vat.w * 0.84, 0.13 * S, 0.06 * S); ctx.fill();
+  // the jar's frame always wears the color it wants next (its last color once full)
+  const want = PP.stage(rec, Math.floor(vv + 1e-6)), rc = want ? want.c : rec[rec.length - 1][0], rim = ok ? LITE[rc] : COL[rc];
+  vatPath(ctx, 0); ctx.strokeStyle = rim; ctx.lineWidth = Math.max(2, S * (ok ? 0.11 : 0.065)); ctx.stroke();
+  ctx.fillStyle = rim; rr(ctx, vat.x - vat.w * 0.42, vat.top - 0.07 * S, vat.w * 0.84, 0.13 * S, 0.06 * S); ctx.fill();
 }
 const ease = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 function stepAnim(a, dt) {
